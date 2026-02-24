@@ -1,0 +1,24 @@
+/* Import Bootstrap CSS */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+/* Custom styles */
+.summary-card {
+    border-radius: 1rem;
+    padding: 1.5rem;
+    color: white;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.summary-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0.5rem 0;
+}
