@@ -84,7 +84,8 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 
     // Data Master khusus admin
     Route::middleware('role:admin')->group(function () {
-        // Koleksi Museum Routes (CRUD)
+        // Koleksi Museum Routes (CRUD + Export)
+        Route::get('/koleksi-museum/export', [KoleksiMuseumController::class, 'export'])->name('koleksi-museum.export');
         Route::resource('koleksi-museum', KoleksiMuseumController::class);
 
         // Kategori Koleksi Routes (CRUD, master data khusus admin)

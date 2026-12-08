@@ -113,6 +113,11 @@
                         <option value="50" {{ request('per_page')==50?'selected':'' }}>50/halaman</option>
                     </select>
                 </div>
+                <div class="col-md-2">
+                    <a href="{{ route('koleksi-museum.export', request()->only(['search', 'kategori_id', 'status'])) }}" class="btn btn-success w-100">
+                        <i class="fas fa-file-excel me-1"></i>Export Excel
+                    </a>
+                </div>
                 @if(request('status') || request('kategori_id'))
                 <div class="col-md-2">
                     <a href="{{ route('koleksi-museum.index') }}" class="btn btn-outline-secondary w-100">

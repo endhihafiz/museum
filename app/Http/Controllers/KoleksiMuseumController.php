@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\KategoriKoleksi;
 use App\Models\KoleksiMuseum;
 use App\Support\LogAktivitas;
+use App\Exports\KoleksiMuseumExport;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -45,6 +47,22 @@ class KoleksiMuseumController extends Controller
         return view('dashboard.koleksi-museum.index', compact(
             'koleksis', 'totalKoleksi', 'dipamerkan', 'dipinjam', 'disimpan', 'kategoriKoleksis'
         ));
+    }
+
+    public function export(Request $request)
+    {
+        try {
+            return Excel::download(
+                new KoleksiMuseumExport(
+                    $request->input('search'),
+                    $request->input('kategori_id'),
+                    $request->input('status')
+                ),
+                'koleksi_museum_' . now()->format('Ymd_His') . '.xlsx'
+            );
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal export data: ' . $e->getMessage());
+        }
     }
 
     public function create()
