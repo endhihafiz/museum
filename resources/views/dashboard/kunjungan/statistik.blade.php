@@ -61,14 +61,79 @@
             </h2>
             <p class="text-muted mb-0">Analisa kunjungan institusi ke museum</p>
         </div>
-        <div class="col-md-4 text-end">
-            <div class="d-inline-flex gap-2">
-                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#filterModal">
-                    <i class="fas fa-filter me-1"></i>Filter
-                </button>
-                <button class="btn btn-success" onclick="exportInstitusi()">
-                    <i class="fas fa-file-export me-1"></i>Export Excel
-                </button>
+    </div>
+
+    <!-- Toolbar & Filter Periode (satu panel) -->
+    <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-body">
+            @php
+                $hariIni = \Carbon\Carbon::today();
+                $aktifMulai = $startDate;
+                $aktifSampai = $endDate;
+                $modeSemua = $semuaPeriode ?? false;
+                $queryTambahan = request('kategori') ? ['kategori' => request('kategori')] : [];
+                $presetPeriode = [
+                    'Hari Ini' => [$hariIni->format('Y-m-d'), $hariIni->format('Y-m-d')],
+                    'Kemarin' => [$hariIni->copy()->subDay()->format('Y-m-d'), $hariIni->copy()->subDay()->format('Y-m-d')],
+                    '7 Hari Terakhir' => [$hariIni->copy()->subDays(6)->format('Y-m-d'), $hariIni->format('Y-m-d')],
+                    '30 Hari Terakhir' => [$hariIni->copy()->subDays(29)->format('Y-m-d'), $hariIni->format('Y-m-d')],
+                    'Bulan Ini' => [$hariIni->copy()->startOfMonth()->format('Y-m-d'), $hariIni->copy()->endOfMonth()->format('Y-m-d')],
+                    'Bulan Lalu' => [$hariIni->copy()->subMonthNoOverflow()->startOfMonth()->format('Y-m-d'), $hariIni->copy()->subMonthNoOverflow()->endOfMonth()->format('Y-m-d')],
+                    'Tahun Ini' => [$hariIni->copy()->startOfYear()->format('Y-m-d'), $hariIni->copy()->endOfYear()->format('Y-m-d')],
+                ];
+            @endphp
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="fw-bold me-1"><i class="fas fa-filter me-1"></i>Periode:</span>
+                <a href="{{ url('/kunjungan/statistik') }}?{{ http_build_query(array_merge(['periode' => 'semua'], $queryTambahan)) }}" class="btn btn-sm rounded-pill {{ $modeSemua ? 'btn-primary' : 'btn-outline-secondary' }}">Semua</a>
+                @foreach ($presetPeriode as $labelPreset => $rentangPreset)
+                    <a href="{{ url('/kunjungan/statistik') }}?{{ http_build_query(array_merge(['start_date' => $rentangPreset[0], 'end_date' => $rentangPreset[1]], $queryTambahan)) }}"
+                        class="btn btn-sm rounded-pill {{ !$modeSemua && $aktifMulai === $rentangPreset[0] && $aktifSampai === $rentangPreset[1] ? 'btn-primary' : 'btn-outline-secondary' }}">{{ $labelPreset }}</a>
+                @endforeach
+                @if ($modeSemua)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto"><i class="fas fa-calendar-alt me-1"></i>Periode: Semua Data</span>
+                @elseif ($aktifMulai && $aktifSampai)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto"><i class="fas fa-calendar-alt me-1"></i>Periode: {{ \Carbon\Carbon::parse($aktifMulai)->locale('id')->translatedFormat('j F Y') }} - {{ \Carbon\Carbon::parse($aktifSampai)->locale('id')->translatedFormat('j F Y') }}</span>
+                @elseif ($aktifMulai)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto"><i class="fas fa-calendar-alt me-1"></i>Periode: Dari {{ \Carbon\Carbon::parse($aktifMulai)->locale('id')->translatedFormat('j F Y') }}</span>
+                @elseif ($aktifSampai)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto"><i class="fas fa-calendar-alt me-1"></i>Periode: Sampai {{ \Carbon\Carbon::parse($aktifSampai)->locale('id')->translatedFormat('j F Y') }}</span>
+                @endif
+            </div>
+
+            <hr class="my-3" style="opacity: 0.1;">
+
+            <div class="d-flex flex-wrap align-items-end gap-3">
+                <form action="{{ url('/kunjungan/statistik') }}" method="GET" class="d-flex flex-wrap align-items-end gap-2">
+                    <div>
+                        <label for="filterKategori" class="form-label small fw-bold mb-1">Kategori</label>
+                        <select id="filterKategori" class="form-select" name="kategori">
+                            <option value="" {{ empty($kategori) ? 'selected' : '' }}>Semua Kategori</option>
+                            <option value="paud" {{ $kategori == 'paud' ? 'selected' : '' }}>PA, RA, KB /Paud</option>
+                            <option value="sd" {{ $kategori == 'sd' ? 'selected' : '' }}>SD</option>
+                            <option value="smp" {{ $kategori == 'smp' ? 'selected' : '' }}>SMP</option>
+                            <option value="sma" {{ $kategori == 'sma' ? 'selected' : '' }}>SMA</option>
+                            <option value="wna" {{ $kategori == 'wna' ? 'selected' : '' }}>WNA</option>
+                            <option value="umum" {{ $kategori == 'umum' ? 'selected' : '' }}>Umum</option>
+                            <option value="penelitian" {{ $kategori == 'penelitian' ? 'selected' : '' }}>Penelitian</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="filterDari" class="form-label small fw-bold mb-1">Dari</label>
+                        <input type="date" id="filterDari" class="form-control" name="start_date" value="{{ $aktifMulai }}">
+                    </div>
+                    <div>
+                        <label for="filterSampai" class="form-label small fw-bold mb-1">Sampai</label>
+                        <input type="date" id="filterSampai" class="form-control" name="end_date" value="{{ $aktifSampai }}">
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check me-1"></i>Terapkan</button>
+                </form>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-auto">
+                    <button class="btn btn-success" onclick="exportInstitusi()">
+                        <i class="fas fa-file-export me-1"></i>Export Excel
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -137,10 +202,14 @@
                         <div class="d-flex gap-2 align-items-center">
                             <span class="badge bg-white text-primary">
                                 <i class="fas fa-calendar-alt me-1"></i>
-                                Periode:
-                                {{ \Carbon\Carbon::parse($startDate)->locale('id')->translatedFormat('j F Y') }}
-                                -
-                                {{ \Carbon\Carbon::parse($endDate)->locale('id')->translatedFormat('j F Y') }}
+                                @if ($semuaPeriode ?? false)
+                                    Periode: Semua Data
+                                @else
+                                    Periode:
+                                    {{ \Carbon\Carbon::parse($startDate)->locale('id')->translatedFormat('j F Y') }}
+                                    -
+                                    {{ \Carbon\Carbon::parse($endDate)->locale('id')->translatedFormat('j F Y') }}
+                                @endif
                             </span>
                             <span class="badge bg-white text-primary">{{ $items->count() }}
                                 {{ $kategori === 'wna' ? 'negara' : 'institusi' }}</span>
@@ -192,55 +261,6 @@
         </div>
     @endif
 
-    <!-- Filter Modal -->
-    <div class="modal fade" id="filterModal" tabindex="-1">
-        <div class="modal-dialog modal-sm">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">
-                        Filter Statistik
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <form action="{{ url('/kunjungan/statistik') }}" method="GET">
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <label class="form-label">Kategori</label>
-                            <select class="form-select" name="kategori">
-                                <option value="" {{ empty($kategori) ? 'selected' : '' }}>Semua Kategori</option>
-                                <option value="paud" {{ $kategori == 'paud' ? 'selected' : '' }}>PA, RA, KB /Paud</option>
-                                <option value="sd" {{ $kategori == 'sd' ? 'selected' : '' }}>SD</option>
-                                <option value="smp" {{ $kategori == 'smp' ? 'selected' : '' }}>SMP</option>
-                                <option value="sma" {{ $kategori == 'sma' ? 'selected' : '' }}>SMA</option>
-                                <option value="wna" {{ $kategori == 'wna' ? 'selected' : '' }}>WNA</option>
-                                <option value="umum" {{ $kategori == 'umum' ? 'selected' : '' }}>Umum</option>
-                                <option value="penelitian" {{ $kategori == 'penelitian' ? 'selected' : '' }}>Penelitian
-                                </option>
-                            </select>
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label">Dari Tanggal</label>
-                            <input type="date" class="form-control" name="start_date" value="{{ $startDate }}">
-                        </div>
-                        <div class="mb-0">
-                            <label class="form-label">Sampai Tanggal</label>
-                            <input type="date" class="form-control" name="end_date" value="{{ $endDate }}">
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" onclick="resetFilter()">
-                            <i class="fas fa-undo me-1"></i>Reset
-                        </button>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-check me-1"></i>Terapkan
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
     <!-- Detail Institusi Modal -->
     <div class="modal fade" id="detailModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
@@ -284,10 +304,6 @@
 
 @push('scripts')
     <script>
-        function resetFilter() {
-            window.location.href = '{{ url('/kunjungan/statistik') }}';
-        }
-
         function exportInstitusi() {
             let url = '{{ url('/kunjungan/export-institusi') }}';
             const params = new URLSearchParams();

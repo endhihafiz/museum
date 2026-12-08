@@ -360,6 +360,8 @@
         }
     </script>
 
+    <script src="{{ asset('js/date-picker.js') }}"></script>
+
     @stack('scripts')
 
 </body>

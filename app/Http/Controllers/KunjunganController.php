@@ -77,18 +77,23 @@ class KunjunganController extends Controller
 
     public function statistik(Request $request)
     {
+        // Mode "Semua": tampilkan seluruh data tanpa filter periode
+        $semuaPeriode = $request->input('periode') === 'semua';
+
         // Default to current month if no dates provided
-        $startDate = $request->input('start_date') ?? now()->startOfMonth()->format('Y-m-d');
-        $endDate = $request->input('end_date') ?? now()->endOfMonth()->format('Y-m-d');
+        $startDate = $semuaPeriode ? null : ($request->input('start_date') ?? now()->startOfMonth()->format('Y-m-d'));
+        $endDate = $semuaPeriode ? null : ($request->input('end_date') ?? now()->endOfMonth()->format('Y-m-d'));
         $kategori = $request->input('kategori');
 
         // Query builder untuk detail kunjungan
         $query = KunjunganDetail::with('kunjungan');
 
-        // Filter by date range (always applied since we have default dates)
-        $query->whereHas('kunjungan', function ($q) use ($startDate, $endDate) {
-            $q->whereBetween('tanggal', [$startDate, $endDate]);
-        });
+        // Filter by date range bila periode dibatasi
+        if ($startDate && $endDate) {
+            $query->whereHas('kunjungan', function ($q) use ($startDate, $endDate) {
+                $q->whereBetween('tanggal', [$startDate, $endDate]);
+            });
+        }
 
         // Filter by kategori
         if ($kategori) {
@@ -123,6 +128,7 @@ class KunjunganController extends Controller
         return view('dashboard.kunjungan.statistik', [
             'startDate' => $startDate,
             'endDate' => $endDate,
+            'semuaPeriode' => $semuaPeriode,
             'kategori' => $kategori,
             'statistikPerKategori' => $statistikPerKategori,
             'totalInstitusi' => $totalInstitusi,

@@ -86,38 +86,76 @@
         </div>
     </div>
 
-    <!-- Filter & Pencarian -->
+    <!-- Toolbar & Filter Periode (satu panel) -->
     <div class="card mb-4 border-0 shadow-sm">
         <div class="card-body">
-            <div class="row g-3 align-items-center">
-                <div class="col-md-5">
-                    <div class="input-group">
+            @php
+                $hariIni = \Carbon\Carbon::today();
+                $aktifMulai = request('start_date');
+                $aktifSampai = request('end_date');
+                $modeSemua = !request('start_date') && !request('end_date');
+                $queryTambahan = array_filter(['per_page' => request('per_page'), 'sort' => request('sort')], fn($v) => $v !== null && $v !== '');
+                $presetPeriode = [
+                    'Hari Ini' => [$hariIni->format('Y-m-d'), $hariIni->format('Y-m-d')],
+                    'Kemarin' => [$hariIni->copy()->subDay()->format('Y-m-d'), $hariIni->copy()->subDay()->format('Y-m-d')],
+                    '7 Hari Terakhir' => [$hariIni->copy()->subDays(6)->format('Y-m-d'), $hariIni->format('Y-m-d')],
+                    '30 Hari Terakhir' => [$hariIni->copy()->subDays(29)->format('Y-m-d'), $hariIni->format('Y-m-d')],
+                    'Bulan Ini' => [$hariIni->copy()->startOfMonth()->format('Y-m-d'), $hariIni->copy()->endOfMonth()->format('Y-m-d')],
+                    'Bulan Lalu' => [$hariIni->copy()->subMonthNoOverflow()->startOfMonth()->format('Y-m-d'), $hariIni->copy()->subMonthNoOverflow()->endOfMonth()->format('Y-m-d')],
+                    'Tahun Ini' => [$hariIni->copy()->startOfYear()->format('Y-m-d'), $hariIni->copy()->endOfYear()->format('Y-m-d')],
+                ];
+            @endphp
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="fw-bold me-1"><i class="fas fa-filter me-1"></i>Periode:</span>
+                <a href="{{ route('peminjaman-ruang.index') }}{{ $queryTambahan ? '?' . http_build_query($queryTambahan) : '' }}" class="btn btn-sm rounded-pill {{ $modeSemua ? 'btn-primary' : 'btn-outline-secondary' }}">Semua</a>
+                @foreach ($presetPeriode as $labelPreset => $rentangPreset)
+                    <a href="{{ route('peminjaman-ruang.index') }}?{{ http_build_query(array_merge(['start_date' => $rentangPreset[0], 'end_date' => $rentangPreset[1]], $queryTambahan)) }}"
+                        class="btn btn-sm rounded-pill {{ !$modeSemua && $aktifMulai === $rentangPreset[0] && $aktifSampai === $rentangPreset[1] ? 'btn-primary' : 'btn-outline-secondary' }}">{{ $labelPreset }}</a>
+                @endforeach
+                @if ($modeSemua)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto"><i class="fas fa-calendar-alt me-1"></i>Periode: Semua Data</span>
+                @elseif ($aktifMulai && $aktifSampai)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto"><i class="fas fa-calendar-alt me-1"></i>Periode: {{ \Carbon\Carbon::parse($aktifMulai)->locale('id')->translatedFormat('j F Y') }} - {{ \Carbon\Carbon::parse($aktifSampai)->locale('id')->translatedFormat('j F Y') }}</span>
+                @elseif ($aktifMulai)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto"><i class="fas fa-calendar-alt me-1"></i>Periode: Dari {{ \Carbon\Carbon::parse($aktifMulai)->locale('id')->translatedFormat('j F Y') }}</span>
+                @elseif ($aktifSampai)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto"><i class="fas fa-calendar-alt me-1"></i>Periode: Sampai {{ \Carbon\Carbon::parse($aktifSampai)->locale('id')->translatedFormat('j F Y') }}</span>
+                @endif
+            </div>
+
+            <hr class="my-3" style="opacity: 0.1;">
+
+            <div class="d-flex flex-wrap align-items-end gap-3">
+                <form action="{{ route('peminjaman-ruang.index') }}" method="GET" class="d-flex flex-wrap align-items-end gap-2">
+                    <div>
+                        <label for="filterDari" class="form-label small fw-bold mb-1">Dari</label>
+                        <input type="date" id="filterDari" class="form-control" name="start_date" value="{{ $aktifMulai }}">
+                    </div>
+                    <div>
+                        <label for="filterSampai" class="form-label small fw-bold mb-1">Sampai</label>
+                        <input type="date" id="filterSampai" class="form-control" name="end_date" value="{{ $aktifSampai }}">
+                    </div>
+                    @if(request('per_page')) <input type="hidden" name="per_page" value="{{ request('per_page') }}"> @endif
+                    @if(request('sort')) <input type="hidden" name="sort" value="{{ request('sort') }}"> @endif
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-check me-1"></i>Terapkan</button>
+                </form>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-auto">
+                    <div class="input-group" style="flex: 1 1 220px; max-width: 320px;">
                         <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
                         <input type="text" class="form-control border-start-0" id="searchInput"
                             placeholder="Cari nama peminjam / dasar / keterangan..." onkeyup="searchTable()">
                     </div>
-                </div>
-                <div class="col-md-2">
-                    <select class="form-select" id="perPageSelect" onchange="changePerPage(this.value)">
+                    <select class="form-select" style="width: auto;" id="perPageSelect" onchange="changePerPage(this.value)">
                         <option value="10" {{ request('per_page',10)==10?'selected':'' }}>10 per halaman</option>
                         <option value="25" {{ request('per_page')==25?'selected':'' }}>25 per halaman</option>
                         <option value="50" {{ request('per_page')==50?'selected':'' }}>50 per halaman</option>
                         <option value="100" {{ request('per_page')==100?'selected':'' }}>100 per halaman</option>
                     </select>
-                </div>
-                <div class="col-md-5 text-end">
-                    <div class="d-inline-flex gap-2">
-                        <button class="btn btn-primary position-relative" data-bs-toggle="modal" data-bs-target="#filterModal">
-                            <i class="fas fa-filter me-1"></i>Filter Periode
-                            @if(request('start_date') || request('end_date'))
-                                <span class="filter-badge">{{ (request('start_date')?1:0)+(request('end_date')?1:0) }}</span>
-                            @endif
-                        </button>
-                        <a href="{{ route('peminjaman-ruang.export', request()->only(['start_date','end_date'])) }}"
-                            class="btn btn-success">
-                            <i class="fas fa-file-excel me-1"></i>Export Excel
-                        </a>
-                    </div>
+                    <a href="{{ route('peminjaman-ruang.export', request()->only(['start_date','end_date'])) }}" class="btn btn-success">
+                        <i class="fas fa-file-excel me-1"></i>Export Excel
+                    </a>
                 </div>
             </div>
         </div>
@@ -222,39 +260,6 @@
         </div>
     </div>
 
-    <!-- Modal Filter -->
-    <div class="modal fade" id="filterModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header border-0"><h5 class="modal-title fw-bold">Filter Periode</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <form action="{{ route('peminjaman-ruang.index') }}" method="GET">
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Dari Tanggal</label>
-                            <input type="date" class="form-control" name="start_date" value="{{ request('start_date') }}">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Sampai Tanggal</label>
-                            <input type="date" class="form-control" name="end_date" value="{{ request('end_date') }}">
-                        </div>
-                        @if(request('per_page')) <input type="hidden" name="per_page" value="{{ request('per_page') }}"> @endif
-                    </div>
-                    <div class="modal-footer border-0">
-                        <button type="button" class="btn btn-light" onclick="resetFilter()">
-                            <i class="fas fa-undo me-1"></i>Reset
-                        </button>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-check me-1"></i>Terapkan Filter
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
     <!-- Modal Import -->
     <div class="modal fade" id="importModal" tabindex="-1">
         <div class="modal-dialog">
@@ -323,11 +328,6 @@
     function changePerPage(val) {
         const p = new URLSearchParams(window.location.search);
         p.set('per_page', val); window.location.search = p.toString();
-    }
-    function resetFilter() {
-        const p = new URLSearchParams(window.location.search);
-        ['start_date','end_date','search','per_page'].forEach(k => p.delete(k));
-        window.location.search = p.toString();
     }
     function openDeleteModal(url, name) {
         document.getElementById('deleteForm').action = url;

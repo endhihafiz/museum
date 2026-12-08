@@ -507,9 +507,9 @@ select {
 }
 
 /* Kotak tanggal: seluruh kotak bisa diklik untuk membuka pemilih
-   tanggal (JS halaman memanggil showPicker()), bukan hanya ikon
+   tanggal (JS global memanggil showPicker()), bukan hanya ikon
    kalendernya — kursor pointer menjadi petunjuknya. */
-input[type="date"].form-control {
+input[type="date"] {
     cursor: pointer;
 }
 
