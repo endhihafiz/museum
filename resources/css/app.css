@@ -140,29 +140,38 @@ textarea { cursor: text; }
 .sidebar.collapsed .sidebar-toggle i { transform: rotate(180deg); }
 .sidebar-toggle i { transition: transform .3s; display: block; }
 
-/* --- Toggle saat sidebar tertutup: tombol panah memenuhi strip header --- */
-.sidebar.collapsed .sidebar-header {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
-    gap: .6rem;
-    padding: .9rem .6rem;
-}
-
-.sidebar.collapsed .sidebar-logo { justify-content: center; }
+/* --- Toggle saat sidebar tertutup: tombol panah menimpa penuh ubin logo ---
+   Ubin logo emas (40x40, di kiri header) tertutup seluruhnya oleh tombol
+   toggle: seluruh ubin jadi area klik panah, logo di bawahnya tidak
+   terlihat dan tidak bisa dipencet selama sidebar tertutup. */
+.sidebar.collapsed .sidebar-header { position: relative; }
 
 .sidebar.collapsed .sidebar-toggle {
-    width: 100%;
-    padding: .6rem 0;
+    position: absolute;
+    left: 1.25rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(201,151,58,.16);
-    border-color: rgba(201,151,58,.45);
-    color: var(--museum-gold-light);
+    background: linear-gradient(135deg, var(--museum-gold), var(--museum-gold-light));
+    border: none;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 2px 8px rgba(201,151,58,.4);
+    color: var(--museum-brown);
+    z-index: 2;
 }
 
 .sidebar.collapsed .sidebar-toggle i { font-size: 1rem; }
+
+.sidebar.collapsed .sidebar-toggle:hover {
+    background: linear-gradient(135deg, var(--museum-gold), var(--museum-gold-light));
+    color: var(--museum-brown);
+    filter: brightness(1.07);
+}
 
 /* --- Sidebar Nav --- */
 .sidebar-nav {
