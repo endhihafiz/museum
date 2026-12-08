@@ -71,7 +71,7 @@
                         <tbody>
                             @foreach($ruang->peminjamanRuangs as $pr)
                             <tr>
-                                <td>{{ $pr->pengunjung?->nama ?? $pr->nama_peminjam ?? '-' }}</td>
+                                <td>{{ $pr->peminjam?->nama ?? $pr->nama_peminjam ?? '-' }}</td>
                                 <td>{{ $pr->tanggal_pinjam?->format('d M Y') ?? '-' }}</td>
                                 <td>{{ $pr->tanggal_kembali?->format('d M Y') ?? '-' }}</td>
                                 <td><span class="badge bg-{{ $pr->status=='dikembalikan'?'success':'warning text-dark' }}">{{ ucfirst($pr->status) }}</span></td>

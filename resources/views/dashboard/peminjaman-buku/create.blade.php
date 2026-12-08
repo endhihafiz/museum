@@ -21,19 +21,19 @@
                     @csrf
                     <div class="row">
                         <div class="col-md-6 mb-4">
-                            <label for="pengunjung_id" class="form-label fw-bold">
-                                <i class="fas fa-user text-primary me-1"></i>Pengunjung <span class="text-danger">*</span>
+                            <label for="peminjam_id" class="form-label fw-bold">
+                                <i class="fas fa-user text-primary me-1"></i>Peminjam <span class="text-danger">*</span>
                             </label>
-                            <select class="form-select @error('pengunjung_id') is-invalid @enderror"
-                                id="pengunjung_id" name="pengunjung_id" required>
-                                <option value="">-- Pilih Pengunjung --</option>
-                                @foreach($pengunjungs as $p)
-                                    <option value="{{ $p->id }}" {{ old('pengunjung_id')==$p->id?'selected':'' }}>
+                            <select class="form-select @error('peminjam_id') is-invalid @enderror"
+                                id="peminjam_id" name="peminjam_id" required>
+                                <option value="">-- Pilih Peminjam --</option>
+                                @foreach($peminjams as $p)
+                                    <option value="{{ $p->id }}" {{ old('peminjam_id')==$p->id?'selected':'' }}>
                                         {{ $p->nama }} {{ $p->no_hp ? '('.$p->no_hp.')' : '' }}
                                     </option>
                                 @endforeach
                             </select>
-                            @error('pengunjung_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            @error('peminjam_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                         <div class="col-md-6 mb-4">
                             <label for="koleksi_buku_id" class="form-label fw-bold">

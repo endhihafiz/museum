@@ -83,7 +83,7 @@
                     <div class="input-group">
                         <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
                         <input type="text" class="form-control border-start-0" id="searchInput"
-                            placeholder="Cari pengunjung, judul buku..." onkeyup="searchTable()">
+                            placeholder="Cari peminjam, judul buku..." onkeyup="searchTable()">
                     </div>
                 </div>
                 <div class="col-md-3">
@@ -122,7 +122,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th class="ps-4" style="width:5%">No</th>
-                                <th style="width:22%">Pengunjung</th>
+                                <th style="width:22%">Peminjam</th>
                                 <th style="width:25%">Judul Buku</th>
                                 <th style="width:13%">Tgl Pinjam</th>
                                 <th style="width:13%">Tgl Kembali</th>
@@ -135,8 +135,8 @@
                             <tr onclick="window.location='{{ route('peminjaman-buku.show', $peminjaman) }}'" style="cursor:pointer">
                                 <td class="ps-4">{{ ($peminjamans->currentPage()-1)*$peminjamans->perPage()+$loop->iteration }}</td>
                                 <td>
-                                    <div class="fw-bold">{{ $peminjaman->pengunjung?->nama ?? '-' }}</div>
-                                    <small class="text-muted">{{ $peminjaman->pengunjung?->no_hp ?? '' }}</small>
+                                    <div class="fw-bold">{{ $peminjaman->peminjam?->nama ?? '-' }}</div>
+                                    <small class="text-muted">{{ $peminjaman->peminjam?->no_hp ?? '' }}</small>
                                 </td>
                                 <td>
                                     <div>{{ $peminjaman->koleksiBuku?->judul ?? '-' }}</div>
@@ -163,7 +163,7 @@
                                                 <i class="fas fa-edit"></i>
                                             </a>
                                             <button type="button" class="btn btn-sm btn-danger"
-                                                onclick="openDeleteModal('{{ route('peminjaman-buku.destroy', $peminjaman) }}', '{{ $peminjaman->pengunjung?->nama }}')"
+                                                onclick="openDeleteModal('{{ route('peminjaman-buku.destroy', $peminjaman) }}', '{{ $peminjaman->peminjam?->nama }}')"
                                                 title="Hapus">
                                                 <i class="fas fa-trash"></i>
                                             </button>

@@ -45,7 +45,7 @@ app/
 │   │   ├── AuthController.php
 │   │   ├── DashboardController.php
 │   │   ├── PeminjamanRuangController.php
-│   │   └── PengunjungController.php
+│   │   └── PeminjamController.php
 │   ├── Middleware/
 │   │   └── RoleMiddleware.php
 │   └── Requests/
@@ -54,7 +54,7 @@ app/
 │       └── UpdatePeminjamanRuangRequest.php
 ├── Models/
 │   ├── PeminjamanRuang.php
-│   ├── Pengunjung.php
+│   ├── Peminjam.php
 │   ├── PengunjungDetail.php
 │   ├── PengunjungGratis.php
 │   └── User.php

@@ -30,7 +30,7 @@
             <div>
                 <h2 class="mb-1">{{ $peminjamanRuang->ruang?->nama_ruang ?? 'Ruang tidak diketahui' }}</h2>
                 <p class="mb-0 opacity-90">
-                    Peminjam: <strong>{{ $peminjamanRuang->pengunjung?->nama ?? $peminjamanRuang->nama_peminjam ?? '-' }}</strong>
+                    Peminjam: <strong>{{ $peminjamanRuang->peminjam?->nama ?? $peminjamanRuang->nama_peminjam ?? '-' }}</strong>
                     &nbsp;&bull;&nbsp;
                     {{ $peminjamanRuang->tanggal_pinjam?->format('d M Y') }}
                 </p>
@@ -45,9 +45,9 @@
                 <div class="detail-row">
                     <div class="detail-label">Peminjam</div>
                     <div class="detail-value">
-                        @if($peminjamanRuang->pengunjung_id)
-                            <a href="{{ route('pengunjung.show', $peminjamanRuang->pengunjung_id) }}" class="text-decoration-none">
-                                <strong>{{ $peminjamanRuang->pengunjung?->nama }}</strong>
+                        @if($peminjamanRuang->peminjam_id)
+                            <a href="{{ route('peminjam.show', $peminjamanRuang->peminjam_id) }}" class="text-decoration-none">
+                                <strong>{{ $peminjamanRuang->peminjam?->nama }}</strong>
                             </a>
                         @else
                             {{ $peminjamanRuang->nama_peminjam ?? '-' }}
@@ -56,7 +56,7 @@
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">No HP</div>
-                    <div class="detail-value">{{ $peminjamanRuang->pengunjung?->no_hp ?? '-' }}</div>
+                    <div class="detail-value">{{ $peminjamanRuang->peminjam?->no_hp ?? '-' }}</div>
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Ruang</div>
@@ -113,7 +113,7 @@
                         <i class="fas fa-edit me-2"></i>Edit Data
                     </a>
                     <button type="button" class="btn btn-danger"
-                        onclick="openDeleteModal('{{ route('peminjaman-ruang.destroy', $peminjamanRuang) }}', '{{ $peminjamanRuang->pengunjung?->nama ?? $peminjamanRuang->nama_peminjam }}')">
+                        onclick="openDeleteModal('{{ route('peminjaman-ruang.destroy', $peminjamanRuang) }}', '{{ $peminjamanRuang->peminjam?->nama ?? $peminjamanRuang->nama_peminjam }}')">
                         <i class="fas fa-trash me-2"></i>Hapus Data
                     </button>
                 </div>

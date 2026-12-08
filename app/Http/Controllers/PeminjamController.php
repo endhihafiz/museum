@@ -1,0 +1,105 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Peminjam;
+use Illuminate\Http\Request;
+
+class PeminjamController extends Controller
+{
+    public function index(Request $request)
+    {
+        $query = Peminjam::query();
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where('nama', 'like', "%{$search}%")
+                  ->orWhere('email', 'like', "%{$search}%")
+                  ->orWhere('no_hp', 'like', "%{$search}%")
+                  ->orWhere('alamat', 'like', "%{$search}%");
+        }
+
+        $perPage = (int) $request->input('per_page', 10);
+        $peminjams = $query->orderBy('nama')->paginate($perPage)->appends($request->except('page'));
+
+        $totalPeminjam = Peminjam::count();
+
+        return view('dashboard.peminjam.index', compact('peminjams', 'totalPeminjam'));
+    }
+
+    public function create()
+    {
+        return view('dashboard.peminjam.create');
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'nama'   => 'required|string|max:255',
+            'email'  => 'nullable|email|max:255|unique:peminjams,email',
+            'no_hp'  => 'nullable|string|max:20',
+            'alamat' => 'nullable|string|max:500',
+        ], [
+            'nama.required'  => 'Nama peminjam wajib diisi.',
+            'email.email'    => 'Format email tidak valid.',
+            'email.unique'   => 'Email sudah terdaftar.',
+        ]);
+
+        try {
+            Peminjam::create($validated);
+            return redirect()->route('peminjam.index')
+                ->with('success', 'Data peminjam berhasil ditambahkan!');
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->with('error', 'Gagal menyimpan data: ' . $e->getMessage())
+                ->withInput();
+        }
+    }
+
+    public function show(Peminjam $peminjam)
+    {
+        $peminjam->load(['peminjamanRuangs.ruang', 'peminjamanKoleksis.koleksiMuseum', 'peminjamanBukus.koleksiBuku']);
+        return view('dashboard.peminjam.show', compact('peminjam'));
+    }
+
+    public function edit(Peminjam $peminjam)
+    {
+        return view('dashboard.peminjam.edit', compact('peminjam'));
+    }
+
+    public function update(Request $request, Peminjam $peminjam)
+    {
+        $validated = $request->validate([
+            'nama'   => 'required|string|max:255',
+            'email'  => 'nullable|email|max:255|unique:peminjams,email,' . $peminjam->id,
+            'no_hp'  => 'nullable|string|max:20',
+            'alamat' => 'nullable|string|max:500',
+        ], [
+            'nama.required'  => 'Nama peminjam wajib diisi.',
+            'email.email'    => 'Format email tidak valid.',
+            'email.unique'   => 'Email sudah terdaftar.',
+        ]);
+
+        try {
+            $peminjam->update($validated);
+            return redirect()->route('peminjam.index')
+                ->with('success', 'Data peminjam berhasil diperbarui!');
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->with('error', 'Gagal memperbarui data: ' . $e->getMessage())
+                ->withInput();
+        }
+    }
+
+    public function destroy(Peminjam $peminjam)
+    {
+        try {
+            $peminjam->delete();
+            return redirect()->route('peminjam.index')
+                ->with('success', 'Data peminjam berhasil dihapus!');
+        } catch (\Exception $e) {
+            return redirect()->back()
+                ->with('error', 'Gagal menghapus data: ' . $e->getMessage());
+        }
+    }
+}

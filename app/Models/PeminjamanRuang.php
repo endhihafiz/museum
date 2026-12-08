@@ -12,7 +12,7 @@ class PeminjamanRuang extends Model
     protected $table = 'peminjaman_ruang';
 
     protected $fillable = [
-        'pengunjung_id',
+        'peminjam_id',
         'ruang_id',
         'nama_peminjam',
         'tanggal_pinjam',
@@ -27,10 +27,10 @@ class PeminjamanRuang extends Model
         'tanggal_kembali' => 'date',
     ];
 
-    // Relasi ke Pengunjung
-    public function pengunjung()
+    // Relasi ke Peminjam
+    public function peminjam()
     {
-        return $this->belongsTo(Pengunjung::class, 'pengunjung_id');
+        return $this->belongsTo(Peminjam::class, 'peminjam_id');
     }
 
     // Relasi ke Ruang
@@ -42,6 +42,6 @@ class PeminjamanRuang extends Model
     // Helper: nama peminjam dari relasi atau fallback ke kolom lama
     public function getNamaPeminjamDisplayAttribute(): string
     {
-        return $this->pengunjung?->nama ?? $this->nama_peminjam ?? '-';
+        return $this->peminjam?->nama ?? $this->nama_peminjam ?? '-';
     }
 }

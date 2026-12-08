@@ -296,7 +296,7 @@
         </h1>
         <p class="login-desc">
             Platform administrasi modern untuk mengelola kunjungan, koleksi,
-            peminjaman ruang, dan data pengunjung Museum Kartini secara terpusat.
+            peminjaman ruang, dan data peminjam Museum Kartini secara terpusat.
         </p>
 
         <div class="login-features">
@@ -310,7 +310,7 @@
             </div>
             <div class="login-feature">
                 <div class="login-feature-icon"><i class="fas fa-users"></i></div>
-                Database pengunjung & riwayat peminjaman terintegrasi
+                Database peminjam & riwayat peminjaman terintegrasi
             </div>
             <div class="login-feature">
                 <div class="login-feature-icon"><i class="fas fa-file-excel"></i></div>

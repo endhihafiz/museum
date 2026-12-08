@@ -55,7 +55,7 @@ class RuangController extends Controller
 
     public function show(Ruang $ruang)
     {
-        $ruang->load('peminjamanRuangs.pengunjung');
+        $ruang->load('peminjamanRuangs.peminjam');
         return view('dashboard.ruang.show', compact('ruang'));
     }
 

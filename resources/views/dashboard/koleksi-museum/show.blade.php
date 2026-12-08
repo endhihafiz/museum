@@ -81,7 +81,7 @@
                         <tbody>
                             @foreach($koleksiMuseum->peminjamanKoleksis as $p)
                             <tr>
-                                <td>{{ $p->pengunjung?->nama ?? $p->peminjam ?? '-' }}</td>
+                                <td>{{ $p->peminjam?->nama ?? $p->peminjam ?? '-' }}</td>
                                 <td>{{ $p->tanggal_peminjaman?->format('d M Y') }}</td>
                                 <td>{{ $p->tanggal_pengembalian?->format('d M Y') ?? '-' }}</td>
                                 <td><span class="badge bg-{{ $p->status=='dikembalikan'?'success':'warning text-dark' }}">{{ ucfirst($p->status) }}</span></td>

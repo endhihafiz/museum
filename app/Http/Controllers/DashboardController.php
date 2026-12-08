@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Kunjungan;
-use App\Models\Pengunjung;
+use App\Models\Peminjam;
 use App\Models\KoleksiMuseum;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;

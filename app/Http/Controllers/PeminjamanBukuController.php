@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PeminjamanBuku;
-use App\Models\Pengunjung;
+use App\Models\Peminjam;
 use App\Models\KoleksiBuku;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
@@ -12,11 +12,11 @@ class PeminjamanBukuController extends Controller
 {
     public function index(Request $request)
     {
-        $query = PeminjamanBuku::with(['pengunjung', 'koleksiBuku']);
+        $query = PeminjamanBuku::with(['peminjam', 'koleksiBuku']);
 
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->whereHas('pengunjung', function ($q) use ($search) {
+            $query->whereHas('peminjam', function ($q) use ($search) {
                 $q->where('nama', 'like', "%{$search}%");
             })->orWhereHas('koleksiBuku', function ($q) use ($search) {
                 $q->where('judul', 'like', "%{$search}%");
@@ -50,22 +50,22 @@ class PeminjamanBukuController extends Controller
 
     public function create()
     {
-        $pengunjungs  = Pengunjung::orderBy('nama')->get();
+        $peminjams  = Peminjam::orderBy('nama')->get();
         $koleksiBukus = KoleksiBuku::orderBy('judul')->get();
-        return view('dashboard.peminjaman-buku.create', compact('pengunjungs', 'koleksiBukus'));
+        return view('dashboard.peminjaman-buku.create', compact('peminjams', 'koleksiBukus'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'pengunjung_id'   => 'required|exists:pengunjungs,id',
+            'peminjam_id'   => 'required|exists:peminjams,id',
             'koleksi_buku_id' => 'required|exists:koleksi_buku,id',
             'tanggal_pinjam'  => 'required|date',
             'tanggal_kembali' => 'nullable|date|after_or_equal:tanggal_pinjam',
             'status'          => 'required|in:dipinjam,dikembalikan',
         ], [
-            'pengunjung_id.required'   => 'Pengunjung wajib dipilih.',
-            'pengunjung_id.exists'     => 'Pengunjung tidak ditemukan.',
+            'peminjam_id.required'   => 'Peminjam wajib dipilih.',
+            'peminjam_id.exists'     => 'Peminjam tidak ditemukan.',
             'koleksi_buku_id.required' => 'Buku wajib dipilih.',
             'koleksi_buku_id.exists'   => 'Buku tidak ditemukan.',
             'tanggal_pinjam.required'  => 'Tanggal pinjam wajib diisi.',
@@ -85,27 +85,27 @@ class PeminjamanBukuController extends Controller
 
     public function show(PeminjamanBuku $peminjamanBuku)
     {
-        $peminjamanBuku->load(['pengunjung', 'koleksiBuku']);
+        $peminjamanBuku->load(['peminjam', 'koleksiBuku']);
         return view('dashboard.peminjaman-buku.show', compact('peminjamanBuku'));
     }
 
     public function edit(PeminjamanBuku $peminjamanBuku)
     {
-        $pengunjungs  = Pengunjung::orderBy('nama')->get();
+        $peminjams  = Peminjam::orderBy('nama')->get();
         $koleksiBukus = KoleksiBuku::orderBy('judul')->get();
-        return view('dashboard.peminjaman-buku.edit', compact('peminjamanBuku', 'pengunjungs', 'koleksiBukus'));
+        return view('dashboard.peminjaman-buku.edit', compact('peminjamanBuku', 'peminjams', 'koleksiBukus'));
     }
 
     public function update(Request $request, PeminjamanBuku $peminjamanBuku)
     {
         $validated = $request->validate([
-            'pengunjung_id'   => 'required|exists:pengunjungs,id',
+            'peminjam_id'   => 'required|exists:peminjams,id',
             'koleksi_buku_id' => 'required|exists:koleksi_buku,id',
             'tanggal_pinjam'  => 'required|date',
             'tanggal_kembali' => 'nullable|date|after_or_equal:tanggal_pinjam',
             'status'          => 'required|in:dipinjam,dikembalikan',
         ], [
-            'pengunjung_id.required'   => 'Pengunjung wajib dipilih.',
+            'peminjam_id.required'   => 'Peminjam wajib dipilih.',
             'koleksi_buku_id.required' => 'Buku wajib dipilih.',
             'tanggal_pinjam.required'  => 'Tanggal pinjam wajib diisi.',
             'status.required'          => 'Status wajib dipilih.',

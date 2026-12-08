@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PeminjamanKoleksi;
-use App\Models\Pengunjung;
+use App\Models\Peminjam;
 use App\Models\KoleksiMuseum;
 use Illuminate\Http\Request;
 use App\Exports\PeminjamanKoleksiExport;
@@ -18,12 +18,12 @@ class PeminjamanKoleksiController extends Controller
      */
     public function index(Request $request)
     {
-        $query = PeminjamanKoleksi::with(['pengunjung', 'koleksiMuseum']);
+        $query = PeminjamanKoleksi::with(['peminjam', 'koleksiMuseum']);
 
         // Filter pencarian
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->whereHas('pengunjung', function ($q) use ($search) {
+            $query->whereHas('peminjam', function ($q) use ($search) {
                 $q->where('nama', 'like', "%{$search}%");
             })->orWhereHas('koleksiMuseum', function ($q) use ($search) {
                 $q->where('nama_koleksi', 'like', "%{$search}%");
@@ -48,9 +48,9 @@ class PeminjamanKoleksiController extends Controller
      */
     public function create()
     {
-        $pengunjungs   = Pengunjung::orderBy('nama')->get();
+        $peminjams   = Peminjam::orderBy('nama')->get();
         $koleksiMuseums = KoleksiMuseum::orderBy('nama_koleksi')->get();
-        return view('dashboard.peminjaman-koleksi.create', compact('pengunjungs', 'koleksiMuseums'));
+        return view('dashboard.peminjaman-koleksi.create', compact('peminjams', 'koleksiMuseums'));
     }
 
     /**
@@ -59,15 +59,15 @@ class PeminjamanKoleksiController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'pengunjung_id'       => 'required|exists:pengunjungs,id',
+            'peminjam_id'       => 'required|exists:peminjams,id',
             'koleksi_museum_id'   => 'required|exists:koleksi_museums,id',
             'nomor_regis'         => 'nullable|string|max:100',
             'tanggal_peminjaman'  => 'required|date',
             'tanggal_pengembalian'=> 'nullable|date|after_or_equal:tanggal_peminjaman',
             'status'              => 'nullable|string|in:dipinjam,dikembalikan',
         ], [
-            'pengunjung_id.required'     => 'Pengunjung wajib dipilih.',
-            'pengunjung_id.exists'       => 'Pengunjung tidak ditemukan.',
+            'peminjam_id.required'     => 'Peminjam wajib dipilih.',
+            'peminjam_id.exists'       => 'Peminjam tidak ditemukan.',
             'koleksi_museum_id.required' => 'Koleksi museum wajib dipilih.',
             'koleksi_museum_id.exists'   => 'Koleksi museum tidak ditemukan.',
             'tanggal_peminjaman.required'=> 'Tanggal peminjaman wajib diisi.',
@@ -88,7 +88,7 @@ class PeminjamanKoleksiController extends Controller
      */
     public function show(PeminjamanKoleksi $peminjamanKoleksi)
     {
-        $peminjamanKoleksi->load(['pengunjung', 'koleksiMuseum']);
+        $peminjamanKoleksi->load(['peminjam', 'koleksiMuseum']);
         return view('dashboard.peminjaman-koleksi.show', compact('peminjamanKoleksi'));
     }
 
@@ -97,9 +97,9 @@ class PeminjamanKoleksiController extends Controller
      */
     public function edit(PeminjamanKoleksi $peminjamanKoleksi)
     {
-        $pengunjungs   = Pengunjung::orderBy('nama')->get();
+        $peminjams   = Peminjam::orderBy('nama')->get();
         $koleksiMuseums = KoleksiMuseum::orderBy('nama_koleksi')->get();
-        return view('dashboard.peminjaman-koleksi.edit', compact('peminjamanKoleksi', 'pengunjungs', 'koleksiMuseums'));
+        return view('dashboard.peminjaman-koleksi.edit', compact('peminjamanKoleksi', 'peminjams', 'koleksiMuseums'));
     }
 
     /**
@@ -108,14 +108,14 @@ class PeminjamanKoleksiController extends Controller
     public function update(Request $request, PeminjamanKoleksi $peminjamanKoleksi)
     {
         $validated = $request->validate([
-            'pengunjung_id'       => 'required|exists:pengunjungs,id',
+            'peminjam_id'       => 'required|exists:peminjams,id',
             'koleksi_museum_id'   => 'required|exists:koleksi_museums,id',
             'nomor_regis'         => 'nullable|string|max:100',
             'tanggal_peminjaman'  => 'required|date',
             'tanggal_pengembalian'=> 'nullable|date|after_or_equal:tanggal_peminjaman',
             'status'              => 'nullable|string|in:dipinjam,dikembalikan',
         ], [
-            'pengunjung_id.required'     => 'Pengunjung wajib dipilih.',
+            'peminjam_id.required'     => 'Peminjam wajib dipilih.',
             'koleksi_museum_id.required' => 'Koleksi museum wajib dipilih.',
             'tanggal_peminjaman.required'=> 'Tanggal peminjaman wajib diisi.',
         ]);

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class PeminjamanKoleksi extends Model
 {
     protected $fillable = [
-        'pengunjung_id',
+        'peminjam_id',
         'koleksi_museum_id',
         'nomor_regis',
         'tanggal_peminjaman',
@@ -20,10 +20,10 @@ class PeminjamanKoleksi extends Model
         'tanggal_pengembalian' => 'date',
     ];
 
-    // Relasi ke Pengunjung
-    public function pengunjung()
+    // Relasi ke Peminjam
+    public function peminjam()
     {
-        return $this->belongsTo(Pengunjung::class, 'pengunjung_id');
+        return $this->belongsTo(Peminjam::class, 'peminjam_id');
     }
 
     // Relasi ke KoleksiMuseum

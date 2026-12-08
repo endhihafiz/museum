@@ -82,10 +82,10 @@
             <div class="sidebar-section-title mt-2">Data Master</div>
 
             <div class="nav-item">
-                <a href="{{ route('pengunjung.index') }}"
-                    class="nav-link {{ request()->routeIs('pengunjung.*') ? 'active' : '' }}">
+                <a href="{{ route('peminjam.index') }}"
+                    class="nav-link {{ request()->routeIs('peminjam.*') ? 'active' : '' }}">
                     <i class="fas fa-users"></i>
-                    <span>Pengunjung</span>
+                    <span>Peminjam</span>
                 </a>
             </div>
             @if(auth()->user()->isAdmin())

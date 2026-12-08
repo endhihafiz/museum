@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PeminjamanRuang;
-use App\Models\Pengunjung;
+use App\Models\Peminjam;
 use App\Models\Ruang;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
@@ -18,7 +18,7 @@ class PeminjamanRuangController extends Controller
     public function index(Request $request)
     {
         $sort  = $request->input('sort', 'desc');
-        $query = PeminjamanRuang::with(['pengunjung', 'ruang'])->orderBy('tanggal_pinjam', $sort);
+        $query = PeminjamanRuang::with(['peminjam', 'ruang'])->orderBy('tanggal_pinjam', $sort);
 
         $start = $request->input('tanggal_mulai') ?? $request->input('start_date');
         $end   = $request->input('tanggal_selesai') ?? $request->input('end_date');
@@ -29,7 +29,7 @@ class PeminjamanRuangController extends Controller
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function ($q) use ($search) {
-                $q->whereHas('pengunjung', fn($q2) => $q2->where('nama', 'like', "%{$search}%"))
+                $q->whereHas('peminjam', fn($q2) => $q2->where('nama', 'like', "%{$search}%"))
                   ->orWhere('nama_peminjam', 'like', "%{$search}%")
                   ->orWhere('dasar_peminjaman', 'like', "%{$search}%")
                   ->orWhere('keterangan', 'like', "%{$search}%");
@@ -56,9 +56,9 @@ class PeminjamanRuangController extends Controller
      */
     public function create()
     {
-        $pengunjungs = Pengunjung::orderBy('nama')->get();
+        $peminjams = Peminjam::orderBy('nama')->get();
         $ruangs      = Ruang::orderBy('nama_ruang')->get();
-        return view('dashboard.peminjaman-ruang.create', compact('pengunjungs', 'ruangs'));
+        return view('dashboard.peminjaman-ruang.create', compact('peminjams', 'ruangs'));
     }
 
     /**
@@ -67,7 +67,7 @@ class PeminjamanRuangController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'pengunjung_id'   => 'required|exists:pengunjungs,id',
+            'peminjam_id'   => 'required|exists:peminjams,id',
             'ruang_id'        => 'required|exists:ruangs,id',
             'tanggal_pinjam'  => 'required|date',
             'tanggal_kembali' => 'nullable|date|after_or_equal:tanggal_pinjam',
@@ -75,7 +75,7 @@ class PeminjamanRuangController extends Controller
             'keterangan'      => 'nullable|string',
             'status'          => 'nullable|string',
         ], [
-            'pengunjung_id.required'    => 'Pengunjung wajib dipilih.',
+            'peminjam_id.required'    => 'Peminjam wajib dipilih.',
             'ruang_id.required'         => 'Ruang wajib dipilih.',
             'tanggal_pinjam.required'   => 'Tanggal pinjam wajib diisi.',
             'dasar_peminjaman.required' => 'Dasar peminjaman wajib diisi.',
@@ -100,7 +100,7 @@ class PeminjamanRuangController extends Controller
      */
     public function show(PeminjamanRuang $peminjamanRuang)
     {
-        $peminjamanRuang->load(['pengunjung', 'ruang']);
+        $peminjamanRuang->load(['peminjam', 'ruang']);
         return view('dashboard.peminjaman-ruang.show', compact('peminjamanRuang'));
     }
 
@@ -109,9 +109,9 @@ class PeminjamanRuangController extends Controller
      */
     public function edit(PeminjamanRuang $peminjamanRuang)
     {
-        $pengunjungs = Pengunjung::orderBy('nama')->get();
+        $peminjams = Peminjam::orderBy('nama')->get();
         $ruangs      = Ruang::orderBy('nama_ruang')->get();
-        return view('dashboard.peminjaman-ruang.edit', compact('peminjamanRuang', 'pengunjungs', 'ruangs'));
+        return view('dashboard.peminjaman-ruang.edit', compact('peminjamanRuang', 'peminjams', 'ruangs'));
     }
 
     /**
@@ -120,7 +120,7 @@ class PeminjamanRuangController extends Controller
     public function update(Request $request, PeminjamanRuang $peminjamanRuang)
     {
         $validated = $request->validate([
-            'pengunjung_id'   => 'required|exists:pengunjungs,id',
+            'peminjam_id'   => 'required|exists:peminjams,id',
             'ruang_id'        => 'required|exists:ruangs,id',
             'tanggal_pinjam'  => 'required|date',
             'tanggal_kembali' => 'nullable|date|after_or_equal:tanggal_pinjam',
@@ -128,7 +128,7 @@ class PeminjamanRuangController extends Controller
             'keterangan'      => 'nullable|string',
             'status'          => 'nullable|string',
         ], [
-            'pengunjung_id.required'    => 'Pengunjung wajib dipilih.',
+            'peminjam_id.required'    => 'Peminjam wajib dipilih.',
             'ruang_id.required'         => 'Ruang wajib dipilih.',
             'tanggal_pinjam.required'   => 'Tanggal pinjam wajib diisi.',
             'dasar_peminjaman.required' => 'Dasar peminjaman wajib diisi.',

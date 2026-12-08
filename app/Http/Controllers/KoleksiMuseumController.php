@@ -67,7 +67,7 @@ class KoleksiMuseumController extends Controller
 
     public function show(KoleksiMuseum $koleksiMuseum)
     {
-        $koleksiMuseum->load('peminjamanKoleksis.pengunjung');
+        $koleksiMuseum->load('peminjamanKoleksis.peminjam');
         return view('dashboard.koleksi-museum.show', compact('koleksiMuseum'));
     }
 

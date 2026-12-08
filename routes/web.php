@@ -9,7 +9,7 @@ use App\Http\Controllers\KoleksiBukuController;
 use App\Http\Controllers\PeminjamanKoleksiController;
 use App\Http\Controllers\ProfileController;
 
-use App\Http\Controllers\PengunjungController;
+use App\Http\Controllers\PeminjamController;
 use App\Http\Controllers\KoleksiMuseumController;
 use App\Http\Controllers\RuangController;
 use App\Http\Controllers\PeminjamanBukuController;
@@ -66,8 +66,14 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
     // DATA MASTER
     // ==========================================
 
-    // Pengunjung Routes (CRUD)
-    Route::resource('pengunjung', PengunjungController::class);
+    // Peminjam Routes (CRUD)
+    Route::resource('peminjam', PeminjamController::class);
+
+    // Legacy Redirects (URL lama Pengunjung -> Peminjam)
+    Route::redirect('/pengunjung', '/peminjam');
+    Route::redirect('/pengunjung/create', '/peminjam/create');
+    Route::redirect('/pengunjung/{id}', '/peminjam/{id}');
+    Route::redirect('/pengunjung/{id}/edit', '/peminjam/{id}/edit');
 
     // Data Master khusus admin
     Route::middleware('role:admin')->group(function () {

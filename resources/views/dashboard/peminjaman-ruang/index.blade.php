@@ -157,8 +157,8 @@
                                     </td>
                                     <td><strong>{{ $item->tanggal_pinjam?->format('d/m/Y') }}</strong></td>
                                     <td>
-                                        <div class="fw-bold">{{ $item->pengunjung?->nama ?? $item->nama_peminjam ?? '-' }}</div>
-                                        <small class="text-muted">{{ $item->pengunjung?->no_hp ?? '' }}</small>
+                                        <div class="fw-bold">{{ $item->peminjam?->nama ?? $item->nama_peminjam ?? '-' }}</div>
+                                        <small class="text-muted">{{ $item->peminjam?->no_hp ?? '' }}</small>
                                     </td>
                                     <td>
                                         @if($item->ruang)
@@ -181,7 +181,7 @@
                                                     <i class="fas fa-edit"></i>
                                                 </a>
                                                 <button type="button" class="btn btn-sm btn-danger action-btn"
-                                                    onclick="openDeleteModal('{{ route('peminjaman-ruang.destroy', $item) }}', '{{ $item->pengunjung?->nama ?? $item->nama_peminjam }}')"
+                                                    onclick="openDeleteModal('{{ route('peminjaman-ruang.destroy', $item) }}', '{{ $item->peminjam?->nama ?? $item->nama_peminjam }}')"
                                                     title="Hapus">
                                                     <i class="fas fa-trash"></i>
                                                 </button>

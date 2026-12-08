@@ -87,8 +87,8 @@
                 <div class="d-flex justify-content-between align-items-start mb-2">
                     <div class="stat-icon"><i class="fas fa-user-friends"></i></div>
                 </div>
-                <div class="stat-label">Data Pengunjung</div>
-                <div class="stat-value">{{ \App\Models\Pengunjung::count() }}</div>
+                <div class="stat-label">Data Peminjam</div>
+                <div class="stat-value">{{ \App\Models\Peminjam::count() }}</div>
                 <div class="stat-sub">Terdaftar</div>
             </div>
         </div>
@@ -163,13 +163,13 @@
                             </a>
                         </div>
                         <div class="col-12">
-                            <a href="{{ route('pengunjung.create') }}" class="quick-action">
+                            <a href="{{ route('peminjam.create') }}" class="quick-action">
                                 <div class="quick-action-icon" style="background:#ede9fe">
                                     <i class="fas fa-user-plus" style="color:#7c3aed"></i>
                                 </div>
                                 <div>
                                     <div class="quick-action-label">Daftarkan</div>
-                                    <div class="quick-action-title">Pengunjung Baru</div>
+                                    <div class="quick-action-title">Peminjam Baru</div>
                                 </div>
                             </a>
                         </div>

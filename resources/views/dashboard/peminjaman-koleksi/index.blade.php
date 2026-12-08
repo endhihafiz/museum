@@ -76,8 +76,8 @@
                                         {{ ($peminjamans->currentPage()-1)*$peminjamans->perPage()+$loop->iteration }}
                                     </td>
                                     <td>
-                                        <div class="fw-bold">{{ $peminjaman->pengunjung?->nama ?? '-' }}</div>
-                                        <small class="text-muted">{{ $peminjaman->pengunjung?->no_hp ?? '' }}</small>
+                                        <div class="fw-bold">{{ $peminjaman->peminjam?->nama ?? '-' }}</div>
+                                        <small class="text-muted">{{ $peminjaman->peminjam?->no_hp ?? '' }}</small>
                                     </td>
                                     <td>
                                         <div>{{ $peminjaman->koleksiMuseum?->nama_koleksi ?? '-' }}</div>

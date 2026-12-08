@@ -30,7 +30,7 @@
             <div>
                 <h2 class="mb-1">{{ $peminjamanBuku->koleksiBuku?->judul ?? 'Buku tidak diketahui' }}</h2>
                 <p class="mb-0 opacity-90">
-                    Peminjam: <strong>{{ $peminjamanBuku->pengunjung?->nama ?? '-' }}</strong>
+                    Peminjam: <strong>{{ $peminjamanBuku->peminjam?->nama ?? '-' }}</strong>
                     &nbsp;&bull;&nbsp;
                     Tgl Pinjam: {{ $peminjamanBuku->tanggal_pinjam?->format('d M Y') }}
                 </p>
@@ -43,16 +43,16 @@
             <div class="detail-section">
                 <h5>Informasi Peminjaman</h5>
                 <div class="detail-row">
-                    <div class="detail-label">Pengunjung</div>
+                    <div class="detail-label">Peminjam</div>
                     <div class="detail-value">
-                        <a href="{{ route('pengunjung.show', $peminjamanBuku->pengunjung_id) }}" class="text-decoration-none">
-                            {{ $peminjamanBuku->pengunjung?->nama ?? '-' }}
+                        <a href="{{ route('peminjam.show', $peminjamanBuku->peminjam_id) }}" class="text-decoration-none">
+                            {{ $peminjamanBuku->peminjam?->nama ?? '-' }}
                         </a>
                     </div>
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">No HP</div>
-                    <div class="detail-value">{{ $peminjamanBuku->pengunjung?->no_hp ?? '-' }}</div>
+                    <div class="detail-value">{{ $peminjamanBuku->peminjam?->no_hp ?? '-' }}</div>
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Judul Buku</div>
@@ -90,7 +90,7 @@
                         <i class="fas fa-edit me-2"></i>Edit Peminjaman
                     </a>
                     <button type="button" class="btn btn-danger"
-                        onclick="openDeleteModal('{{ route('peminjaman-buku.destroy', $peminjamanBuku) }}', '{{ $peminjamanBuku->pengunjung?->nama }}')">
+                        onclick="openDeleteModal('{{ route('peminjaman-buku.destroy', $peminjamanBuku) }}', '{{ $peminjamanBuku->peminjam?->nama }}')">
                         <i class="fas fa-trash me-2"></i>Hapus Data
                     </button>
                 </div>
