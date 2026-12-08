@@ -6,6 +6,8 @@ use App\Models\PeminjamanBuku;
 use App\Support\LogAktivitas;
 use App\Models\Peminjam;
 use App\Models\KoleksiBuku;
+use App\Exports\PeminjamanBukuExport;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -75,6 +77,23 @@ class PeminjamanBukuController extends Controller
         return view('dashboard.peminjaman-buku.index', compact(
             'peminjamans', 'totalPeminjaman', 'sedangDipinjam', 'sudahKembali', 'bulanIni'
         ));
+    }
+
+    public function export(Request $request)
+    {
+        try {
+            return Excel::download(
+                new PeminjamanBukuExport(
+                    $request->input('start_date'),
+                    $request->input('end_date'),
+                    $request->input('status'),
+                    $request->input('search')
+                ),
+                'peminjaman_buku_' . now()->format('Ymd_His') . '.xlsx'
+            );
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal export data: ' . $e->getMessage());
+        }
     }
 
     public function create()

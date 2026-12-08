@@ -151,6 +151,9 @@
                         <option value="25" {{ request('per_page')==25?'selected':'' }}>25/halaman</option>
                         <option value="50" {{ request('per_page')==50?'selected':'' }}>50/halaman</option>
                     </select>
+                    <a href="{{ route('peminjaman-buku.export', request()->only(['start_date', 'end_date', 'status', 'search'])) }}" class="btn btn-success">
+                        <i class="fas fa-file-excel me-1"></i>Export Excel
+                    </a>
                 </div>
             </div>
         </div>

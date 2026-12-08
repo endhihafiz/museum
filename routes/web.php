@@ -125,7 +125,10 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
     });
     Route::resource('peminjaman-koleksi', PeminjamanKoleksiController::class);
 
-    // Peminjaman Buku Routes (CRUD)
+    // Peminjaman Buku Routes
+    Route::prefix('peminjaman-buku')->name('peminjaman-buku.')->group(function () {
+        Route::get('/export', [PeminjamanBukuController::class, 'export'])->name('export');
+    });
     Route::resource('peminjaman-buku', PeminjamanBukuController::class);
 
     // ==========================================
