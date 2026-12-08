@@ -230,7 +230,7 @@
                 <!-- Current date badge -->
                 <div class="topbar-date-badge d-none d-lg-flex align-items-center gap-2">
                     <i class="fas fa-calendar-alt"></i>
-                    <span>{{ now()->isoFormat('dddd, D MMMM Y') }}</span>
+                    <span>{{ now()->locale('id')->isoFormat('dddd, D MMMM Y') }}</span>
                 </div>
 
                 <div class="navbar-divider d-none d-md-block"></div>

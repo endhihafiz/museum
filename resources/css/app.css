@@ -847,7 +847,8 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
     background: var(--museum-gold-pale);
     border: 1px solid var(--museum-border);
     font-size: .78rem;
-    color: var(--museum-text-muted);
+    font-weight: 600;
+    color: var(--museum-brown-mid);
     white-space: nowrap;
 }
 .topbar-date-badge i { color: var(--museum-gold); font-size: .75rem; }
