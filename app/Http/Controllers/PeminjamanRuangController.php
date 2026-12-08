@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PeminjamanRuang;
+use App\Support\LogAktivitas;
 use App\Models\Peminjam;
 use App\Models\Ruang;
 use Illuminate\Http\Request;
@@ -136,7 +137,8 @@ class PeminjamanRuangController extends Controller
             : null;
 
         try {
-            PeminjamanRuang::create($validated);
+            $peminjamanBaru = PeminjamanRuang::create($validated);
+            LogAktivitas::catat('dibuat', $peminjamanBaru, LogAktivitas::deskripsi('dibuat', 'peminjaman ruang', $peminjamanBaru));
             return redirect()->route('peminjaman-ruang.index')
                 ->with('success', 'Data peminjaman ruang berhasil disimpan!');
         } catch (\Exception $e) {
@@ -207,6 +209,7 @@ class PeminjamanRuangController extends Controller
 
         try {
             $peminjamanRuang->update($validated);
+            LogAktivitas::catat('diubah', $peminjamanRuang, LogAktivitas::deskripsi('diubah', 'peminjaman ruang', $peminjamanRuang));
             return redirect()->route('peminjaman-ruang.index')
                 ->with('success', 'Data peminjaman ruang berhasil diperbarui!');
         } catch (\Exception $e) {
@@ -222,6 +225,7 @@ class PeminjamanRuangController extends Controller
     {
         try {
             $peminjamanRuang->delete();
+            LogAktivitas::catat('dihapus', $peminjamanRuang, LogAktivitas::deskripsi('dihapus', 'peminjaman ruang', $peminjamanRuang));
             return redirect()->route('peminjaman-ruang.index')
                 ->with('success', 'Data peminjaman ruang berhasil dihapus!');
         } catch (\Exception $e) {

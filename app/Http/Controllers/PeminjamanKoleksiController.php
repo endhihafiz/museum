@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PeminjamanKoleksi;
+use App\Support\LogAktivitas;
 use App\Models\Peminjam;
 use App\Models\KoleksiMuseum;
 use Illuminate\Http\Request;
@@ -128,6 +129,8 @@ class PeminjamanKoleksiController extends Controller
         // Sinkronkan status koleksi di data master
         $peminjaman->koleksiMuseum?->sinkronkanStatusPeminjaman();
 
+        LogAktivitas::catat('dibuat', $peminjaman, LogAktivitas::deskripsi('dibuat', 'peminjaman koleksi', $peminjaman));
+
         return redirect()->route('peminjaman-koleksi.index')
             ->with('success', 'Data peminjaman koleksi berhasil ditambahkan.');
     }
@@ -194,6 +197,8 @@ class PeminjamanKoleksiController extends Controller
             KoleksiMuseum::find($koleksiBaruId)?->sinkronkanStatusPeminjaman();
         }
 
+        LogAktivitas::catat('diubah', $peminjamanKoleksi, LogAktivitas::deskripsi('diubah', 'peminjaman koleksi', $peminjamanKoleksi));
+
         return redirect()->route('peminjaman-koleksi.index')
             ->with('success', 'Data peminjaman koleksi berhasil diperbarui.');
     }
@@ -209,6 +214,8 @@ class PeminjamanKoleksiController extends Controller
 
         // Bebaskan status koleksi di data master bila tidak ada peminjaman aktif lain
         $koleksi?->sinkronkanStatusPeminjaman();
+
+        LogAktivitas::catat('dihapus', $peminjamanKoleksi, LogAktivitas::deskripsi('dihapus', 'peminjaman koleksi', $peminjamanKoleksi));
 
         return redirect()->route('peminjaman-koleksi.index')
             ->with('success', 'Data peminjaman koleksi berhasil dihapus.');

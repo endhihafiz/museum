@@ -118,6 +118,13 @@
                 </a>
             </div>
             <div class="nav-item">
+                <a href="{{ route('activity-logs.index') }}"
+                    class="nav-link {{ request()->routeIs('activity-logs.*') ? 'active' : '' }}">
+                    <i class="fas fa-history"></i>
+                    <span>Log Aktivitas</span>
+                </a>
+            </div>
+            <div class="nav-item">
                 <form action="{{ route('backup.store') }}" method="POST" onsubmit="return confirm('Buat backup database sekarang? File .sql akan langsung diunduh.')">
                     @csrf
                     <button type="submit" class="nav-link border-0 bg-transparent w-100 text-start">

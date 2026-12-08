@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ruang;
+use App\Support\LogAktivitas;
 use Illuminate\Http\Request;
 
 class RuangController extends Controller
@@ -43,7 +44,8 @@ class RuangController extends Controller
         ]);
 
         try {
-            Ruang::create($validated);
+            $ruangBaru = Ruang::create($validated);
+            LogAktivitas::catat('dibuat', $ruangBaru, LogAktivitas::deskripsi('dibuat', 'ruang', $ruangBaru));
             return redirect()->route('ruang.index')
                 ->with('success', 'Data ruang berhasil ditambahkan!');
         } catch (\Exception $e) {
@@ -78,6 +80,7 @@ class RuangController extends Controller
 
         try {
             $ruang->update($validated);
+            LogAktivitas::catat('diubah', $ruang, LogAktivitas::deskripsi('diubah', 'ruang', $ruang));
             return redirect()->route('ruang.index')
                 ->with('success', 'Data ruang berhasil diperbarui!');
         } catch (\Exception $e) {
@@ -91,6 +94,7 @@ class RuangController extends Controller
     {
         try {
             $ruang->delete();
+            LogAktivitas::catat('dihapus', $ruang, LogAktivitas::deskripsi('dihapus', 'ruang', $ruang));
             return redirect()->route('ruang.index')
                 ->with('success', 'Data ruang berhasil dihapus!');
         } catch (\Exception $e) {

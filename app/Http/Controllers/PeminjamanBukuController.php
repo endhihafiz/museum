@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PeminjamanBuku;
+use App\Support\LogAktivitas;
 use App\Models\Peminjam;
 use App\Models\KoleksiBuku;
 use Illuminate\Http\Request;
@@ -107,13 +108,15 @@ class PeminjamanBukuController extends Controller
 
         try {
             // F4: peminjaman aktif mengurangi stok buku terkait sebanyak 1
-            DB::transaction(function () use ($validated) {
-                PeminjamanBuku::create($validated);
+            $peminjamanBaru = null;
+            DB::transaction(function () use ($validated, &$peminjamanBaru) {
+                $peminjamanBaru = PeminjamanBuku::create($validated);
 
                 if ($validated['status'] === 'dipinjam') {
                     $this->kurangiStokBuku((int) $validated['koleksi_buku_id']);
                 }
             });
+            LogAktivitas::catat('dibuat', $peminjamanBaru, LogAktivitas::deskripsi('dibuat', 'peminjaman buku', $peminjamanBaru));
             return redirect()->route('peminjaman-buku.index')
                 ->with('success', 'Data peminjaman buku berhasil ditambahkan!');
         } catch (ValidationException $e) {
@@ -190,6 +193,7 @@ class PeminjamanBukuController extends Controller
 
                 $peminjamanBuku->update($validated);
             });
+            LogAktivitas::catat('diubah', $peminjamanBuku, LogAktivitas::deskripsi('diubah', 'peminjaman buku', $peminjamanBuku));
             return redirect()->route('peminjaman-buku.index')
                 ->with('success', 'Data peminjaman buku berhasil diperbarui!');
         } catch (ValidationException $e) {
@@ -212,6 +216,7 @@ class PeminjamanBukuController extends Controller
 
                 $peminjamanBuku->delete();
             });
+            LogAktivitas::catat('dihapus', $peminjamanBuku, LogAktivitas::deskripsi('dihapus', 'peminjaman buku', $peminjamanBuku));
             return redirect()->route('peminjaman-buku.index')
                 ->with('success', 'Data peminjaman buku berhasil dihapus!');
         } catch (\Exception $e) {

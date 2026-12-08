@@ -18,6 +18,7 @@ use App\Http\Controllers\PeminjamanBukuController;
 use App\Http\Controllers\PerawatanKoleksiController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\BackupController;
+use App\Http\Controllers\ActivityLogController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -96,6 +97,9 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 
         // Backup Database (satu klik, khusus admin)
         Route::post('/backup', [BackupController::class, 'store'])->name('backup.store');
+
+        // Log Aktivitas (audit trail, khusus admin)
+        Route::get('/activity-logs', [ActivityLogController::class, 'index'])->name('activity-logs.index');
     });
 
     // ==========================================

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\KategoriBuku;
 use App\Models\KoleksiBuku;
+use App\Support\LogAktivitas;
 use App\Exports\KoleksiBukuExport;
 use App\Imports\KoleksiBukuImport;
 use Illuminate\Http\Request;
@@ -93,7 +94,8 @@ class KoleksiBukuController extends Controller
         ]);
 
         try {
-            KoleksiBuku::create($validated);
+            $buku = KoleksiBuku::create($validated);
+            LogAktivitas::catat('dibuat', $buku, LogAktivitas::deskripsi('dibuat', 'koleksi buku', $buku));
 
             return redirect()->route('koleksi-buku.index')
                 ->with('success', 'Data buku berhasil ditambahkan!');
@@ -142,6 +144,7 @@ class KoleksiBukuController extends Controller
 
         try {
             $koleksiBuku->update($validated);
+            LogAktivitas::catat('diubah', $koleksiBuku, LogAktivitas::deskripsi('diubah', 'koleksi buku', $koleksiBuku));
 
             return redirect()->route('koleksi-buku.index')
                 ->with('success', 'Data buku berhasil diperbarui!');
@@ -159,6 +162,7 @@ class KoleksiBukuController extends Controller
     {
         try {
             $koleksiBuku->delete();
+            LogAktivitas::catat('dihapus', $koleksiBuku, LogAktivitas::deskripsi('dihapus', 'koleksi buku', $koleksiBuku));
 
             return redirect()->route('koleksi-buku.index')
                 ->with('success', 'Data buku berhasil dihapus!');

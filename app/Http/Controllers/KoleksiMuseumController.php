@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\KategoriKoleksi;
 use App\Models\KoleksiMuseum;
+use App\Support\LogAktivitas;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -82,7 +83,8 @@ class KoleksiMuseumController extends Controller
         }
 
         try {
-            KoleksiMuseum::create($validated);
+            $koleksi = KoleksiMuseum::create($validated);
+            LogAktivitas::catat('dibuat', $koleksi, LogAktivitas::deskripsi('dibuat', 'koleksi museum', $koleksi));
             return redirect()->route('koleksi-museum.index')
                 ->with('success', 'Data koleksi museum berhasil ditambahkan!');
         } catch (\Exception $e) {
@@ -140,6 +142,7 @@ class KoleksiMuseumController extends Controller
 
         try {
             $koleksiMuseum->update($validated);
+            LogAktivitas::catat('diubah', $koleksiMuseum, LogAktivitas::deskripsi('diubah', 'koleksi museum', $koleksiMuseum));
             return redirect()->route('koleksi-museum.index')
                 ->with('success', 'Data koleksi museum berhasil diperbarui!');
         } catch (\Exception $e) {
@@ -156,6 +159,7 @@ class KoleksiMuseumController extends Controller
                 Storage::disk('public')->delete($koleksiMuseum->foto);
             }
             $koleksiMuseum->delete();
+            LogAktivitas::catat('dihapus', $koleksiMuseum, LogAktivitas::deskripsi('dihapus', 'koleksi museum', $koleksiMuseum));
             return redirect()->route('koleksi-museum.index')
                 ->with('success', 'Data koleksi museum berhasil dihapus!');
         } catch (\Exception $e) {

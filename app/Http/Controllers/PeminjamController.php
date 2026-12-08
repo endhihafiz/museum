@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Peminjam;
+use App\Support\LogAktivitas;
 use Illuminate\Http\Request;
 
 class PeminjamController extends Controller
@@ -47,7 +48,8 @@ class PeminjamController extends Controller
         ]);
 
         try {
-            Peminjam::create($validated);
+            $peminjamBaru = Peminjam::create($validated);
+            LogAktivitas::catat('dibuat', $peminjamBaru, LogAktivitas::deskripsi('dibuat', 'peminjam', $peminjamBaru));
             return redirect()->route('peminjam.index')
                 ->with('success', 'Data peminjam berhasil ditambahkan!');
         } catch (\Exception $e) {
@@ -84,6 +86,7 @@ class PeminjamController extends Controller
 
         try {
             $peminjam->update($validated);
+            LogAktivitas::catat('diubah', $peminjam, LogAktivitas::deskripsi('diubah', 'peminjam', $peminjam));
             return redirect()->route('peminjam.index')
                 ->with('success', 'Data peminjam berhasil diperbarui!');
         } catch (\Exception $e) {
@@ -97,6 +100,7 @@ class PeminjamController extends Controller
     {
         try {
             $peminjam->delete();
+            LogAktivitas::catat('dihapus', $peminjam, LogAktivitas::deskripsi('dihapus', 'peminjam', $peminjam));
             return redirect()->route('peminjam.index')
                 ->with('success', 'Data peminjam berhasil dihapus!');
         } catch (\Exception $e) {
