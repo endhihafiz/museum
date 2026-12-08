@@ -7,6 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Museum Kartini — Admin Panel')</title>
     <meta name="description" content="Sistem Informasi Manajemen Museum Kartini">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
     <!-- Font Awesome -->
@@ -36,7 +37,7 @@
                     <span class="sidebar-logo-sub">Admin Panel</span>
                 </div>
             </a>
-            <button class="sidebar-toggle" id="sidebarToggle" title="Tutup/buka sidebar">
+            <button class="sidebar-toggle" id="sidebarToggle" title="Tutup/buka sidebar" aria-label="Tutup atau buka sidebar">
                 <i class="fas fa-chevron-left"></i>
             </button>
         </div>
@@ -207,7 +208,7 @@
         <nav class="top-navbar">
 
             <!-- Mobile hamburger -->
-            <button class="navbar-icon-btn d-md-none me-3 border-0" id="menuToggleMobile"
+            <button class="navbar-icon-btn d-md-none me-3 border-0" id="menuToggleMobile" aria-label="Buka menu navigasi"
                 style="background:transparent; border:none; width:auto; padding:.4rem">
                 <i class="fas fa-bars fa-lg" style="color:var(--museum-brown)"></i>
             </button>
@@ -217,7 +218,7 @@
                 <ol class="breadcrumb mb-0">
                     <li class="breadcrumb-item">
                         <a href="{{ url('/dashboard') }}">
-                            <i class="fas fa-landmark me-1" style="color:var(--museum-gold)"></i>
+                            <i class="fas fa-landmark me-1 text-museum-gold"></i>
                             Museum Kartini
                         </a>
                     </li>
@@ -229,9 +230,8 @@
             <div class="ms-auto d-flex align-items-center gap-2">
 
                 <!-- Current date badge -->
-                <div class="d-none d-lg-flex align-items-center gap-2 px-3 py-1 rounded-pill"
-                    style="background:var(--museum-gold-pale);border:1px solid var(--museum-border);font-size:.78rem;color:var(--museum-text-muted)">
-                    <i class="fas fa-calendar-alt" style="color:var(--museum-gold);font-size:.75rem"></i>
+                <div class="topbar-date-badge d-none d-lg-flex align-items-center gap-2">
+                    <i class="fas fa-calendar-alt"></i>
                     <span>{{ now()->isoFormat('dddd, D MMMM Y') }}</span>
                 </div>
 
@@ -318,9 +318,8 @@
         </div>
 
         <!-- Footer -->
-        <footer class="text-center py-3 mt-auto"
-            style="font-size:.75rem;color:var(--museum-text-muted);border-top:1px solid var(--museum-border);background:#fff">
-            &copy; {{ date('Y') }} <strong style="color:var(--museum-brown)">Museum Kartini</strong>
+        <footer class="page-footer mt-auto">
+            &copy; {{ date('Y') }} <strong>Museum Kartini</strong>
             &mdash; Sistem Informasi Manajemen Museum
         </footer>
 
