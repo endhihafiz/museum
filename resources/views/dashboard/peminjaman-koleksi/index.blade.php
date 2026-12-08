@@ -262,6 +262,7 @@
 @endsection
 
 @push('scripts')
+<script src="{{ asset('js/tab-scroll.js') }}"></script>
 <script>
     function searchTable() {
         const s = document.getElementById("searchInput").value.toLowerCase();
