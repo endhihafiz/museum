@@ -70,6 +70,7 @@ textarea { cursor: text; }
 
 /* --- Sidebar Header --- */
 .sidebar-header {
+    position: relative;
     padding: 1.25rem 1rem 1.25rem 1.25rem;
     border-bottom: 1px solid rgba(201,151,58,.2);
     display: flex;
@@ -119,16 +120,30 @@ textarea { cursor: text; }
 
 .sidebar.collapsed .sidebar-logo-text { opacity: 0; width: 0; }
 
+/* Tombol panah selalu menempel di sisi KANAN header (position:absolute
+   + right) di kedua keadaan — saat sidebar menyempit, header ikut
+   menyempit dan tombolnya meluncur halus ke kiri mengikuti tepi kanan,
+   sampai berakhir menimpa ubin logo. Durasi/easing disamakan dengan
+   transisi lebar sidebar agar gerakannya serempak. */
 .sidebar-toggle {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
     background: rgba(255,255,255,.06);
     border: 1px solid rgba(255,255,255,.1);
     border-radius: var(--radius-sm);
     cursor: pointer;
     padding: .4rem .5rem;
     color: rgba(255,255,255,.6);
-    transition: all .25s;
+    transition: right .3s cubic-bezier(.4,0,.2,1),
+                width .3s cubic-bezier(.4,0,.2,1),
+                height .3s cubic-bezier(.4,0,.2,1),
+                box-shadow .3s,
+                background .25s, color .25s, border-color .25s;
     flex-shrink: 0;
     line-height: 1;
+    z-index: 2;
 }
 
 .sidebar-toggle:hover {
@@ -148,7 +163,10 @@ textarea { cursor: text; }
 
 .sidebar.collapsed .sidebar-toggle {
     position: absolute;
-    left: 1.25rem;
+    /* Diukur dari kanan agar tombol meluncur mengikuti penyempitan
+       header: pada lebar tertutup 72px, right:.75rem + lebar 40px
+       menempatkan tombol persis di atas ubin logo (tepi kiri 1.25rem). */
+    right: .75rem;
     top: 50%;
     transform: translateY(-50%);
     width: 40px;
