@@ -178,7 +178,7 @@ class KoleksiBukuController extends Controller
     public function export(Request $request)
     {
         try {
-            $fileName = 'koleksi_buku_' . date('Y-m-d_H-i-s') . '.xlsx';
+            $fileName = 'koleksi_buku_' . now()->format('Ymd_His') . '.xlsx';
 
             return Excel::download(
                 new KoleksiBukuExport(
@@ -237,39 +237,34 @@ class KoleksiBukuController extends Controller
             $path = storage_path('app/temp/' . $filename);
 
             $import = new KoleksiBukuImport();
-            $data = Excel::toArray($import, $path);
 
-            $successCount = 0;
-            $failCount = 0;
-            $errors = [];
-
-            foreach ($data[0] as $rowIndex => $row) {
-                if (empty($row['judul_buku'] ?? $row['judul'] ?? null)) {
-                    $failCount++;
-                    continue;
-                }
-
-                try {
-                    $import->model($row);
-                    $successCount++;
-                } catch (\Exception $e) {
-                    $failCount++;
-                    $errors[] = "Baris " . ($rowIndex + 2) . ": " . $e->getMessage();
-                }
-            }
-
-            $message = "Import berhasil: {$successCount} buku ditambahkan/diperbarui";
-            if ($failCount > 0) {
-                $message .= ", {$failCount} baris gagal";
-            }
+            // Gunakan Excel::import agar WithValidation + SkipsFailures pada
+            // kelas import benar-benar berjalan (pola yang sama seperti modul
+            // lain). Excel::toArray + memanggil model() manual melewati
+            // validasi dan membuang laporan kegagalan baris.
+            Excel::import($import, $path);
 
             // Hapus file sementara setelah selesai
             if (file_exists($path)) {
                 unlink($path);
             }
 
+            $successCount = $import->rowCount;
+            $failures     = $import->failures();
+            $failCount    = $failures->count();
+
+            $errors = [];
+            foreach ($failures->take(10) as $failure) {
+                $errors[] = 'Baris ' . $failure->row() . ': ' . implode('; ', $failure->errors());
+            }
+
+            $message = "Import selesai: {$successCount} buku ditambahkan/diperbarui";
+            if ($failCount > 0) {
+                $message .= ", {$failCount} baris gagal validasi dan dilewati";
+            }
+
             return redirect()->route('koleksi-buku.index')
-                ->with('success', $message)
+                ->with($successCount > 0 ? 'success' : 'warning', $message)
                 ->with('errors', $errors);
         } catch (ValidationException $e) {
             return redirect()->back()

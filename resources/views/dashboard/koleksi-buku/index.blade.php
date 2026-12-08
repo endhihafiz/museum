@@ -222,7 +222,7 @@
                             @endif
                             @auth
                                 @if (auth()->user()->isAdmin())
-                                    <a href="{{ route('koleksi-buku.export') }}" class="btn btn-success">
+                                    <a href="{{ route('koleksi-buku.export', request()->only(['kategori_id', 'kondisi'])) }}" class="btn btn-success">
                                         <i class="fas fa-file-excel me-1"></i>Export
                                     </a>
                                 @endif

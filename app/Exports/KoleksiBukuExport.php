@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Exports\Concerns\StyledExport;
 use App\Models\KoleksiBuku;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -14,6 +15,8 @@ use PhpOffice\PhpSpreadsheet\Style\Border;
 
 class KoleksiBukuExport implements FromCollection, WithHeadings, WithStyles, WithColumnWidths
 {
+    use StyledExport;
+
     protected $startDate;
     protected $endDate;
     protected $kategori;
@@ -119,22 +122,8 @@ class KoleksiBukuExport implements FromCollection, WithHeadings, WithStyles, Wit
      */
     public function styles($sheet)
     {
-        $sheet->getStyle('1')->applyFromArray([
-            'font' => [
-                'bold' => true,
-                'size' => 12,
-                'color' => ['rgb' => 'FFFFFF'],
-            ],
-            'fill' => [
-                'fillType' => Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '1D4ED8'],
-            ],
-            'alignment' => [
-                'horizontal' => Alignment::HORIZONTAL_CENTER,
-                'vertical' => Alignment::VERTICAL_CENTER,
-                'wrapText' => true,
-            ],
-        ]);
+        // Header: gaya tema museum bersama + bekukan baris header
+        $this->applyMuseumHeader($sheet, 'J');
 
         // Apply alignment to data rows
         $sheet->getStyle('A:J')->applyFromArray([

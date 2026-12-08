@@ -15,6 +15,9 @@ class KoleksiBukuImport implements ToModel, WithHeadingRow, SkipsEmptyRows, With
 {
     use SkipsFailures;
 
+    /** Jumlah baris yang berhasil disimpan (dibaca controller untuk flash). */
+    public $rowCount = 0;
+
     public function model(array $row)
     {
         // Skip if no judul (title) is provided
@@ -56,6 +59,8 @@ class KoleksiBukuImport implements ToModel, WithHeadingRow, SkipsEmptyRows, With
         if (!empty($kategori)) {
             $kategoriId = KategoriBuku::firstOrCreate(['nama' => trim($kategori)])->id;
         }
+
+        $this->rowCount++;
 
         // Create or update record
         return KoleksiBuku::updateOrCreate(
