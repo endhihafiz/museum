@@ -347,17 +347,19 @@
 
             if (!sidebar) return;
 
-            // Restore desktop collapsed state
+            // Sidebar selalu mulai TERBUKA di desktop: jangan pulihkan
+            // keadaan tertutup dari kunjungan sebelumnya, dan bersihkan
+            // status lama yang mungkin masih tersimpan di browser.
             if (window.innerWidth > 768) {
-                const saved = localStorage.getItem('sidebarCollapsed');
-                if (saved === 'true') sidebar.classList.add('collapsed');
+                sidebar.classList.remove('collapsed');
+                try { localStorage.removeItem('sidebarCollapsed'); } catch(e) {}
             }
 
-            // Desktop toggle
+            // Desktop toggle (hanya berlaku selama halaman ini dibuka,
+            // tidak disimpan — halaman berikutnya selalu mulai terbuka)
             toggle?.addEventListener('click', e => {
                 e.preventDefault();
                 sidebar.classList.toggle('collapsed');
-                localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
             });
 
             // Mobile toggle
