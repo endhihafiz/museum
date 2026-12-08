@@ -11,6 +11,7 @@ use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\PeminjamanRuangExport;
+use App\Imports\PeminjamanRuangImport;
 
 class PeminjamanRuangController extends Controller
 {
@@ -266,16 +267,28 @@ class PeminjamanRuangController extends Controller
             $file->storeAs('temp', $filename, 'local');
             $path = storage_path('app/temp/' . $filename);
 
-            $import = new \App\Imports\PeminjamanRuangImport();
+            $import = new PeminjamanRuangImport();
             Excel::import($import, $path);
 
             if (file_exists($path)) unlink($path);
 
+            // Pola pelaporan sama seperti import Peminjaman Koleksi:
+            // jumlah sukses dan jumlah baris gagal sama-sama dilaporkan.
             if ($import->rowCount > 0) {
-                return redirect()->back()->with('success', 'Berhasil mengimport ' . $import->rowCount . ' data!');
-            } else {
-                return redirect()->back()->with('warning', 'Tidak ada data yang diimport. Periksa format file.');
+                $message = 'Berhasil mengimport ' . $import->rowCount . ' data!';
+                if ($import->failCount > 0) {
+                    $message .= ' ' . $import->failCount . ' baris gagal dan dilewati.';
+                }
+
+                return redirect()->back()->with('success', $message);
             }
+
+            $warning = 'Tidak ada data yang diimport. Periksa format file.';
+            if ($import->failCount > 0) {
+                $warning = 'Tidak ada data yang diimport. ' . $import->failCount . ' baris gagal dan dilewati. Periksa format file.';
+            }
+
+            return redirect()->back()->with('warning', $warning);
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Gagal import: ' . $e->getMessage());
         }
@@ -286,7 +299,15 @@ class PeminjamanRuangController extends Controller
      */
     public function downloadTemplate()
     {
-        $path = public_path('templates/Template_Peminjaman_Ruang.xlsx');
-        return response()->download($path);
+        try {
+            // Template digenerate dari kelas export (mode template) agar
+            // kolom & gayanya selalu sama dengan export dan kontrak import.
+            return Excel::download(
+                new PeminjamanRuangExport(null, null, true),
+                'template_peminjaman_ruang.xlsx'
+            );
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal download template: ' . $e->getMessage());
+        }
     }
 }
