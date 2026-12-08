@@ -10,7 +10,7 @@ class Peminjam extends Model
     use HasFactory;
 
     protected $table = 'peminjams';
-    protected $fillable = ['nama', 'email', 'no_hp', 'alamat'];
+    protected $fillable = ['nama', 'email', 'no_hp', 'alamat', 'instansi'];
 
     // Relasi 1: Peminjam -> PeminjamanRuang
     public function peminjamanRuangs()

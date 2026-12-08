@@ -43,6 +43,10 @@
                     <div class="detail-value">{{ $peminjam->nama }}</div>
                 </div>
                 <div class="detail-row">
+                    <div class="detail-label">Instansi</div>
+                    <div class="detail-value">{{ $peminjam->instansi ?? '-' }}</div>
+                </div>
+                <div class="detail-row">
                     <div class="detail-label">Email</div>
                     <div class="detail-value">{{ $peminjam->email ?? '-' }}</div>
                 </div>

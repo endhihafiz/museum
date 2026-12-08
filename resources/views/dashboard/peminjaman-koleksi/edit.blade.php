@@ -32,7 +32,7 @@
                                 @foreach($peminjams as $p)
                                     <option value="{{ $p->id }}"
                                         {{ old('peminjam_id', $peminjamanKoleksi->peminjam_id)==$p->id?'selected':'' }}>
-                                        {{ $p->nama }} {{ $p->no_hp ? '('.$p->no_hp.')' : '' }}
+                                        {{ $p->nama }}{{ $p->instansi ? ' — '.$p->instansi : '' }} {{ $p->no_hp ? '('.$p->no_hp.')' : '' }}
                                     </option>
                                 @endforeach
                             </select>

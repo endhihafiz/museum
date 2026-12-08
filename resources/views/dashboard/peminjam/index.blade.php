@@ -102,10 +102,11 @@
                         <thead class="table-light">
                             <tr>
                                 <th class="ps-4" style="width:5%">No</th>
-                                <th style="width:22%">Nama</th>
-                                <th style="width:22%">Email</th>
-                                <th style="width:15%">No HP</th>
-                                <th style="width:25%">Alamat</th>
+                                <th style="width:20%">Nama</th>
+                                <th style="width:19%">Email</th>
+                                <th style="width:13%">No HP</th>
+                                <th style="width:16%">Instansi</th>
+                                <th style="width:21%">Alamat</th>
                                 <th class="pe-4 text-center" style="width:11%">Aksi</th>
                             </tr>
                         </thead>
@@ -124,6 +125,7 @@
                                     </td>
                                     <td>{{ $peminjam->email ?? '-' }}</td>
                                     <td>{{ $peminjam->no_hp ?? '-' }}</td>
+                                    <td>{{ $peminjam->instansi ?? '-' }}</td>
                                     <td><small class="text-muted">{{ Str::limit($peminjam->alamat, 50) ?? '-' }}</small></td>
                                     <td class="pe-4 text-center" onclick="event.stopPropagation()">
                                         <div class="d-flex justify-content-center gap-1">

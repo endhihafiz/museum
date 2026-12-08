@@ -47,6 +47,15 @@
                                 id="no_hp" name="no_hp" value="{{ old('no_hp', $peminjam->no_hp) }}">
                             @error('no_hp') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="instansi" class="form-label fw-bold">
+                                <i class="fas fa-building text-secondary me-1"></i>Instansi
+                            </label>
+                            <input type="text" class="form-control @error('instansi') is-invalid @enderror"
+                                id="instansi" name="instansi" value="{{ old('instansi', $peminjam->instansi) }}"
+                                placeholder="Nama sekolah / lembaga / komunitas (opsional)">
+                            @error('instansi') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
                     </div>
                     <div class="mb-4">
                         <label for="alamat" class="form-label fw-bold">

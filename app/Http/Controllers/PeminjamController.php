@@ -35,10 +35,11 @@ class PeminjamController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama'   => 'required|string|max:255',
-            'email'  => 'nullable|email|max:255|unique:peminjams,email',
-            'no_hp'  => 'nullable|string|max:20',
-            'alamat' => 'nullable|string|max:500',
+            'nama'     => 'required|string|max:255',
+            'email'    => 'nullable|email|max:255|unique:peminjams,email',
+            'no_hp'    => 'nullable|string|max:20',
+            'alamat'   => 'nullable|string|max:500',
+            'instansi' => 'nullable|string|max:255',
         ], [
             'nama.required'  => 'Nama peminjam wajib diisi.',
             'email.email'    => 'Format email tidak valid.',
@@ -70,10 +71,11 @@ class PeminjamController extends Controller
     public function update(Request $request, Peminjam $peminjam)
     {
         $validated = $request->validate([
-            'nama'   => 'required|string|max:255',
-            'email'  => 'nullable|email|max:255|unique:peminjams,email,' . $peminjam->id,
-            'no_hp'  => 'nullable|string|max:20',
-            'alamat' => 'nullable|string|max:500',
+            'nama'     => 'required|string|max:255',
+            'email'    => 'nullable|email|max:255|unique:peminjams,email,' . $peminjam->id,
+            'no_hp'    => 'nullable|string|max:20',
+            'alamat'   => 'nullable|string|max:500',
+            'instansi' => 'nullable|string|max:255',
         ], [
             'nama.required'  => 'Nama peminjam wajib diisi.',
             'email.email'    => 'Format email tidak valid.',
