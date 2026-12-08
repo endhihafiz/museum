@@ -44,7 +44,7 @@
                                 <option value="">-- Pilih Buku --</option>
                                 @foreach($koleksiBukus as $b)
                                     <option value="{{ $b->id }}" {{ old('koleksi_buku_id')==$b->id?'selected':'' }}>
-                                        {{ $b->judul }} — {{ $b->penulis }}
+                                        {{ $b->judul }} — {{ $b->penulis }} (Stok: {{ $b->stok }})
                                     </option>
                                 @endforeach
                             </select>

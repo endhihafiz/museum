@@ -6,10 +6,38 @@ use App\Models\PeminjamanBuku;
 use App\Models\Peminjam;
 use App\Models\KoleksiBuku;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
 
 class PeminjamanBukuController extends Controller
 {
+    /**
+     * F4: Kurangi stok buku sebanyak 1 eksemplar (dipanggil di dalam transaksi).
+     * Menolak dengan ValidationException bila stok habis, agar stok tidak
+     * pernah negatif. lockForUpdate menjaga pengurangan tetap atomik.
+     */
+    private function kurangiStokBuku(int $koleksiBukuId): void
+    {
+        $buku = KoleksiBuku::lockForUpdate()->find($koleksiBukuId);
+
+        if (! $buku || (int) $buku->stok < 1) {
+            throw ValidationException::withMessages([
+                'koleksi_buku_id' => 'Stok buku ini habis, tidak dapat dipinjam.',
+            ]);
+        }
+
+        $buku->decrement('stok');
+    }
+
+    /**
+     * F4: Kembalikan stok buku sebanyak 1 eksemplar (dipanggil di dalam transaksi).
+     */
+    private function tambahStokBuku(int $koleksiBukuId): void
+    {
+        KoleksiBuku::find($koleksiBukuId)?->increment('stok');
+    }
+
     public function index(Request $request)
     {
         $query = PeminjamanBuku::with(['peminjam', 'koleksiBuku']);
@@ -78,9 +106,18 @@ class PeminjamanBukuController extends Controller
             : null;
 
         try {
-            PeminjamanBuku::create($validated);
+            // F4: peminjaman aktif mengurangi stok buku terkait sebanyak 1
+            DB::transaction(function () use ($validated) {
+                PeminjamanBuku::create($validated);
+
+                if ($validated['status'] === 'dipinjam') {
+                    $this->kurangiStokBuku((int) $validated['koleksi_buku_id']);
+                }
+            });
             return redirect()->route('peminjaman-buku.index')
                 ->with('success', 'Data peminjaman buku berhasil ditambahkan!');
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (\Exception $e) {
             return redirect()->back()
                 ->with('error', 'Gagal menyimpan data: ' . $e->getMessage())
@@ -124,10 +161,39 @@ class PeminjamanBukuController extends Controller
             $validated['tanggal_kembali_aktual'] = null;
         }
 
+        // F4: transisi stok dihitung dari status & buku LAMA vs BARU agar tidak dobel hitung.
+        // - Aktif lama keluar dari buku lama (status berubah ke 'dikembalikan'
+        //   ATAU buku diganti selagi aktif): buku lama +1.
+        // - Masuk aktif ke buku baru (sebelumnya 'dikembalikan' ATAU buku
+        //   diganti selagi aktif): buku baru -1 (dengan penjagaan stok habis).
+        // - Aktif -> aktif buku sama, atau tidak aktif -> tidak aktif: stok tetap.
+        $statusLama = $peminjamanBuku->status;
+        $bukuLamaId = (int) $peminjamanBuku->koleksi_buku_id;
+        $statusBaru = $validated['status'];
+        $bukuBaruId = (int) $validated['koleksi_buku_id'];
+
+        $keluarDariBukuLama = $statusLama === 'dipinjam'
+            && ($statusBaru !== 'dipinjam' || $bukuBaruId !== $bukuLamaId);
+        $masukKeBukuBaru = $statusBaru === 'dipinjam'
+            && ($statusLama !== 'dipinjam' || $bukuBaruId !== $bukuLamaId);
+
         try {
-            $peminjamanBuku->update($validated);
+            DB::transaction(function () use ($peminjamanBuku, $validated, $keluarDariBukuLama, $masukKeBukuBaru, $bukuLamaId, $bukuBaruId) {
+                // Kurangi dulu (dengan penjagaan stok) sebelum menambah, agar
+                // kegagalan validasi membatalkan seluruh transaksi.
+                if ($masukKeBukuBaru) {
+                    $this->kurangiStokBuku($bukuBaruId);
+                }
+                if ($keluarDariBukuLama) {
+                    $this->tambahStokBuku($bukuLamaId);
+                }
+
+                $peminjamanBuku->update($validated);
+            });
             return redirect()->route('peminjaman-buku.index')
                 ->with('success', 'Data peminjaman buku berhasil diperbarui!');
+        } catch (ValidationException $e) {
+            throw $e;
         } catch (\Exception $e) {
             return redirect()->back()
                 ->with('error', 'Gagal memperbarui data: ' . $e->getMessage())
@@ -138,7 +204,14 @@ class PeminjamanBukuController extends Controller
     public function destroy(PeminjamanBuku $peminjamanBuku)
     {
         try {
-            $peminjamanBuku->delete();
+            // F4: menghapus peminjaman yang masih aktif mengembalikan stok buku +1
+            DB::transaction(function () use ($peminjamanBuku) {
+                if ($peminjamanBuku->status === 'dipinjam') {
+                    $this->tambahStokBuku((int) $peminjamanBuku->koleksi_buku_id);
+                }
+
+                $peminjamanBuku->delete();
+            });
             return redirect()->route('peminjaman-buku.index')
                 ->with('success', 'Data peminjaman buku berhasil dihapus!');
         } catch (\Exception $e) {
