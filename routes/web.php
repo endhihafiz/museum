@@ -15,6 +15,7 @@ use App\Http\Controllers\KategoriKoleksiController;
 use App\Http\Controllers\KoleksiMuseumController;
 use App\Http\Controllers\RuangController;
 use App\Http\Controllers\PeminjamanBukuController;
+use App\Http\Controllers\PerawatanKoleksiController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -111,6 +112,13 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 
     // Peminjaman Buku Routes (CRUD)
     Route::resource('peminjaman-buku', PeminjamanBukuController::class);
+
+    // ==========================================
+    // PERAWATAN / KONSERVASI KOLEKSI
+    // ==========================================
+
+    // Perawatan Koleksi Routes (CRUD, operasional: admin & petugas)
+    Route::resource('perawatan-koleksi', PerawatanKoleksiController::class);
 
     // ==========================================
     // BUKU / KOLEKSI BUKU

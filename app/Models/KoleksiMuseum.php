@@ -24,6 +24,12 @@ class KoleksiMuseum extends Model
         return $this->hasMany(PeminjamanKoleksi::class, 'koleksi_museum_id');
     }
 
+    // Relasi: KoleksiMuseum -> PerawatanKoleksi
+    public function perawatanKoleksis()
+    {
+        return $this->hasMany(PerawatanKoleksi::class, 'koleksi_museum_id');
+    }
+
     /**
      * Sinkronkan status koleksi dengan data peminjaman koleksi:
      * - Masih ada peminjaman berstatus 'dipinjam' -> status koleksi 'dipinjam'

@@ -94,7 +94,9 @@ class KoleksiMuseumController extends Controller
 
     public function show(KoleksiMuseum $koleksiMuseum)
     {
-        $koleksiMuseum->load(['kategori', 'peminjamanKoleksis.peminjam']);
+        $koleksiMuseum->load(['kategori', 'peminjamanKoleksis.peminjam', 'perawatanKoleksis' => function ($q) {
+            $q->orderByDesc('tanggal_perawatan')->orderByDesc('id');
+        }]);
         return view('dashboard.koleksi-museum.show', compact('koleksiMuseum'));
     }
 

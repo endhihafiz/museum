@@ -137,6 +137,17 @@
                 </a>
             </div>
 
+            <!-- PERAWATAN KOLEKSI -->
+            <div class="sidebar-section-title mt-2">Perawatan</div>
+
+            <div class="nav-item">
+                <a href="{{ route('perawatan-koleksi.index') }}"
+                    class="nav-link {{ request()->routeIs('perawatan-koleksi.*') ? 'active' : '' }}">
+                    <i class="fas fa-tools"></i>
+                    <span>Perawatan Koleksi</span>
+                </a>
+            </div>
+
             @if(auth()->user()->isAdmin())
             <!-- KOLEKSI BUKU -->
             <div class="sidebar-section-title mt-2">Perpustakaan</div>

@@ -120,6 +120,41 @@
                 </div>
             </div>
             @endif
+
+            <div class="detail-section">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom:2px solid #e5e7eb">
+                    <h5 class="mb-0 pb-0" style="border-bottom:none"><i class="fas fa-tools text-info me-2"></i>Riwayat Perawatan</h5>
+                    <a href="{{ route('perawatan-koleksi.create', ['koleksi_museum_id' => $koleksiMuseum->id]) }}" class="btn btn-sm btn-success">
+                        <i class="fas fa-plus me-1"></i>Tambah Perawatan
+                    </a>
+                </div>
+                @if($koleksiMuseum->perawatanKoleksis->count() > 0)
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Jenis Perawatan</th>
+                                <th>Petugas</th>
+                                <th>Catatan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach($koleksiMuseum->perawatanKoleksis as $perawatan)
+                            <tr>
+                                <td>{{ $perawatan->tanggal_perawatan?->format('d M Y') }}</td>
+                                <td>{{ $perawatan->jenis_perawatan }}</td>
+                                <td>{{ $perawatan->petugas }}</td>
+                                <td>{{ $perawatan->catatan ?? '-' }}</td>
+                            </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+                @else
+                <p class="text-muted mb-0">Belum ada riwayat perawatan untuk koleksi ini.</p>
+                @endif
+            </div>
         </div>
 
         <div class="col-lg-4">
