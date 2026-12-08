@@ -43,7 +43,7 @@
         </div>
 
         <!-- Navigation -->
-        <nav class="sidebar-nav">
+                <nav class="sidebar-nav">
 
             <!-- Dashboard -->
             <div class="nav-item">
@@ -79,63 +79,6 @@
                 </a>
             </div>
 
-            <!-- DATA MASTER -->
-            <div class="sidebar-section-title mt-2">Data Master</div>
-
-            <div class="nav-item">
-                <a href="{{ route('peminjam.index') }}"
-                    class="nav-link {{ request()->routeIs('peminjam.*') ? 'active' : '' }}">
-                    <i class="fas fa-users"></i>
-                    <span>Peminjam</span>
-                </a>
-            </div>
-            @if(auth()->user()->isAdmin())
-            <div class="nav-item">
-                <a href="{{ route('koleksi-museum.index') }}"
-                    class="nav-link {{ request()->routeIs('koleksi-museum.*') ? 'active' : '' }}">
-                    <i class="fas fa-monument"></i>
-                    <span>Koleksi Museum</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('kategori-koleksi.index') }}"
-                    class="nav-link {{ request()->routeIs('kategori-koleksi.*') ? 'active' : '' }}">
-                    <i class="fas fa-tags"></i>
-                    <span>Kategori Koleksi</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('ruang.index') }}"
-                    class="nav-link {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
-                    <i class="fas fa-door-open"></i>
-                    <span>Ruang</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('users.index') }}"
-                    class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
-                    <i class="fas fa-user-cog"></i>
-                    <span>Kelola Pengguna</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <a href="{{ route('activity-logs.index') }}"
-                    class="nav-link {{ request()->routeIs('activity-logs.*') ? 'active' : '' }}">
-                    <i class="fas fa-history"></i>
-                    <span>Log Aktivitas</span>
-                </a>
-            </div>
-            <div class="nav-item">
-                <form action="{{ route('backup.store') }}" method="POST" onsubmit="return confirm('Buat backup database sekarang? File .sql akan langsung diunduh.')">
-                    @csrf
-                    <button type="submit" class="nav-link border-0 bg-transparent w-100 text-start">
-                        <i class="fas fa-database"></i>
-                        <span>Backup Database</span>
-                    </button>
-                </form>
-            </div>
-            @endif
-
             <!-- PEMINJAMAN -->
             <div class="sidebar-section-title mt-2">Peminjaman</div>
 
@@ -161,9 +104,18 @@
                 </a>
             </div>
 
-            <!-- PERAWATAN KOLEKSI -->
-            <div class="sidebar-section-title mt-2">Perawatan</div>
+            <!-- KOLEKSI & DATA MASTER -->
+            <div class="sidebar-section-title mt-2">Koleksi & Data Master</div>
 
+            @if(auth()->user()->isAdmin())
+            <div class="nav-item">
+                <a href="{{ route('koleksi-museum.index') }}"
+                    class="nav-link {{ request()->routeIs('koleksi-museum.*') ? 'active' : '' }}">
+                    <i class="fas fa-monument"></i>
+                    <span>Koleksi Museum</span>
+                </a>
+            </div>
+            @endif
             <div class="nav-item">
                 <a href="{{ route('perawatan-koleksi.index') }}"
                     class="nav-link {{ request()->routeIs('perawatan-koleksi.*') ? 'active' : '' }}">
@@ -171,11 +123,14 @@
                     <span>Perawatan Koleksi</span>
                 </a>
             </div>
-
             @if(auth()->user()->isAdmin())
-            <!-- KOLEKSI BUKU -->
-            <div class="sidebar-section-title mt-2">Perpustakaan</div>
-
+            <div class="nav-item">
+                <a href="{{ route('kategori-koleksi.index') }}"
+                    class="nav-link {{ request()->routeIs('kategori-koleksi.*') ? 'active' : '' }}">
+                    <i class="fas fa-tags"></i>
+                    <span>Kategori Koleksi</span>
+                </a>
+            </div>
             <div class="nav-item">
                 <a href="{{ route('koleksi-buku.index') }}"
                     class="nav-link {{ request()->routeIs('koleksi-buku.*') ? 'active' : '' }}">
@@ -189,6 +144,49 @@
                     <i class="fas fa-tags"></i>
                     <span>Kategori Buku</span>
                 </a>
+            </div>
+            <div class="nav-item">
+                <a href="{{ route('ruang.index') }}"
+                    class="nav-link {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
+                    <i class="fas fa-door-open"></i>
+                    <span>Ruang</span>
+                </a>
+            </div>
+            @endif
+            <div class="nav-item">
+                <a href="{{ route('peminjam.index') }}"
+                    class="nav-link {{ request()->routeIs('peminjam.*') ? 'active' : '' }}">
+                    <i class="fas fa-users"></i>
+                    <span>Peminjam</span>
+                </a>
+            </div>
+
+            @if(auth()->user()->isAdmin())
+            <!-- ADMINISTRASI -->
+            <div class="sidebar-section-title mt-2">Administrasi</div>
+
+            <div class="nav-item">
+                <a href="{{ route('users.index') }}"
+                    class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                    <i class="fas fa-user-cog"></i>
+                    <span>Kelola Pengguna</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{{ route('activity-logs.index') }}"
+                    class="nav-link {{ request()->routeIs('activity-logs.*') ? 'active' : '' }}">
+                    <i class="fas fa-history"></i>
+                    <span>Log Aktivitas</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <form action="{{ route('backup.store') }}" method="POST" onsubmit="return confirm('Buat backup database sekarang? File .sql akan langsung diunduh.')">
+                    @csrf
+                    <button type="submit" class="nav-link border-0 bg-transparent w-100 text-start">
+                        <i class="fas fa-database"></i>
+                        <span>Backup Database</span>
+                    </button>
+                </form>
             </div>
             @endif
 
@@ -413,3 +411,4 @@
 
 </body>
 </html>
+
