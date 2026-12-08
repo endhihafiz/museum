@@ -10,14 +10,14 @@
             <p class="text-muted mb-0">Kelola data peminjaman koleksi museum</p>
         </div>
         <div class="col-md-6 text-end">
-            @auth @if(auth()->user()->isAdmin())
+            @auth
                 <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#importModal">
                     <i class="fas fa-file-import me-2"></i>Import Excel
                 </button>
                 <a href="{{ route('peminjaman-koleksi.create') }}" class="btn btn-success">
                     <i class="fas fa-plus me-2"></i>Tambah Peminjaman Baru
                 </a>
-            @endif @endauth
+            @endauth
         </div>
     </div>
 
@@ -71,7 +71,7 @@
                         </thead>
                         <tbody>
                             @foreach($peminjamans as $peminjaman)
-                                <tr>
+                                <tr onclick="window.location='{{ route('peminjaman-koleksi.show', $peminjaman) }}'" style="cursor:pointer">
                                     <td class="ps-4">
                                         {{ ($peminjamans->currentPage()-1)*$peminjamans->perPage()+$loop->iteration }}
                                     </td>
@@ -94,9 +94,9 @@
                                             <span class="badge bg-warning text-dark">Belum Dikembalikan</span>
                                         @endif
                                     </td>
-                                    <td class="text-center pe-4">
+                                    <td class="text-center pe-4" onclick="event.stopPropagation()">
                                         <div class="d-flex justify-content-center gap-2">
-                                            @auth @if(auth()->user()->isAdmin())
+                                            @auth
                                                 <a href="{{ route('peminjaman-koleksi.edit', $peminjaman) }}"
                                                     class="btn btn-sm btn-warning" title="Edit">
                                                     <i class="fas fa-edit"></i>
@@ -106,7 +106,7 @@
                                                     title="Hapus">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
-                                            @endif @endauth
+                                            @endauth
                                         </div>
                                     </td>
                                 </tr>
@@ -126,11 +126,11 @@
                 <div class="text-center py-5">
                     <i class="fas fa-box-open text-muted fa-3x mb-3"></i>
                     <p class="text-muted">Belum ada data peminjaman koleksi</p>
-                    @auth @if(auth()->user()->isAdmin())
+                    @auth
                         <a href="{{ route('peminjaman-koleksi.create') }}" class="btn btn-primary btn-sm">
                             <i class="fas fa-plus me-1"></i>Tambah Peminjaman Pertama
                         </a>
-                    @endif @endauth
+                    @endauth
                 </div>
             @endif
         </div>

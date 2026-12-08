@@ -39,9 +39,7 @@
                                     Waktu
                                 </th>
                                 @auth
-                                    @if (auth()->user()->isAdmin())
                                         <th class="text-center fw-bold">Aksi</th>
-                                    @endif
                                 @endauth
                             </tr>
                         </thead>
@@ -233,7 +231,7 @@
             }
 
             data.details.forEach(detail => {
-                const isAdmin = {{ auth()->check() && auth()->user()->isAdmin() ? 'true' : 'false' }};
+                const isAdmin = true; // admin & petugas sama-sama boleh kelola detail; akses dijaga middleware route
 
                 // Format waktu
                 const createdAt = detail.created_at ? new Date(detail.created_at).toLocaleString('id-ID', {

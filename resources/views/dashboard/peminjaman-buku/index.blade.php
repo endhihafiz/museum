@@ -19,11 +19,11 @@
             <p class="text-muted mb-0">Kelola data peminjaman buku perpustakaan museum</p>
         </div>
         <div class="col-md-6 text-end">
-            @auth @if(auth()->user()->isAdmin())
+            @auth
                 <a href="{{ route('peminjaman-buku.create') }}" class="btn btn-success">
                     <i class="fas fa-plus me-2"></i>Tambah Peminjaman
                 </a>
-            @endif @endauth
+            @endauth
         </div>
     </div>
 
@@ -157,7 +157,7 @@
                                 </td>
                                 <td class="pe-4 text-center" onclick="event.stopPropagation()">
                                     <div class="d-flex justify-content-center gap-1">
-                                        @auth @if(auth()->user()->isAdmin())
+                                        @auth
                                             <a href="{{ route('peminjaman-buku.edit', $peminjaman) }}"
                                                 class="btn btn-sm btn-warning" title="Edit">
                                                 <i class="fas fa-edit"></i>
@@ -167,7 +167,7 @@
                                                 title="Hapus">
                                                 <i class="fas fa-trash"></i>
                                             </button>
-                                        @endif @endauth
+                                        @endauth
                                     </div>
                                 </td>
                             </tr>
@@ -190,11 +190,11 @@
                 <div class="text-center py-5">
                     <i class="fas fa-book-open text-muted fa-3x mb-3"></i>
                     <p class="text-muted">Belum ada data peminjaman buku</p>
-                    @auth @if(auth()->user()->isAdmin())
+                    @auth
                         <a href="{{ route('peminjaman-buku.create') }}" class="btn btn-primary btn-sm">
                             <i class="fas fa-plus me-1"></i>Tambah Peminjaman Pertama
                         </a>
-                    @endif @endauth
+                    @endauth
                 </div>
             @endif
         </div>

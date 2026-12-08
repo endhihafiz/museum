@@ -84,7 +84,7 @@
         <div class="col-lg-4">
             <div class="detail-section">
                 <h5>Aksi</h5>
-                @auth @if(auth()->user()->isAdmin())
+                @auth
                 <div class="d-flex flex-column gap-2">
                     <a href="{{ route('peminjaman-buku.edit', $peminjamanBuku) }}" class="btn btn-warning">
                         <i class="fas fa-edit me-2"></i>Edit Peminjaman
@@ -94,7 +94,7 @@
                         <i class="fas fa-trash me-2"></i>Hapus Data
                     </button>
                 </div>
-                @endif @endauth
+                @endauth
             </div>
             <div class="detail-section">
                 <h5>Info Buku</h5>

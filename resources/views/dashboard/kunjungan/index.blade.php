@@ -96,14 +96,12 @@
         </div>
         <div class="col-md-5 text-end">
             @auth
-                @if (auth()->user()->isAdmin())
                     <button class="btn btn-success me-2" onclick="openModal()">
                         <i class="fas fa-plus me-1"></i>Tambah Kunjungan
                     </button>
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#importModal">
                         <i class="fas fa-file-import me-1"></i>Import Excel
                     </button>
-                @endif
             @endauth
         </div>
     </div>
@@ -220,9 +218,7 @@
                             <th class="text-center fw-bold" style="width: 9%">Penelitian</th>
                             <th class="text-center fw-bold" style="width: 8%">Gratis</th>
                             <th class="text-center fw-bold" style="width: 6%">Total</th>
-                            @if (auth()->check() && auth()->user()->isAdmin())
                                 <th class="text-center fw-bold" style="width: 8%">Aksi</th>
-                            @endif
                         </tr>
                     </thead>
                     <tbody>
@@ -260,7 +256,6 @@
                                     <span class="badge bg-primary rounded-pill fs-6 px-3 py-2"
                                         id="data-total">{{ $item->total }}</span>
                                 </td>
-                                @if (auth()->check() && auth()->user()->isAdmin())
                                     <td class="text-center">
                                         <button class="btn btn-sm btn-outline-warning" type="button"
                                             data-bs-toggle="tooltip" data-bs-placement="left"
@@ -268,11 +263,10 @@
                                             <i class="fas fa-info-circle me-1"></i>Cara Edit
                                         </button>
                                     </td>
-                                @endif
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="{{ auth()->check() && auth()->user()->isAdmin() ? '11' : '10' }}"
+                                <td colspan="11"
                                     class="text-center py-5">
                                     <div class="text-muted">
                                         <i class="fas fa-calendar-times fa-3x mb-3 opacity-50"></i>
@@ -358,7 +352,6 @@
 
     <!-- Import Modal -->
     @auth
-        @if (auth()->user()->isAdmin())
             <div class="modal fade" id="importModal" tabindex="-1">
                 <div class="modal-dialog">
                     <div class="modal-content">
@@ -413,7 +406,6 @@
                     </div>
                 </div>
             </div>
-        @endif
     @endauth
 
     <!-- Delete Confirmation Modal -->

@@ -29,9 +29,8 @@
         </div>
     </div>
 
-    <!-- Quick Add Section (Admin Only) -->
+    <!-- Quick Add Section -->
     @auth
-        @if (auth()->user()->isAdmin())
             <div class="card mb-4 border-0 shadow-sm">
                 <div class="card-header bg-white border-0 py-3 cursor-pointer"
                     onclick="document.getElementById('toggleBtn').click()" style="cursor: pointer;">
@@ -63,7 +62,6 @@
                     </div>
                 </div>
             </div>
-        @endif
     @endauth
 
     <!-- Data Table -->

@@ -115,7 +115,6 @@
             <div class="detail-section">
                 <h5>Aksi</h5>
                 @auth
-                    @if(auth()->user()->isAdmin())
                     <div class="d-flex flex-column gap-2">
                         <a href="{{ route('pengunjung.edit', $pengunjung) }}" class="btn btn-warning">
                             <i class="fas fa-edit me-2"></i>Edit Pengunjung
@@ -125,7 +124,6 @@
                             <i class="fas fa-trash me-2"></i>Hapus Pengunjung
                         </button>
                     </div>
-                    @endif
                 @endauth
             </div>
             <div class="detail-section">

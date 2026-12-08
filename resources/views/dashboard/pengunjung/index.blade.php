@@ -48,11 +48,9 @@
         </div>
         <div class="col-md-6 text-end">
             @auth
-                @if(auth()->user()->isAdmin())
                     <a href="{{ route('pengunjung.create') }}" class="btn btn-success">
                         <i class="fas fa-plus me-2"></i>Tambah Pengunjung
                     </a>
-                @endif
             @endauth
         </div>
     </div>
@@ -130,7 +128,6 @@
                                     <td class="pe-4 text-center" onclick="event.stopPropagation()">
                                         <div class="d-flex justify-content-center gap-1">
                                             @auth
-                                                @if(auth()->user()->isAdmin())
                                                     <a href="{{ route('pengunjung.edit', $pengunjung) }}"
                                                         class="btn btn-sm btn-warning action-btn" title="Edit">
                                                         <i class="fas fa-edit"></i>
@@ -140,7 +137,6 @@
                                                         title="Hapus">
                                                         <i class="fas fa-trash"></i>
                                                     </button>
-                                                @endif
                                             @endauth
                                         </div>
                                     </td>
@@ -169,11 +165,9 @@
                     <i class="fas fa-users text-muted fa-3x mb-3"></i>
                     <p class="text-muted">Belum ada data pengunjung</p>
                     @auth
-                        @if(auth()->user()->isAdmin())
                             <a href="{{ route('pengunjung.create') }}" class="btn btn-primary btn-sm">
                                 <i class="fas fa-plus me-1"></i>Tambah Pengunjung Pertama
                             </a>
-                        @endif
                     @endauth
                 </div>
             @endif

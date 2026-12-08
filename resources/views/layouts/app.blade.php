@@ -199,7 +199,7 @@
                         </div>
                         <div class="d-none d-sm-block text-start">
                             <div class="navbar-user-name">{{ auth()->user()->name ?? 'Admin' }}</div>
-                            <div class="navbar-user-role">Administrator</div>
+                            <div class="navbar-user-role">{{ auth()->user()->isAdmin() ? 'Administrator' : 'Petugas' }}</div>
                         </div>
                     </button>
 
