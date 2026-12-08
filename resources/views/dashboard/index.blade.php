@@ -62,7 +62,7 @@
 
     {{-- Stat Cards --}}
     <div class="row g-3 mb-4">
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-6">
             <div class="stat-card stat-brown shadow-sm">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                     <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
@@ -72,7 +72,7 @@
                 <div class="stat-sub"><i class="fas fa-arrow-up me-1"></i>orang</div>
             </div>
         </div>
-        <div class="col-6 col-md-3">
+        <div class="col-6 col-md-6">
             <div class="stat-card stat-gold shadow-sm">
                 <div class="d-flex justify-content-between align-items-start mb-2">
                     <div class="stat-icon"><i class="fas fa-users"></i></div>
@@ -80,26 +80,6 @@
                 <div class="stat-label">Total Kunjungan</div>
                 <div class="stat-value">{{ $totalKunjungan ?? 0 }}</div>
                 <div class="stat-sub">Semua waktu</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="stat-card stat-teal shadow-sm">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div class="stat-icon"><i class="fas fa-user-friends"></i></div>
-                </div>
-                <div class="stat-label">Data Peminjam</div>
-                <div class="stat-value">{{ \App\Models\Peminjam::count() }}</div>
-                <div class="stat-sub">Terdaftar</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-3">
-            <div class="stat-card stat-amber shadow-sm">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div class="stat-icon"><i class="fas fa-monument"></i></div>
-                </div>
-                <div class="stat-label">Koleksi Museum</div>
-                <div class="stat-value">{{ \App\Models\KoleksiMuseum::count() }}</div>
-                <div class="stat-sub">Koleksi</div>
             </div>
         </div>
     </div>
