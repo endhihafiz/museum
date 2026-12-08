@@ -10,7 +10,8 @@ class RuangController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Ruang::query();
+        // Flag sedang_dipinjam_exists untuk status tampil (lihat Ruang::statusSaatIni)
+        $query = Ruang::query()->withExists('peminjamanAktifHariIni as sedang_dipinjam');
 
         if ($request->filled('search')) {
             $search = $request->search;
@@ -37,10 +38,12 @@ class RuangController extends Controller
             'nama_ruang' => 'required|string|max:255',
             'kapasitas'  => 'nullable|integer|min:1',
             'lokasi'     => 'nullable|string|max:255',
+            'aktif'      => 'nullable|boolean',
         ], [
             'nama_ruang.required' => 'Nama ruang wajib diisi.',
             'kapasitas.integer'   => 'Kapasitas harus berupa angka.',
             'kapasitas.min'       => 'Kapasitas minimal 1.',
+            'aktif.boolean'       => 'Status aktif harus berupa pilihan yang valid.',
         ]);
 
         try {
@@ -72,10 +75,12 @@ class RuangController extends Controller
             'nama_ruang' => 'required|string|max:255',
             'kapasitas'  => 'nullable|integer|min:1',
             'lokasi'     => 'nullable|string|max:255',
+            'aktif'      => 'nullable|boolean',
         ], [
             'nama_ruang.required' => 'Nama ruang wajib diisi.',
             'kapasitas.integer'   => 'Kapasitas harus berupa angka.',
             'kapasitas.min'       => 'Kapasitas minimal 1.',
+            'aktif.boolean'       => 'Status aktif harus berupa pilihan yang valid.',
         ]);
 
         try {
@@ -103,3 +108,4 @@ class RuangController extends Controller
         }
     }
 }
+

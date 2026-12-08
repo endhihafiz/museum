@@ -9,6 +9,7 @@
     .summary-card:hover { transform:translateY(-4px); box-shadow:0 10px 24px rgba(0,0,0,.12)!important; }
     .summary-card::before { content:""; position:absolute; top:-45%; right:-15%; width:180px; height:180px; background:rgba(255,255,255,.08); border-radius:50%; }
     .summary-value { font-size:1.75rem; font-weight:700; margin:.35rem 0; }
+    .status-badge { font-size:.78rem; padding:.3em .7em; border-radius:20px; }
 </style>
 @endpush
 
@@ -75,9 +76,10 @@
                         <thead class="table-light">
                             <tr>
                                 <th class="ps-4" style="width:5%">No</th>
-                                <th style="width:35%">Nama Ruang</th>
-                                <th style="width:15%">Kapasitas</th>
-                                <th style="width:30%">Lokasi</th>
+                                <th style="width:30%">Nama Ruang</th>
+                                <th style="width:13%">Kapasitas</th>
+                                <th style="width:22%">Lokasi</th>
+                                <th style="width:15%">Status</th>
                                 <th class="pe-4 text-center" style="width:15%">Aksi</th>
                             </tr>
                         </thead>
@@ -102,6 +104,10 @@
                                     @endif
                                 </td>
                                 <td><small class="text-muted">{{ $ruang->lokasi ?? '-' }}</small></td>
+                                <td>
+                                    @php $statusRuang = $ruang->statusSaatIni(); @endphp
+                                    <span class="badge bg-{{ $statusRuang['warna'] }}{{ $statusRuang['warna'] === 'warning' ? ' text-dark' : '' }} status-badge">{{ $statusRuang['label'] }}</span>
+                                </td>
                                 <td class="pe-4 text-center" onclick="event.stopPropagation()">
                                     <div class="d-flex justify-content-center gap-1">
                                         @auth @if(auth()->user()->isAdmin())
@@ -192,3 +198,4 @@
     }
 </script>
 @endpush
+

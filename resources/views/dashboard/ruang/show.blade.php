@@ -11,6 +11,7 @@
     .detail-row { display:grid; grid-template-columns:160px 1fr; gap:1rem; margin-bottom:1rem; }
     .detail-label { font-weight:600; color:#6b7280; font-size:.95rem; }
     .detail-value { color:#1f2937; font-size:.95rem; }
+    .status-badge { font-size:.78rem; padding:.3em .7em; border-radius:20px; }
 </style>
 @endpush
 
@@ -52,6 +53,13 @@
                 <div class="detail-row">
                     <div class="detail-label">Lokasi</div>
                     <div class="detail-value">{{ $ruang->lokasi ?? '-' }}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Status</div>
+                    <div class="detail-value">
+                        @php $statusRuang = $ruang->statusSaatIni(); @endphp
+                        <span class="badge bg-{{ $statusRuang['warna'] }}{{ $statusRuang['warna'] === 'warning' ? ' text-dark' : '' }} status-badge">{{ $statusRuang['label'] }}</span>
+                    </div>
                 </div>
             </div>
 
@@ -140,3 +148,4 @@
     }
 </script>
 @endpush
+

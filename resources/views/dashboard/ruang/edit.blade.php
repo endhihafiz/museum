@@ -49,6 +49,17 @@
                             @error('lokasi') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                     </div>
+                    <div class="mb-4">
+                        <label for="aktif" class="form-label fw-bold">
+                            <i class="fas fa-toggle-on text-success me-1"></i>Status Ruang
+                        </label>
+                        <select class="form-select @error('aktif') is-invalid @enderror" id="aktif" name="aktif">
+                            <option value="1" {{ old('aktif', $ruang->aktif ? '1' : '0') == '1' ? 'selected' : '' }}>Aktif — dapat dipinjam</option>
+                            <option value="0" {{ old('aktif', $ruang->aktif ? '1' : '0') == '0' ? 'selected' : '' }}>Nonaktif — dalam perawatan / tidak dapat dipinjam</option>
+                        </select>
+                        @error('aktif') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        <div class="form-text">Ruang nonaktif tidak muncul di pilihan ruang saat membuat peminjaman baru dan tidak dapat dipinjam.</div>
+                    </div>
                     <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
                         <a href="{{ route('ruang.index') }}" class="btn btn-secondary">
                             <i class="fas fa-times me-1"></i>Batal
@@ -63,3 +74,4 @@
     </div>
 </div>
 @endsection
+
