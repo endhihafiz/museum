@@ -264,34 +264,29 @@ class PeminjamanKoleksiController extends Controller
             $path = storage_path('app/temp/' . $filename);
 
             $import = new PeminjamanKoleksiImport();
-            $data   = Excel::toArray($import, $path);
-
-            $successCount = 0;
-            $failCount    = 0;
-
-            foreach ($data[0] as $rowIndex => $row) {
-                if (empty($row['peminjam'] ?? null) || empty($row['nama_koleksi'] ?? null)) {
-                    $failCount++;
-                    continue;
-                }
-                try {
-                    $import->model($row);
-                    $successCount++;
-                } catch (\Exception $e) {
-                    $failCount++;
-                }
-            }
+            Excel::import($import, $path);
 
             if (file_exists($path)) {
                 unlink($path);
             }
 
-            $message = "Import berhasil: {$successCount} data ditambahkan";
-            if ($failCount > 0) {
-                $message .= ", {$failCount} baris gagal";
+            // Pola pelaporan sama seperti import Peminjaman Ruang:
+            // sukses bila ada baris tersimpan, warning bila tidak ada sama sekali.
+            if ($import->rowCount > 0) {
+                $message = 'Berhasil mengimport ' . $import->rowCount . ' data!';
+                if ($import->failCount > 0) {
+                    $message .= ' ' . $import->failCount . ' baris gagal dan dilewati.';
+                }
+
+                return redirect()->route('peminjaman-koleksi.index')->with('success', $message);
             }
 
-            return redirect()->route('peminjaman-koleksi.index')->with('success', $message);
+            $warning = 'Tidak ada data yang diimport. Periksa format file.';
+            if ($import->failCount > 0) {
+                $warning = 'Tidak ada data yang diimport. ' . $import->failCount . ' baris gagal dan dilewati. Periksa format file.';
+            }
+
+            return redirect()->route('peminjaman-koleksi.index')->with('warning', $warning);
         } catch (ValidationException $e) {
             return redirect()->back()->with('error', 'Validasi gagal: ' . json_encode($e->errors()));
         } catch (\Exception $e) {
