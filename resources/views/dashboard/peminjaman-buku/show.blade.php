@@ -67,8 +67,17 @@
                     <div class="detail-value">{{ $peminjamanBuku->tanggal_pinjam?->format('d F Y') }}</div>
                 </div>
                 <div class="detail-row">
-                    <div class="detail-label">Tanggal Kembali</div>
+                    <div class="detail-label">Tanggal Kembali (Jatuh Tempo)</div>
                     <div class="detail-value">{{ $peminjamanBuku->tanggal_kembali?->format('d F Y') ?? '-' }}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Tanggal Kembali Aktual</div>
+                    <div class="detail-value">
+                        {{ $peminjamanBuku->tanggal_kembali_aktual?->format('d F Y') ?? '-' }}
+                        @if($peminjamanBuku->hariTerlambat() > 0)
+                            <span class="badge bg-danger ms-2">Terlambat {{ $peminjamanBuku->hariTerlambat() }} hari</span>
+                        @endif
+                    </div>
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Status</div>

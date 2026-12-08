@@ -26,7 +26,7 @@ class PeminjamanKoleksiImport implements ToModel, WithHeadingRow, SkipsEmptyRows
         $nomorRegis = $row['nomor_regis'] ?? $row['no_regis'] ?? $row['nomor'] ?? null;
         
         $tanggalPeminjamanRaw = $row['tanggal_peminjaman'] ?? $row['tgl_peminjaman'] ?? $row['tanggal'] ?? null;
-        $tanggalPengembalianRaw = $row['tanggal_pengembalian'] ?? $row['tgl_pengembalian'] ?? $row['kembali'] ?? null;
+        $tanggalKembaliRaw = $row['tanggal_kembali'] ?? $row['tgl_kembali'] ?? $row['kembali'] ?? null;
 
         // Lewati jika kolom wajib (nama peminjam, nama koleksi, no regis atau tanggal) kosong
         if (empty($peminjam) || empty($namaKoleksi) || empty($nomorRegis) || empty($tanggalPeminjamanRaw)) {
@@ -44,17 +44,17 @@ class PeminjamanKoleksiImport implements ToModel, WithHeadingRow, SkipsEmptyRows
             $tanggalPeminjaman = now();
         }
 
-        $tanggalPengembalian = null;
-        if (!empty($tanggalPengembalianRaw)) {
+        $tanggalKembali = null;
+        if (!empty($tanggalKembaliRaw)) {
             try {
-                // Menangani format tanggal pengembalian
-                if (is_numeric($tanggalPengembalianRaw)) {
-                    $tanggalPengembalian = \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($tanggalPengembalianRaw);
+                // Menangani format tanggal kembali
+                if (is_numeric($tanggalKembaliRaw)) {
+                    $tanggalKembali = \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($tanggalKembaliRaw);
                 } else {
-                    $tanggalPengembalian = Carbon::parse($tanggalPengembalianRaw);
+                    $tanggalKembali = Carbon::parse($tanggalKembaliRaw);
                 }
             } catch (\Exception $e) {
-                $tanggalPengembalian = null;
+                $tanggalKembali = null;
             }
         }
 
@@ -65,7 +65,7 @@ class PeminjamanKoleksiImport implements ToModel, WithHeadingRow, SkipsEmptyRows
             'nama_koleksi'          => $namaKoleksi,
             'nomor_regis'           => $nomorRegis,
             'tanggal_peminjaman'    => $tanggalPeminjaman,
-            'tanggal_pengembalian'  => $tanggalPengembalian,
+            'tanggal_kembali'  => $tanggalKembali,
         ]);
     }
 }

@@ -65,14 +65,14 @@
                             @error('tanggal_peminjaman') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                         <div class="col-md-6 mb-4">
-                            <label for="tanggal_pengembalian" class="form-label fw-bold">
-                                <i class="fas fa-calendar-times text-warning me-1"></i>Tanggal Pengembalian
+                            <label for="tanggal_kembali" class="form-label fw-bold">
+                                <i class="fas fa-calendar-times text-warning me-1"></i>Tanggal Kembali (Jatuh Tempo)
                             </label>
-                            <input type="date" class="form-control @error('tanggal_pengembalian') is-invalid @enderror"
-                                id="tanggal_pengembalian" name="tanggal_pengembalian"
-                                value="{{ old('tanggal_pengembalian') }}">
+                            <input type="date" class="form-control @error('tanggal_kembali') is-invalid @enderror"
+                                id="tanggal_kembali" name="tanggal_kembali"
+                                value="{{ old('tanggal_kembali') }}">
                             <div class="form-text">Isi jika sudah dikembalikan.</div>
-                            @error('tanggal_pengembalian') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                            @error('tanggal_kembali') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                     </div>
 

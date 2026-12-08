@@ -210,6 +210,12 @@
                                         <span class="badge bg-{{ $item->status=='dikembalikan'?'success':'warning text-dark' }}">
                                             {{ ucfirst($item->status) }}
                                         </span>
+                                        @if($item->tanggal_kembali_aktual)
+                                            <div><small class="text-muted">Kembali: {{ $item->tanggal_kembali_aktual->format('d M Y') }}</small></div>
+                                        @endif
+                                        @if($item->hariTerlambat() > 0)
+                                            <div><span class="badge bg-danger">Terlambat {{ $item->hariTerlambat() }} hari</span></div>
+                                        @endif
                                     </td>
                                     <td class="pe-4 text-center" onclick="event.stopPropagation()">
                                         <div class="d-flex justify-content-center gap-1">

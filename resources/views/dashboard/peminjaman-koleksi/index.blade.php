@@ -102,7 +102,7 @@
                                 <th style="width:25%">Nama Koleksi</th>
                                 <th style="width:12%">Nomor Regis</th>
                                 <th style="width:13%">Tgl Peminjaman</th>
-                                <th style="width:13%">Tgl Pengembalian</th>
+                                <th style="width:13%">Tgl Kembali</th>
                                 <th class="text-center pe-4" style="width:10%">Aksi</th>
                             </tr>
                         </thead>
@@ -123,12 +123,18 @@
                                     <td>{{ $peminjaman->nomor_regis ?? '-' }}</td>
                                     <td>{{ $peminjaman->tanggal_peminjaman?->format('d M Y') }}</td>
                                     <td>
-                                        @if($peminjaman->tanggal_pengembalian)
+                                        @if($peminjaman->tanggal_kembali)
                                             <span class="badge bg-success">
-                                                {{ $peminjaman->tanggal_pengembalian->format('d M Y') }}
+                                                {{ $peminjaman->tanggal_kembali->format('d M Y') }}
                                             </span>
                                         @else
-                                            <span class="badge bg-warning text-dark">Belum Dikembalikan</span>
+                                            <span class="text-muted">-</span>
+                                        @endif
+                                        @if($peminjaman->tanggal_kembali_aktual)
+                                            <div><small class="text-muted">Aktual: {{ $peminjaman->tanggal_kembali_aktual->format('d M Y') }}</small></div>
+                                        @endif
+                                        @if($peminjaman->hariTerlambat() > 0)
+                                            <div><span class="badge bg-danger">Terlambat {{ $peminjaman->hariTerlambat() }} hari</span></div>
                                         @endif
                                     </td>
                                     <td class="text-center pe-4" onclick="event.stopPropagation()">

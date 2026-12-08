@@ -76,11 +76,14 @@
                         <!-- Tanggal Kembali -->
                         <div class="col-md-4 mb-4">
                             <label for="tanggal_kembali" class="form-label fw-bold">
-                                <i class="fas fa-calendar-check text-success me-1"></i>Tanggal Kembali
+                                <i class="fas fa-calendar-check text-success me-1"></i>Tanggal Kembali (Jatuh Tempo)
                             </label>
                             <input type="date" class="form-control @error('tanggal_kembali') is-invalid @enderror"
                                 id="tanggal_kembali" name="tanggal_kembali"
                                 value="{{ old('tanggal_kembali', $peminjamanRuang->tanggal_kembali?->format('Y-m-d')) }}">
+                            @if($peminjamanRuang->tanggal_kembali_aktual)
+                                <div class="form-text">Tanggal kembali aktual: {{ $peminjamanRuang->tanggal_kembali_aktual->format('d F Y') }} (terisi otomatis)</div>
+                            @endif
                             @error('tanggal_kembali') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
 

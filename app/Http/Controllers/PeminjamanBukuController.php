@@ -72,6 +72,11 @@ class PeminjamanBukuController extends Controller
             'status.required'          => 'Status wajib dipilih.',
         ]);
 
+        // F3: tanggal kembali aktual otomatis mengikuti status
+        $validated['tanggal_kembali_aktual'] = $validated['status'] === 'dikembalikan'
+            ? Carbon::today()
+            : null;
+
         try {
             PeminjamanBuku::create($validated);
             return redirect()->route('peminjaman-buku.index')
@@ -110,6 +115,14 @@ class PeminjamanBukuController extends Controller
             'tanggal_pinjam.required'  => 'Tanggal pinjam wajib diisi.',
             'status.required'          => 'Status wajib dipilih.',
         ]);
+
+        // F3: isi aktual saat berubah menjadi 'dikembalikan' (bila belum terisi),
+        // kosongkan saat kembali menjadi 'dipinjam'
+        if ($validated['status'] === 'dikembalikan') {
+            $validated['tanggal_kembali_aktual'] = $peminjamanBuku->tanggal_kembali_aktual ?? Carbon::today();
+        } else {
+            $validated['tanggal_kembali_aktual'] = null;
+        }
 
         try {
             $peminjamanBuku->update($validated);

@@ -10,6 +10,7 @@ use App\Exports\PeminjamanKoleksiExport;
 use App\Imports\PeminjamanKoleksiImport;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Validation\ValidationException;
+use Carbon\Carbon;
 
 class PeminjamanKoleksiController extends Controller
 {
@@ -98,7 +99,7 @@ class PeminjamanKoleksiController extends Controller
             'peminjam_id'       => 'required|exists:peminjams,id',
             'koleksi_museum_id'   => 'required|exists:koleksi_museums,id',
             'tanggal_peminjaman'  => 'required|date',
-            'tanggal_pengembalian'=> 'nullable|date|after_or_equal:tanggal_peminjaman',
+            'tanggal_kembali'=> 'nullable|date|after_or_equal:tanggal_peminjaman',
             'status'              => 'nullable|string|in:dipinjam,dikembalikan',
         ], [
             'peminjam_id.required'     => 'Peminjam wajib dipilih.',
@@ -111,6 +112,11 @@ class PeminjamanKoleksiController extends Controller
         if (empty($validated['status'])) {
             $validated['status'] = 'dipinjam';
         }
+
+        // F3: tanggal kembali aktual otomatis mengikuti status
+        $validated['tanggal_kembali_aktual'] = $validated['status'] === 'dikembalikan'
+            ? Carbon::today()
+            : null;
 
         // Koleksi yang masih dipinjam tidak boleh dipinjam lagi
         if ($validated['status'] === 'dipinjam') {
@@ -154,7 +160,7 @@ class PeminjamanKoleksiController extends Controller
             'peminjam_id'       => 'required|exists:peminjams,id',
             'koleksi_museum_id'   => 'required|exists:koleksi_museums,id',
             'tanggal_peminjaman'  => 'required|date',
-            'tanggal_pengembalian'=> 'nullable|date|after_or_equal:tanggal_peminjaman',
+            'tanggal_kembali'=> 'nullable|date|after_or_equal:tanggal_peminjaman',
             'status'              => 'nullable|string|in:dipinjam,dikembalikan',
         ], [
             'peminjam_id.required'     => 'Peminjam wajib dipilih.',
@@ -170,6 +176,14 @@ class PeminjamanKoleksiController extends Controller
         // Bila hasil edit berstatus aktif, koleksi tujuan harus tersedia
         if ($statusBaru === 'dipinjam') {
             $this->pastikanKoleksiTersedia($koleksiBaruId, $peminjamanKoleksi);
+        }
+
+        // F3: isi aktual saat berubah menjadi 'dikembalikan' (bila belum terisi),
+        // kosongkan saat kembali menjadi 'dipinjam'
+        if ($statusBaru === 'dikembalikan') {
+            $validated['tanggal_kembali_aktual'] = $peminjamanKoleksi->tanggal_kembali_aktual ?? Carbon::today();
+        } elseif ($statusBaru === 'dipinjam') {
+            $validated['tanggal_kembali_aktual'] = null;
         }
 
         $peminjamanKoleksi->update($validated);

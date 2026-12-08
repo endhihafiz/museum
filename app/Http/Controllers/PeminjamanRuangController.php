@@ -85,6 +85,11 @@ class PeminjamanRuangController extends Controller
             $validated['status'] = 'dipinjam';
         }
 
+        // F3: tanggal kembali aktual otomatis mengikuti status
+        $validated['tanggal_kembali_aktual'] = $validated['status'] === 'dikembalikan'
+            ? Carbon::today()
+            : null;
+
         try {
             PeminjamanRuang::create($validated);
             return redirect()->route('peminjaman-ruang.index')
@@ -133,6 +138,15 @@ class PeminjamanRuangController extends Controller
             'tanggal_pinjam.required'   => 'Tanggal pinjam wajib diisi.',
             'dasar_peminjaman.required' => 'Dasar peminjaman wajib diisi.',
         ]);
+
+        // F3: isi aktual saat berubah menjadi 'dikembalikan' (bila belum terisi),
+        // kosongkan saat kembali menjadi 'dipinjam'
+        $statusBaru = $validated['status'] ?? $peminjamanRuang->status;
+        if ($statusBaru === 'dikembalikan') {
+            $validated['tanggal_kembali_aktual'] = $peminjamanRuang->tanggal_kembali_aktual ?? Carbon::today();
+        } elseif ($statusBaru === 'dipinjam') {
+            $validated['tanggal_kembali_aktual'] = null;
+        }
 
         try {
             $peminjamanRuang->update($validated);

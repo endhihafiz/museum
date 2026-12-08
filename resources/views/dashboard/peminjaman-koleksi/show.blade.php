@@ -83,8 +83,17 @@
                     <div class="detail-value"><strong>{{ $peminjamanKoleksi->tanggal_peminjaman?->format('d F Y') }}</strong></div>
                 </div>
                 <div class="detail-row">
-                    <div class="detail-label">Tanggal Pengembalian</div>
-                    <div class="detail-value">{{ $peminjamanKoleksi->tanggal_pengembalian?->format('d F Y') ?? '-' }}</div>
+                    <div class="detail-label">Tanggal Kembali (Jatuh Tempo)</div>
+                    <div class="detail-value">{{ $peminjamanKoleksi->tanggal_kembali?->format('d F Y') ?? '-' }}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Tanggal Kembali Aktual</div>
+                    <div class="detail-value">
+                        {{ $peminjamanKoleksi->tanggal_kembali_aktual?->format('d F Y') ?? '-' }}
+                        @if($peminjamanKoleksi->hariTerlambat() > 0)
+                            <span class="badge bg-danger ms-2">Terlambat {{ $peminjamanKoleksi->hariTerlambat() }} hari</span>
+                        @endif
+                    </div>
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Status</div>

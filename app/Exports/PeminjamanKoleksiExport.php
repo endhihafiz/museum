@@ -30,7 +30,7 @@ class PeminjamanKoleksiExport implements FromArray, WithTitle, WithStyles
     {
         // Build array with headers
         $array = [
-            ['Peminjam', 'Nama Koleksi', 'Nomor Regis', 'Tanggal Peminjaman', 'Tanggal Pengembalian'],
+            ['Peminjam', 'Nama Koleksi', 'Nomor Regis', 'Tanggal Peminjaman', 'Tanggal Kembali'],
         ];
 
         if ($this->isTemplate) {
@@ -63,7 +63,7 @@ class PeminjamanKoleksiExport implements FromArray, WithTitle, WithStyles
                 $item->nama_koleksi,
                 $item->nomor_regis,
                 \PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(strtotime($item->tanggal_peminjaman)),
-                $item->tanggal_pengembalian ? \PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(strtotime($item->tanggal_pengembalian)) : null,
+                $item->tanggal_kembali ? \PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(strtotime($item->tanggal_kembali)) : null,
             ];
         }
 
