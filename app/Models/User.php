@@ -56,4 +56,14 @@ class User extends Authenticatable
     {
         return $this->role === 'admin';
     }
+
+    /**
+     * Check if user is petugas
+     *
+     * @return bool
+     */
+    public function isPetugas(): bool
+    {
+        return $this->role === 'petugas';
+    }
 }

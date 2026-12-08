@@ -88,6 +88,7 @@
                     <span>Pengunjung</span>
                 </a>
             </div>
+            @if(auth()->user()->isAdmin())
             <div class="nav-item">
                 <a href="{{ route('koleksi-museum.index') }}"
                     class="nav-link {{ request()->routeIs('koleksi-museum.*') ? 'active' : '' }}">
@@ -102,6 +103,7 @@
                     <span>Ruang</span>
                 </a>
             </div>
+            @endif
 
             <!-- PEMINJAMAN -->
             <div class="sidebar-section-title mt-2">Peminjaman</div>
@@ -128,6 +130,7 @@
                 </a>
             </div>
 
+            @if(auth()->user()->isAdmin())
             <!-- KOLEKSI BUKU -->
             <div class="sidebar-section-title mt-2">Perpustakaan</div>
 
@@ -138,6 +141,7 @@
                     <span>Koleksi Buku</span>
                 </a>
             </div>
+            @endif
 
         </nav>
 

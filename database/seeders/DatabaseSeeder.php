@@ -16,11 +16,23 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // Create admin account for testing
-        User::create([
-            'name' => 'Admin Museum',
-            'email' => 'admin@museum.com',
-            'password' => bcrypt('Admin123.'),
-            'role' => 'admin',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@museum.com'],
+            [
+                'name' => 'Admin Museum',
+                'password' => bcrypt('Admin123.'),
+                'role' => 'admin',
+            ]
+        );
+
+        // Create petugas account for testing
+        User::updateOrCreate(
+            ['email' => 'petugas@museum.com'],
+            [
+                'name' => 'Petugas Museum',
+                'password' => bcrypt('Petugas123.'),
+                'role' => 'petugas',
+            ]
+        );
     }
 }

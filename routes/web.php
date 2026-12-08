@@ -23,8 +23,8 @@ Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout']);
 
-// Protected Routes - Semua halaman memerlukan login dan admin role
-Route::middleware(['auth', 'admin'])->group(function () {
+// Protected Routes - Semua halaman memerlukan login (role: admin & petugas)
+Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
     // Dashboard Routes
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
@@ -69,11 +69,14 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // Pengunjung Routes (CRUD)
     Route::resource('pengunjung', PengunjungController::class);
 
-    // Koleksi Museum Routes (CRUD)
-    Route::resource('koleksi-museum', KoleksiMuseumController::class);
+    // Data Master khusus admin
+    Route::middleware('role:admin')->group(function () {
+        // Koleksi Museum Routes (CRUD)
+        Route::resource('koleksi-museum', KoleksiMuseumController::class);
 
-    // Ruang Routes (CRUD)
-    Route::resource('ruang', RuangController::class);
+        // Ruang Routes (CRUD)
+        Route::resource('ruang', RuangController::class);
+    });
 
     // ==========================================
     // PEMINJAMAN
@@ -102,13 +105,15 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // BUKU / KOLEKSI BUKU
     // ==========================================
 
-    // Koleksi Buku Routes
-    Route::prefix('koleksi-buku')->name('koleksi-buku.')->group(function () {
-        Route::get('/template', [KoleksiBukuController::class, 'downloadTemplate'])->name('template');
-        Route::get('/export', [KoleksiBukuController::class, 'export'])->name('export');
-        Route::post('/import', [KoleksiBukuController::class, 'import'])->name('import');
+    // Koleksi Buku Routes (khusus admin)
+    Route::middleware('role:admin')->group(function () {
+        Route::prefix('koleksi-buku')->name('koleksi-buku.')->group(function () {
+            Route::get('/template', [KoleksiBukuController::class, 'downloadTemplate'])->name('template');
+            Route::get('/export', [KoleksiBukuController::class, 'export'])->name('export');
+            Route::post('/import', [KoleksiBukuController::class, 'import'])->name('import');
+        });
+        Route::resource('koleksi-buku', KoleksiBukuController::class);
     });
-    Route::resource('koleksi-buku', KoleksiBukuController::class);
 
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
