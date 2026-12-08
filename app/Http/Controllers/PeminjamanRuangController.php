@@ -26,24 +26,9 @@ class PeminjamanRuangController extends Controller
      */
     private function pastikanJadwalRuangTidakBentrok(int $ruangId, string $tanggalPinjam, ?string $tanggalKembali, ?int $kecualiId = null): void
     {
-        $akhirDiminta = $tanggalKembali ?? $tanggalPinjam;
-
-        $bentrok = PeminjamanRuang::where('ruang_id', $ruangId)
-            ->where('status', 'dipinjam')
-            ->when($kecualiId, fn ($q) => $q->where('id', '!=', $kecualiId))
-            ->whereDate('tanggal_pinjam', '<=', $akhirDiminta)
-            ->where(function ($q) use ($tanggalPinjam) {
-                $q->whereDate('tanggal_kembali', '>=', $tanggalPinjam)
-                    ->orWhere(function ($q2) use ($tanggalPinjam) {
-                        // Baris lama tanpa tanggal_kembali: dianggap hanya
-                        // memakai ruang pada hari tanggal_pinjam-nya.
-                        $q2->whereNull('tanggal_kembali')
-                            ->whereDate('tanggal_pinjam', '>=', $tanggalPinjam);
-                    });
-            })
-            ->exists();
-
-        if ($bentrok) {
+        // Aturan overlap-nya hidup di PeminjamanRuang::adaBentrok() dan
+        // dipakai bersama dengan import Excel agar tidak bisa berbeda.
+        if (PeminjamanRuang::adaBentrok($ruangId, $tanggalPinjam, $tanggalKembali, $kecualiId)) {
             throw ValidationException::withMessages([
                 'tanggal_pinjam' => 'Ruang ini sudah dipinjam pada rentang tanggal tersebut.',
             ]);
