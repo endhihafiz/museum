@@ -2,16 +2,7 @@
 
 namespace App\Exports;
 
-use App\Models\Kunjungan;
-use App\Models\KunjunganDetail;
-use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithMultipleSheets;
-use Maatwebsite\Excel\Concerns\WithTitle;
-use Maatwebsite\Excel\Concerns\WithStyles;
-use PhpOffice\PhpSpreadsheet\Style\Fill;
-use PhpOffice\PhpSpreadsheet\Style\Alignment;
-use PhpOffice\PhpSpreadsheet\Style\Border;
-use Illuminate\Support\Facades\DB;
 
 class KunjunganExport implements WithMultipleSheets
 {
