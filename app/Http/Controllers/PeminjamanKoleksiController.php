@@ -253,7 +253,7 @@ class PeminjamanKoleksiController extends Controller
         try {
             return Excel::download(
                 new PeminjamanKoleksiExport($request->input('start_date'), $request->input('end_date')),
-                'peminjaman_koleksi_' . date('Y-m-d_H-i-s') . '.xlsx'
+                'peminjaman_koleksi_' . now()->format('Ymd_His') . '.xlsx'
             );
         } catch (\Exception $e) {
             return redirect()->back()->with('error', 'Gagal export data: ' . $e->getMessage());

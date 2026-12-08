@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Exports\Concerns\StyledExport;
 use App\Models\PeminjamanKoleksi;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithTitle;
@@ -12,6 +13,8 @@ use PhpOffice\PhpSpreadsheet\Style\Border;
 
 class PeminjamanKoleksiExport implements FromArray, WithTitle, WithStyles
 {
+    use StyledExport;
+
     protected $from;
     protected $to;
     protected $isTemplate;
@@ -44,7 +47,7 @@ class PeminjamanKoleksiExport implements FromArray, WithTitle, WithStyles
             return $array;
         }
 
-        $query = PeminjamanKoleksi::query()->orderBy('tanggal_peminjaman', 'asc');
+        $query = PeminjamanKoleksi::query()->with(['peminjam', 'koleksiMuseum'])->orderBy('tanggal_peminjaman', 'asc');
 
         if ($this->from) {
             $query->whereDate('tanggal_peminjaman', '>=', $this->from);
@@ -59,9 +62,9 @@ class PeminjamanKoleksiExport implements FromArray, WithTitle, WithStyles
         // Add data rows
         foreach ($data as $item) {
             $array[] = [
-                $item->peminjam,
-                $item->nama_koleksi,
-                $item->nomor_regis,
+                $item->peminjam?->nama,
+                $item->koleksiMuseum?->nama_koleksi,
+                $item->nomor_regis ?: $item->koleksiMuseum?->nomor_registrasi,
                 \PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(strtotime($item->tanggal_peminjaman)),
                 $item->tanggal_kembali ? \PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(strtotime($item->tanggal_kembali)) : null,
             ];
@@ -77,31 +80,8 @@ class PeminjamanKoleksiExport implements FromArray, WithTitle, WithStyles
 
     public function styles($worksheet)
     {
-        // Header styling
-        $headerStyle = [
-            'font' => [
-                'bold' => true,
-                'color' => ['rgb' => 'FFFFFF'],
-                'size' => 12
-            ],
-            'fill' => [
-                'fillType' => Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '10b981']
-            ],
-            'alignment' => [
-                'horizontal' => Alignment::HORIZONTAL_CENTER,
-                'vertical' => Alignment::VERTICAL_CENTER
-            ],
-            'borders' => [
-                'allBorders' => [
-                    'borderStyle' => Border::BORDER_THIN,
-                    'color' => ['rgb' => '000000']
-                ]
-            ]
-        ];
-
-        // Apply header style to first row
-        $worksheet->getStyle('A1:E1')->applyFromArray($headerStyle);
+        // Header: gaya tema museum bersama + bekukan baris header
+        $this->applyMuseumHeader($worksheet, 'E');
 
         // Set column widths
         $worksheet->getColumnDimension('A')->setWidth(25);

@@ -2,6 +2,7 @@
 
 namespace App\Imports;
 
+use App\Imports\Concerns\ParsesExcelDates;
 use App\Models\KoleksiMuseum;
 use App\Models\Peminjam;
 use App\Models\PeminjamanKoleksi;
@@ -11,10 +12,11 @@ use Maatwebsite\Excel\Concerns\WithEvents;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
 use Maatwebsite\Excel\Concerns\SkipsEmptyRows;
 use Maatwebsite\Excel\Events\AfterImport;
-use PhpOffice\PhpSpreadsheet\Shared\Date;
 
 class PeminjamanKoleksiImport implements ToModel, WithHeadingRow, SkipsEmptyRows, WithEvents
 {
+    use ParsesExcelDates;
+
     /** Jumlah baris yang berhasil dibuat (disimpan oleh Excel::import). */
     public $rowCount = 0;
 
@@ -85,11 +87,11 @@ class PeminjamanKoleksiImport implements ToModel, WithHeadingRow, SkipsEmptyRows
         }
 
         // --- Validasi tanggal ---
-        $tanggalPinjam = $this->parseTanggal($tanggalPinjamRaw);
+        $tanggalPinjam = $this->parseTanggalExcel($tanggalPinjamRaw);
         $tanggalKembali = null;
         $tanggalKembaliValid = true;
         if (! empty($tanggalKembaliRaw)) {
-            $tanggalKembali = $this->parseTanggal($tanggalKembaliRaw);
+            $tanggalKembali = $this->parseTanggalExcel($tanggalKembaliRaw);
             $tanggalKembaliValid = $tanggalKembali !== null;
         }
 
@@ -137,20 +139,4 @@ class PeminjamanKoleksiImport implements ToModel, WithHeadingRow, SkipsEmptyRows
         ]);
     }
 
-    private function parseTanggal($raw): ?Carbon
-    {
-        if (empty($raw)) {
-            return null;
-        }
-
-        try {
-            if (is_numeric($raw)) {
-                return Carbon::instance(Date::excelToDateTimeObject((float) $raw));
-            }
-
-            return Carbon::parse(trim((string) $raw));
-        } catch (\Exception $e) {
-            return null;
-        }
-    }
 }
