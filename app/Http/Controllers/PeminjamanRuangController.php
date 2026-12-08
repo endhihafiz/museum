@@ -6,12 +6,48 @@ use App\Models\PeminjamanRuang;
 use App\Models\Peminjam;
 use App\Models\Ruang;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\PeminjamanRuangExport;
 
 class PeminjamanRuangController extends Controller
 {
+    /**
+     * F13: Tolak peminjaman ruang bila ada peminjaman AKTIF ('dipinjam') lain
+     * untuk ruang yang sama yang rentang tanggalnya tumpang tindih.
+     * Rentang memakai tanggal_pinjam s/d tanggal_kembali (jatuh tempo);
+     * tanggal_kembali kosong diperlakukan sebagai satu hari (tanggal_pinjam).
+     * Kondisi overlap: existing.tanggal_pinjam <= requested.tanggal_kembali
+     * DAN existing.tanggal_kembali >= requested.tanggal_pinjam.
+     * Peminjaman berstatus 'dikembalikan' diabaikan.
+     */
+    private function pastikanJadwalRuangTidakBentrok(int $ruangId, string $tanggalPinjam, ?string $tanggalKembali, ?int $kecualiId = null): void
+    {
+        $akhirDiminta = $tanggalKembali ?? $tanggalPinjam;
+
+        $bentrok = PeminjamanRuang::where('ruang_id', $ruangId)
+            ->where('status', 'dipinjam')
+            ->when($kecualiId, fn ($q) => $q->where('id', '!=', $kecualiId))
+            ->whereDate('tanggal_pinjam', '<=', $akhirDiminta)
+            ->where(function ($q) use ($tanggalPinjam) {
+                $q->whereDate('tanggal_kembali', '>=', $tanggalPinjam)
+                    ->orWhere(function ($q2) use ($tanggalPinjam) {
+                        // Baris lama tanpa tanggal_kembali: dianggap hanya
+                        // memakai ruang pada hari tanggal_pinjam-nya.
+                        $q2->whereNull('tanggal_kembali')
+                            ->whereDate('tanggal_pinjam', '>=', $tanggalPinjam);
+                    });
+            })
+            ->exists();
+
+        if ($bentrok) {
+            throw ValidationException::withMessages([
+                'tanggal_pinjam' => 'Ruang ini sudah dipinjam pada rentang tanggal tersebut.',
+            ]);
+        }
+    }
+
     /**
      * Menampilkan daftar data peminjaman ruang.
      */
@@ -85,6 +121,15 @@ class PeminjamanRuangController extends Controller
             $validated['status'] = 'dipinjam';
         }
 
+        // F13: peminjaman aktif tidak boleh bentrok jadwal dengan peminjaman aktif lain
+        if ($validated['status'] === 'dipinjam') {
+            $this->pastikanJadwalRuangTidakBentrok(
+                (int) $validated['ruang_id'],
+                $validated['tanggal_pinjam'],
+                $validated['tanggal_kembali'] ?? null
+            );
+        }
+
         // F3: tanggal kembali aktual otomatis mengikuti status
         $validated['tanggal_kembali_aktual'] = $validated['status'] === 'dikembalikan'
             ? Carbon::today()
@@ -142,6 +187,18 @@ class PeminjamanRuangController extends Controller
         // F3: isi aktual saat berubah menjadi 'dikembalikan' (bila belum terisi),
         // kosongkan saat kembali menjadi 'dipinjam'
         $statusBaru = $validated['status'] ?? $peminjamanRuang->status;
+
+        // F13: hasil edit yang berstatus aktif tidak boleh bentrok jadwal
+        // (record ini sendiri dikecualikan dari pemeriksaan)
+        if ($statusBaru === 'dipinjam') {
+            $this->pastikanJadwalRuangTidakBentrok(
+                (int) $validated['ruang_id'],
+                $validated['tanggal_pinjam'],
+                $validated['tanggal_kembali'] ?? null,
+                (int) $peminjamanRuang->id
+            );
+        }
+
         if ($statusBaru === 'dikembalikan') {
             $validated['tanggal_kembali_aktual'] = $peminjamanRuang->tanggal_kembali_aktual ?? Carbon::today();
         } elseif ($statusBaru === 'dipinjam') {
