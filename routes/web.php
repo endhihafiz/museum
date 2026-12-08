@@ -16,6 +16,7 @@ use App\Http\Controllers\KoleksiMuseumController;
 use App\Http\Controllers\RuangController;
 use App\Http\Controllers\PeminjamanBukuController;
 use App\Http\Controllers\PerawatanKoleksiController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -88,6 +89,9 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 
         // Ruang Routes (CRUD)
         Route::resource('ruang', RuangController::class);
+
+        // Kelola Pengguna Routes (CRUD, khusus admin)
+        Route::resource('users', UserController::class);
     });
 
     // ==========================================

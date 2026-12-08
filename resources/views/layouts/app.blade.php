@@ -110,6 +110,13 @@
                     <span>Ruang</span>
                 </a>
             </div>
+            <div class="nav-item">
+                <a href="{{ route('users.index') }}"
+                    class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}">
+                    <i class="fas fa-user-cog"></i>
+                    <span>Kelola Pengguna</span>
+                </a>
+            </div>
             @endif
 
             <!-- PEMINJAMAN -->
