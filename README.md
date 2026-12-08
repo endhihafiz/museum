@@ -47,7 +47,7 @@ app/
 │   │   ├── PeminjamanRuangController.php
 │   │   └── PengunjungController.php
 │   ├── Middleware/
-│   │   └── AdminMiddleware.php
+│   │   └── RoleMiddleware.php
 │   └── Requests/
 │       ├── BasePeminjamanRuangRequest.php (Base class)
 │       ├── StorePeminjamanRuangRequest.php
@@ -62,7 +62,7 @@ app/
 │   ├── PengunjungDetailObserver.php
 │   └── PengunjungGratisObserver.php
 ├── Services/
-│   └── PengunjungService.php (Centralized logic)
+│   └── KunjunganService.php (Centralized logic)
 └── Exports/
     └── PeminjamanRuangExport.php
 
@@ -75,8 +75,7 @@ resources/views/
 │   ├── detail-category-modal.blade.php
 │   ├── pengunjung-modal.blade.php
 │   ├── pengunjung-table-cell.blade.php (Reusable)
-│   ├── quick-add-categories.blade.php
-│   └── stat-card.blade.php
+│   └── quick-add-categories.blade.php
 └── dashboard/
     ├── index.blade.php
     ├── pengunjung-hari-ini.blade.php
