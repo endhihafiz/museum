@@ -136,7 +136,8 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
     // PERAWATAN / KONSERVASI KOLEKSI
     // ==========================================
 
-    // Perawatan Koleksi Routes (CRUD, operasional: admin & petugas)
+    // Perawatan Koleksi Routes (CRUD + Export, operasional: admin & petugas)
+    Route::get('/perawatan-koleksi/export', [PerawatanKoleksiController::class, 'export'])->name('perawatan-koleksi.export');
     Route::resource('perawatan-koleksi', PerawatanKoleksiController::class);
 
     // ==========================================

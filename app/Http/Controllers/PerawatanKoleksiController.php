@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\KoleksiMuseum;
 use App\Models\PerawatanKoleksi;
+use App\Exports\PerawatanKoleksiExport;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 
 class PerawatanKoleksiController extends Controller
@@ -34,6 +36,21 @@ class PerawatanKoleksiController extends Controller
         $koleksis = KoleksiMuseum::orderBy('nama_koleksi')->get();
 
         return view('dashboard.perawatan-koleksi.index', compact('perawatans', 'totalPerawatan', 'koleksis'));
+    }
+
+    public function export(Request $request)
+    {
+        try {
+            return Excel::download(
+                new PerawatanKoleksiExport(
+                    $request->input('koleksi_museum_id'),
+                    $request->input('search')
+                ),
+                'perawatan_koleksi_' . now()->format('Ymd_His') . '.xlsx'
+            );
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal export data: ' . $e->getMessage());
+        }
     }
 
     public function create(Request $request)

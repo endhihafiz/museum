@@ -32,6 +32,9 @@
                     @endforeach
                 </select>
                 <button type="submit" class="btn btn-outline-secondary">Filter</button>
+                <a href="{{ route('perawatan-koleksi.export', request()->only(['koleksi_museum_id', 'search'])) }}" class="btn btn-success">
+                    <i class="fas fa-file-excel me-1"></i>Export Excel
+                </a>
             </form>
         </div>
     </div>
