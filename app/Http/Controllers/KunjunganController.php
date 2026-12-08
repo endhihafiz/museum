@@ -679,6 +679,9 @@ class KunjunganController extends Controller
                 if ($import->skipped > 0) {
                     $message .= ", {$import->skipped} data dilewati (duplikat)";
                 }
+                if (! empty($import->errors)) {
+                    $message .= ", " . count($import->errors) . " baris gagal diproses";
+                }
                 return back()->with('success', $message);
             } else {
                 return back()->with('error', 'Tidak ada data yang diimport. Periksa format file Anda.');
@@ -706,13 +709,27 @@ class KunjunganController extends Controller
 
         $columns = ['Tanggal', 'PA, RA, KB /Paud', 'SD', 'SMP', 'SMA', 'WNA', 'Umum', 'Penelitian', 'Gratis'];
 
-        // Write columns
+        // Write columns (header: gaya tema museum — teks putih tebal di
+        // atas cokelat --museum-brown, sama seperti export lainnya)
         $col = 'A';
         foreach ($columns as $column) {
             $sheet->setCellValue($col . '1', $column);
-            $sheet->getStyle($col . '1')->getFont()->setBold(true);
+            $sheet->getStyle($col . '1')->applyFromArray([
+                'font' => [
+                    'bold' => true,
+                    'color' => ['rgb' => 'FFFFFF'],
+                ],
+                'fill' => [
+                    'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
+                    'startColor' => ['rgb' => '3D1F0E'],
+                ],
+                'alignment' => [
+                    'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
+                ],
+            ]);
             $col++;
         }
+        $sheet->freezePane('A2');
 
         // Use standard Excel date representation untuk sample
         $excelDate = \PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(strtotime('2026-02-24'));
@@ -843,7 +860,7 @@ class KunjunganController extends Controller
             ],
             'fill' => [
                 'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '1e40af']
+                'startColor' => ['rgb' => '3D1F0E']
             ],
             'alignment' => [
                 'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
@@ -860,7 +877,7 @@ class KunjunganController extends Controller
             ],
             'fill' => [
                 'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '10b981']
+                'startColor' => ['rgb' => '3D1F0E']
             ],
             'alignment' => [
                 'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
@@ -883,7 +900,7 @@ class KunjunganController extends Controller
             ],
             'fill' => [
                 'fillType' => \PhpOffice\PhpSpreadsheet\Style\Fill::FILL_SOLID,
-                'startColor' => ['rgb' => '1e40af']
+                'startColor' => ['rgb' => '6B3A25']
             ],
             'alignment' => [
                 'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_LEFT,
