@@ -816,3 +816,78 @@ input[type="date"] {
 
 .summary-card:hover { transform: translateY(-4px); }
 .summary-value { font-size: 2rem; font-weight: 700; line-height: 1.2; margin: .5rem 0; }
+/* ===================================================
+   POLISH — fokus keyboard, topbar, footer, keadaan kosong
+   (tambahan di atas tema yang sudah ada; tidak mengubah
+   aturan fungsional: chevron select, chip filter, tanggal)
+   =================================================== */
+
+/* Warna seleksi teks mengikuti tema */
+::selection { background: var(--museum-gold-pale); color: var(--museum-brown); }
+
+/* Kursor untuk kontrol interaktif; nonaktif memakai not-allowed */
+button:not(:disabled), a[href], select, label[for] { cursor: pointer; }
+button:disabled, .btn.disabled { cursor: not-allowed; }
+
+/* Cincin fokus keyboard berwarna emas tema agar terlihat jelas */
+a:focus-visible, button:focus-visible, .btn:focus-visible,
+.nav-link:focus-visible, .page-link:focus-visible,
+.dropdown-item:focus-visible {
+    outline: 2px solid var(--museum-gold);
+    outline-offset: 2px;
+}
+
+/* Transisi hover baris tabel yang halus */
+.table tbody tr { transition: background-color .15s ease; }
+
+/* Lencana tanggal di topbar (sebelumnya gaya inline di layout) */
+.topbar-date-badge {
+    padding: .3rem .9rem;
+    border-radius: 999px;
+    background: var(--museum-gold-pale);
+    border: 1px solid var(--museum-border);
+    font-size: .78rem;
+    color: var(--museum-text-muted);
+    white-space: nowrap;
+}
+.topbar-date-badge i { color: var(--museum-gold); font-size: .75rem; }
+
+/* Kaki halaman (sebelumnya gaya inline di layout) */
+.page-footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: .75rem;
+    color: var(--museum-text-muted);
+    border-top: 1px solid var(--museum-border);
+    background: #fff;
+}
+.page-footer strong { color: var(--museum-brown); }
+
+/* Keadaan kosong — dipakai partial partials/empty-state.
+   Medali emas pucat menggantikan ikon abu polos agar keadaan
+   kosong tetap terasa bagian dari identitas museum. */
+.empty-state { text-align: center; padding: 3rem 1rem; }
+.empty-state-icon {
+    width: 64px; height: 64px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: var(--museum-gold-pale);
+    border: 1px solid var(--museum-border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--museum-gold);
+    font-size: 1.5rem;
+}
+.empty-state-text {
+    color: var(--museum-text-muted);
+    font-size: .9rem;
+    margin: 0 0 1rem;
+}
+.empty-state-text:last-child { margin-bottom: 0; }
+
+/* Hormati preferensi gerak minimum dari sistem pengguna */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
