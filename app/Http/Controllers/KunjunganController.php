@@ -25,8 +25,11 @@ class KunjunganController extends Controller
         $startDate = $request->input('start_date');
         $endDate = $request->input('end_date');
 
+        // Mode "Semua": tampilkan seluruh data tanpa filter periode
+        $semuaPeriode = $request->input('periode') === 'semua';
+
         // Jika tidak ada filter, gunakan bulan saat ini sebagai default
-        if (!$startDate && !$endDate) {
+        if (!$semuaPeriode && !$startDate && !$endDate) {
             $startDate = now()->startOfMonth()->format('Y-m-d');
             $endDate = now()->endOfMonth()->format('Y-m-d');
         }
@@ -64,6 +67,7 @@ class KunjunganController extends Controller
         return view('dashboard.kunjungan.index', [
             'startDate' => $startDate,
             'endDate' => $endDate,
+            'semuaPeriode' => $semuaPeriode,
             'data' => $data,
             'totalHari' => $totalHari,
             'totalKunjungan' => $totalKunjungan,

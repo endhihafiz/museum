@@ -107,7 +107,7 @@
     </div>
 
     <!-- Summary Cards -->
-    @if (isset($startDate) && isset($endDate))
+    @if (($semuaPeriode ?? false) || (isset($startDate) && isset($endDate)))
         <div class="row g-4 mb-4">
             <div class="col-md-4 col-sm-6">
                 <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
@@ -171,19 +171,74 @@
                     </select>
                 </div>
                 <div class="col-md-4 text-end">
-                    <button class="btn btn-primary position-relative me-2" data-bs-toggle="modal"
-                        data-bs-target="#filterModal">
-                        <i class="fas fa-filter me-1"></i>Filter Periode
-                        @if (request('start_date') || request('end_date'))
-                            <span
-                                class="filter-badge">{{ (request('start_date') ? 1 : 0) + (request('end_date') ? 1 : 0) }}</span>
-                        @endif
-                    </button>
                     <button class="btn btn-success" onclick="exportExcel()">
                         <i class="fas fa-file-export me-1"></i>Export Excel
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <!-- Filter Periode -->
+    <div class="card mb-4 border-0 shadow-sm">
+        <div class="card-body">
+            @php
+                $hariIni = \Carbon\Carbon::today();
+                $aktifMulai = $startDate ?? null;
+                $aktifSampai = $endDate ?? null;
+                $modeSemua = $semuaPeriode ?? false;
+                $queryTambahan = request('per_page') ? ['per_page' => request('per_page')] : [];
+                $presetPeriode = [
+                    'Hari Ini' => [$hariIni->format('Y-m-d'), $hariIni->format('Y-m-d')],
+                    'Kemarin' => [
+                        $hariIni->copy()->subDay()->format('Y-m-d'),
+                        $hariIni->copy()->subDay()->format('Y-m-d'),
+                    ],
+                    '7 Hari Terakhir' => [$hariIni->copy()->subDays(6)->format('Y-m-d'), $hariIni->format('Y-m-d')],
+                    '30 Hari Terakhir' => [$hariIni->copy()->subDays(29)->format('Y-m-d'), $hariIni->format('Y-m-d')],
+                    'Bulan Ini' => [
+                        $hariIni->copy()->startOfMonth()->format('Y-m-d'),
+                        $hariIni->copy()->endOfMonth()->format('Y-m-d'),
+                    ],
+                    'Bulan Lalu' => [
+                        $hariIni->copy()->subMonthNoOverflow()->startOfMonth()->format('Y-m-d'),
+                        $hariIni->copy()->subMonthNoOverflow()->endOfMonth()->format('Y-m-d'),
+                    ],
+                    'Tahun Ini' => [
+                        $hariIni->copy()->startOfYear()->format('Y-m-d'),
+                        $hariIni->copy()->endOfYear()->format('Y-m-d'),
+                    ],
+                ];
+            @endphp
+
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                <span class="fw-bold me-1">
+                    <i class="fas fa-filter me-1"></i>Periode:
+                </span>
+                <a href="{{ url('/kunjungan/riwayat') }}?{{ http_build_query(array_merge(['periode' => 'semua'], $queryTambahan)) }}"
+                    class="btn btn-sm rounded-pill {{ $modeSemua ? 'btn-primary' : 'btn-outline-secondary' }}">Semua</a>
+                @foreach ($presetPeriode as $labelPreset => $rentangPreset)
+                    <a href="{{ url('/kunjungan/riwayat') }}?{{ http_build_query(array_merge(['start_date' => $rentangPreset[0], 'end_date' => $rentangPreset[1]], $queryTambahan)) }}"
+                        class="btn btn-sm rounded-pill {{ !$modeSemua && $aktifMulai === $rentangPreset[0] && $aktifSampai === $rentangPreset[1] ? 'btn-primary' : 'btn-outline-secondary' }}">{{ $labelPreset }}</a>
+                @endforeach
+            </div>
+
+            <form action="{{ url('/kunjungan/riwayat') }}" method="GET" class="d-flex flex-wrap align-items-end gap-2">
+                <div>
+                    <label for="filterDari" class="form-label small fw-bold mb-1">Dari</label>
+                    <input type="date" id="filterDari" class="form-control" name="start_date" value="{{ $aktifMulai }}">
+                </div>
+                <div>
+                    <label for="filterSampai" class="form-label small fw-bold mb-1">Sampai</label>
+                    <input type="date" id="filterSampai" class="form-control" name="end_date" value="{{ $aktifSampai }}">
+                </div>
+                @if (request('per_page'))
+                    <input type="hidden" name="per_page" value="{{ request('per_page') }}">
+                @endif
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-check me-1"></i>Terapkan
+                </button>
+            </form>
         </div>
     </div>
 
@@ -194,7 +249,12 @@
                 <h5 class="mb-0 fw-bold">
                     Data Riwayat
                 </h5>
-                @if (isset($startDate) && isset($endDate))
+                @if ($semuaPeriode ?? false)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
+                        <i class="fas fa-calendar-alt me-1"></i>
+                        Periode: Semua Data
+                    </span>
+                @elseif (isset($startDate) && isset($endDate))
                     <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
                         <i class="fas fa-calendar-alt me-1"></i>
                         Periode: {{ \Carbon\Carbon::parse($startDate)->locale('id')->translatedFormat('j F Y') }}
@@ -303,51 +363,6 @@
                 </div>
             </div>
         @endif
-    </div>
-
-    <!-- Filter Modal -->
-    <div class="modal fade" id="filterModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header border-0">
-                    <h5 class="modal-title fw-bold">
-                        Filter Periode
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <form action="{{ url('/kunjungan/riwayat') }}" method="GET">
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">
-                                <i class="fas fa-calendar-check text-success me-1"></i>Dari Tanggal
-                            </label>
-                            <input type="date" class="form-control" name="start_date"
-                                value="{{ $startDate ?? request('start_date') }}">
-                        </div>
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">
-                                <i class="fas fa-calendar-times text-danger me-1"></i>Sampai Tanggal
-                            </label>
-                            <input type="date" class="form-control" name="end_date"
-                                value="{{ $endDate ?? request('end_date') }}">
-                        </div>
-
-                        @if (request('per_page'))
-                            <input type="hidden" name="per_page" value="{{ request('per_page') }}">
-                        @endif
-                    </div>
-                    <div class="modal-footer border-0">
-                        <button type="button" class="btn btn-light" onclick="resetFilter()">
-                            <i class="fas fa-undo me-1"></i>Reset
-                        </button>
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fas fa-check me-1"></i>Terapkan Filter
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
     </div>
 
     <!-- Import Modal -->
