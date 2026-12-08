@@ -17,6 +17,7 @@ use App\Http\Controllers\RuangController;
 use App\Http\Controllers\PeminjamanBukuController;
 use App\Http\Controllers\PerawatanKoleksiController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\BackupController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -92,6 +93,9 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 
         // Kelola Pengguna Routes (CRUD, khusus admin)
         Route::resource('users', UserController::class);
+
+        // Backup Database (satu klik, khusus admin)
+        Route::post('/backup', [BackupController::class, 'store'])->name('backup.store');
     });
 
     // ==========================================

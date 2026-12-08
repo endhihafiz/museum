@@ -310,6 +310,28 @@ npm update
 npm run build
 ```
 
+## 💾 Backup & Restore
+
+### Membuat Backup
+
+1. Login sebagai **admin**.
+2. Di sidebar, klik **Backup Database** (di blok menu admin, di bawah "Kelola Pengguna").
+3. File dump akan langsung diunduh dengan nama `backup-museum-<tanggal>-<waktu>.sql`.
+
+Backup dibuat dengan `mysqldump` dari konfigurasi database aplikasi (`.env`), jadi pastikan `mysqldump` tersedia di PATH — pada Laragon, binary ini sudah termasuk di folder `bin/mysql`. Simpan file `.sql` hasil backup di tempat aman di luar folder aplikasi.
+
+### Restore Manual
+
+Restore dilakukan manual dari file `.sql` hasil backup, misalnya lewat terminal Laragon:
+
+```bash
+mysql -u root -p nama_database < backup-museum-20240101-120000.sql
+```
+
+Atau lewat phpMyAdmin/Laragon: buka database tujuan, pilih menu **Import**, lalu unggah file `.sql` tersebut.
+
+> ⚠️ **Peringatan:** restore akan **menimpa data yang ada** di database tujuan dengan isi file backup. Selalu buat backup baru sebelum melakukan restore, dan pastikan file yang dipilih benar. Jangan memakai `php artisan migrate:fresh` sebagai cara restore — perintah itu mengosongkan database dan hanya mengisi ulang data awal (seeder), bukan mengembalikan data dari backup.
+
 ## 📚 Dokumentasi
 
 File dokumentasi yang tersedia:

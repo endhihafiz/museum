@@ -117,6 +117,15 @@
                     <span>Kelola Pengguna</span>
                 </a>
             </div>
+            <div class="nav-item">
+                <form action="{{ route('backup.store') }}" method="POST" onsubmit="return confirm('Buat backup database sekarang? File .sql akan langsung diunduh.')">
+                    @csrf
+                    <button type="submit" class="nav-link border-0 bg-transparent w-100 text-start">
+                        <i class="fas fa-database"></i>
+                        <span>Backup Database</span>
+                    </button>
+                </form>
+            </div>
             @endif
 
             <!-- PEMINJAMAN -->
