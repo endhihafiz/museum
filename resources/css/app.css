@@ -885,26 +885,43 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
 .empty-state-text:last-child { margin-bottom: 0; }
 
 /* Tab Sedang Dipinjam / Riwayat / Semua pada halaman peminjaman.
-   Bahasa visual mengikuti chip filter periode: tab aktif ditandai
-   cokelat museum dengan garis bawah emas. */
-.nav-tabs.tab-peminjaman { border-bottom: 2px solid var(--museum-border); }
+   Berbentuk tombol pil tersegmentasi, meniru chip filter periode
+   di halaman yang sama: pil aktif terisi gradasi cokelat museum
+   dengan teks putih, pil nonaktif putih berbingkai krem. */
+.nav-tabs.tab-peminjaman {
+    border-bottom: none;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
 .nav-tabs.tab-peminjaman .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: .5rem 1.15rem;
+    border-radius: 999px;
     color: var(--museum-text-muted);
     font-weight: 600;
-    background: transparent;
-    border: none;
-    border-bottom: 3px solid transparent;
-    margin-bottom: -2px;
-    padding: .6rem 1.1rem;
+    background: #fff;
+    border: 1px solid var(--museum-border);
+    margin-bottom: 0;
+    transition: background-color .15s ease, color .15s ease,
+        border-color .15s ease, box-shadow .15s ease;
 }
 .nav-tabs.tab-peminjaman .nav-link:hover {
     color: var(--museum-brown);
-    border-bottom-color: var(--museum-gold-light);
+    background: var(--museum-cream);
+    border-color: var(--museum-gold);
 }
 .nav-tabs.tab-peminjaman .nav-link.active {
-    color: var(--museum-brown);
-    background: transparent;
-    border-bottom: 3px solid var(--museum-gold);
+    background: linear-gradient(135deg, var(--museum-brown), var(--museum-brown-light));
+    border: 1px solid var(--museum-brown);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(61, 31, 14, .25);
+}
+.nav-tabs.tab-peminjaman .nav-link.active:hover {
+    background: linear-gradient(135deg, var(--museum-brown-light), #a0603d);
+    border-color: var(--museum-brown-light);
+    color: #fff;
 }
 
 /* Hormati preferensi gerak minimum dari sistem pengguna */
