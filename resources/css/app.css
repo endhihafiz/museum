@@ -506,6 +506,13 @@ select {
     padding-right: 2.25rem;
 }
 
+/* Kotak tanggal: seluruh kotak bisa diklik untuk membuka pemilih
+   tanggal (JS halaman memanggil showPicker()), bukan hanya ikon
+   kalendernya — kursor pointer menjadi petunjuknya. */
+input[type="date"].form-control {
+    cursor: pointer;
+}
+
 .form-label {
     font-size: .82rem;
     font-weight: 600;

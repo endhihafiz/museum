@@ -148,38 +148,7 @@
         </div>
     @endif
 
-    <!-- Filter & Search Section -->
-    <div class="card mb-4 border-0 shadow-sm">
-        <div class="card-body">
-            <div class="row g-3 align-items-center">
-                <div class="col-md-6">
-                    <div class="input-group">
-                        <span class="input-group-text bg-white">
-                            <i class="fas fa-search text-muted"></i>
-                        </span>
-                        <input type="text" class="form-control border-start-0" id="searchInput"
-                            placeholder="Cari berdasarkan tanggal..." onkeyup="searchTable()">
-                    </div>
-                </div>
-                <div class="col-md-2">
-                    <select class="form-select" onchange="changePerPage(this.value)">
-                        <option value="10" {{ request('per_page', 10) == 10 ? 'selected' : '' }}>10 per halaman</option>
-                        <option value="25" {{ request('per_page') == 25 ? 'selected' : '' }}>25 per halaman</option>
-                        <option value="31" {{ request('per_page') == 31 ? 'selected' : '' }}>31 per halaman</option>
-                        <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50 per halaman</option>
-                        <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100 per halaman</option>
-                    </select>
-                </div>
-                <div class="col-md-4 text-end">
-                    <button class="btn btn-success" onclick="exportExcel()">
-                        <i class="fas fa-file-export me-1"></i>Export Excel
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Filter Periode -->
+    <!-- Toolbar & Filter Periode (satu panel) -->
     <div class="card mb-4 border-0 shadow-sm">
         <div class="card-body">
             @php
@@ -211,7 +180,7 @@
                 ];
             @endphp
 
-            <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <div class="d-flex flex-wrap align-items-center gap-2">
                 <span class="fw-bold me-1">
                     <i class="fas fa-filter me-1"></i>Periode:
                 </span>
@@ -221,24 +190,60 @@
                     <a href="{{ url('/kunjungan/riwayat') }}?{{ http_build_query(array_merge(['start_date' => $rentangPreset[0], 'end_date' => $rentangPreset[1]], $queryTambahan)) }}"
                         class="btn btn-sm rounded-pill {{ !$modeSemua && $aktifMulai === $rentangPreset[0] && $aktifSampai === $rentangPreset[1] ? 'btn-primary' : 'btn-outline-secondary' }}">{{ $labelPreset }}</a>
                 @endforeach
+                @if ($modeSemua)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto">
+                        <i class="fas fa-calendar-alt me-1"></i>
+                        Periode: Semua Data
+                    </span>
+                @elseif ($aktifMulai && $aktifSampai)
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto">
+                        <i class="fas fa-calendar-alt me-1"></i>
+                        Periode: {{ \Carbon\Carbon::parse($aktifMulai)->locale('id')->translatedFormat('j F Y') }}
+                        - {{ \Carbon\Carbon::parse($aktifSampai)->locale('id')->translatedFormat('j F Y') }}
+                    </span>
+                @endif
             </div>
 
-            <form action="{{ url('/kunjungan/riwayat') }}" method="GET" class="d-flex flex-wrap align-items-end gap-2">
-                <div>
-                    <label for="filterDari" class="form-label small fw-bold mb-1">Dari</label>
-                    <input type="date" id="filterDari" class="form-control" name="start_date" value="{{ $aktifMulai }}">
+            <hr class="my-3" style="opacity: 0.1;">
+
+            <div class="d-flex flex-wrap align-items-end gap-3">
+                <form action="{{ url('/kunjungan/riwayat') }}" method="GET" class="d-flex flex-wrap align-items-end gap-2">
+                    <div>
+                        <label for="filterDari" class="form-label small fw-bold mb-1">Dari</label>
+                        <input type="date" id="filterDari" class="form-control" name="start_date" value="{{ $aktifMulai }}">
+                    </div>
+                    <div>
+                        <label for="filterSampai" class="form-label small fw-bold mb-1">Sampai</label>
+                        <input type="date" id="filterSampai" class="form-control" name="end_date" value="{{ $aktifSampai }}">
+                    </div>
+                    @if (request('per_page'))
+                        <input type="hidden" name="per_page" value="{{ request('per_page') }}">
+                    @endif
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check me-1"></i>Terapkan
+                    </button>
+                </form>
+
+                <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-auto">
+                    <div class="input-group" style="flex: 1 1 220px; max-width: 320px;">
+                        <span class="input-group-text bg-white">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" class="form-control border-start-0" id="searchInput"
+                            placeholder="Cari berdasarkan tanggal..." onkeyup="searchTable()">
+                    </div>
+                    <select class="form-select" style="width: auto;" onchange="changePerPage(this.value)">
+                        <option value="10" {{ request('per_page', 10) == 10 ? 'selected' : '' }}>10 per halaman</option>
+                        <option value="25" {{ request('per_page') == 25 ? 'selected' : '' }}>25 per halaman</option>
+                        <option value="31" {{ request('per_page') == 31 ? 'selected' : '' }}>31 per halaman</option>
+                        <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50 per halaman</option>
+                        <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100 per halaman</option>
+                    </select>
+                    <button class="btn btn-success" onclick="exportExcel()">
+                        <i class="fas fa-file-export me-1"></i>Export Excel
+                    </button>
                 </div>
-                <div>
-                    <label for="filterSampai" class="form-label small fw-bold mb-1">Sampai</label>
-                    <input type="date" id="filterSampai" class="form-control" name="end_date" value="{{ $aktifSampai }}">
-                </div>
-                @if (request('per_page'))
-                    <input type="hidden" name="per_page" value="{{ request('per_page') }}">
-                @endif
-                <button type="submit" class="btn btn-primary">
-                    <i class="fas fa-check me-1"></i>Terapkan
-                </button>
-            </form>
+            </div>
         </div>
     </div>
 
@@ -249,18 +254,6 @@
                 <h5 class="mb-0 fw-bold">
                     Data Riwayat
                 </h5>
-                @if ($semuaPeriode ?? false)
-                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
-                        <i class="fas fa-calendar-alt me-1"></i>
-                        Periode: Semua Data
-                    </span>
-                @elseif (isset($startDate) && isset($endDate))
-                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2">
-                        <i class="fas fa-calendar-alt me-1"></i>
-                        Periode: {{ \Carbon\Carbon::parse($startDate)->locale('id')->translatedFormat('j F Y') }}
-                        - {{ \Carbon\Carbon::parse($endDate)->locale('id')->translatedFormat('j F Y') }}
-                    </span>
-                @endif
             </div>
         </div>
         <div class="card-body p-0">

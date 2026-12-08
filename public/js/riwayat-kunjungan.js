@@ -12,6 +12,25 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
+// Klik di mana saja pada kotak tanggal membuka pemilih tanggal,
+// bukan hanya lewat ikon kalender kecilnya.
+document.addEventListener("DOMContentLoaded", function () {
+    document
+        .querySelectorAll('input[type="date"]')
+        .forEach(function (dateInput) {
+            dateInput.addEventListener("click", function () {
+                try {
+                    if (typeof dateInput.showPicker === "function") {
+                        dateInput.showPicker();
+                    }
+                } catch (error) {
+                    // Pemilih sudah terbuka atau browser tidak mendukung
+                    // showPicker: perilaku bawaan browser tetap berlaku.
+                }
+            });
+        });
+});
+
 // Export Excel
 function exportExcel() {
     const startDate =
