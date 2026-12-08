@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Peminjam;
 use App\Support\LogAktivitas;
+use App\Exports\PeminjamExport;
+use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Http\Request;
 
 class PeminjamController extends Controller
@@ -26,6 +28,18 @@ class PeminjamController extends Controller
         $totalPeminjam = Peminjam::count();
 
         return view('dashboard.peminjam.index', compact('peminjams', 'totalPeminjam'));
+    }
+
+    public function export(Request $request)
+    {
+        try {
+            return Excel::download(
+                new PeminjamExport($request->input('search')),
+                'peminjam_' . now()->format('Ymd_His') . '.xlsx'
+            );
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Gagal export data: ' . $e->getMessage());
+        }
     }
 
     public function create()

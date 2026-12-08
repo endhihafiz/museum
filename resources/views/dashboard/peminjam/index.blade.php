@@ -89,6 +89,11 @@
                         <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50 per halaman</option>
                     </select>
                 </div>
+                <div class="col-md-3">
+                    <a href="{{ route('peminjam.export', request()->only(['search'])) }}" class="btn btn-success w-100">
+                        <i class="fas fa-file-excel me-1"></i>Export Excel
+                    </a>
+                </div>
             </div>
         </div>
     </div>

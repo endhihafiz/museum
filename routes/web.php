@@ -73,7 +73,8 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
     // DATA MASTER
     // ==========================================
 
-    // Peminjam Routes (CRUD)
+    // Peminjam Routes (CRUD + Export)
+    Route::get('/peminjam/export', [PeminjamController::class, 'export'])->name('peminjam.export');
     Route::resource('peminjam', PeminjamController::class);
 
     // Legacy Redirects (URL lama Pengunjung -> Peminjam)
