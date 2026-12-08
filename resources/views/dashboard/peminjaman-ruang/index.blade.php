@@ -94,7 +94,7 @@
                 $aktifMulai = request('start_date');
                 $aktifSampai = request('end_date');
                 $modeSemua = !request('start_date') && !request('end_date');
-                $queryTambahan = array_filter(['per_page' => request('per_page'), 'sort' => request('sort')], fn($v) => $v !== null && $v !== '');
+                $queryTambahan = array_filter(['per_page' => request('per_page'), 'sort' => request('sort'), 'tab' => $tab !== 'semua' ? $tab : null], fn($v) => $v !== null && $v !== '');
                 $presetPeriode = [
                     'Hari Ini' => [$hariIni->format('Y-m-d'), $hariIni->format('Y-m-d')],
                     'Kemarin' => [$hariIni->copy()->subDay()->format('Y-m-d'), $hariIni->copy()->subDay()->format('Y-m-d')],
@@ -138,6 +138,7 @@
                     </div>
                     @if(request('per_page')) <input type="hidden" name="per_page" value="{{ request('per_page') }}"> @endif
                     @if(request('sort')) <input type="hidden" name="sort" value="{{ request('sort') }}"> @endif
+                    @if($tab !== 'semua') <input type="hidden" name="tab" value="{{ $tab }}"> @endif
                     <button type="submit" class="btn btn-primary"><i class="fas fa-check me-1"></i>Terapkan</button>
                 </form>
 
@@ -153,13 +154,35 @@
                         <option value="50" {{ request('per_page')==50?'selected':'' }}>50 per halaman</option>
                         <option value="100" {{ request('per_page')==100?'selected':'' }}>100 per halaman</option>
                     </select>
-                    <a href="{{ route('peminjaman-ruang.export', request()->only(['start_date','end_date'])) }}" class="btn btn-success">
+                    <a href="{{ route('peminjaman-ruang.export', array_merge(request()->only(['start_date','end_date']), ['tab' => $tab])) }}" class="btn btn-success">
                         <i class="fas fa-file-excel me-1"></i>Export Excel
                     </a>
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- Tab Status Peminjaman -->
+    @php
+        $paramTab = request()->except(['tab', 'status', 'page']);
+        $daftarTab = [
+            'aktif'   => ['label' => 'Sedang Dipinjam', 'ikon' => 'fas fa-clock'],
+            'riwayat' => ['label' => 'Riwayat', 'ikon' => 'fas fa-history'],
+            'semua'   => ['label' => 'Semua', 'ikon' => 'fas fa-list'],
+        ];
+    @endphp
+    <ul class="nav nav-tabs tab-peminjaman mb-3">
+        @foreach ($daftarTab as $kunciTab => $infoTab)
+            <li class="nav-item">
+                <a class="nav-link {{ $tab === $kunciTab ? 'active' : '' }}" href="{{ route('peminjaman-ruang.index') }}?{{ http_build_query(array_merge($paramTab, ['tab' => $kunciTab])) }}">
+                    <i class="{{ $infoTab['ikon'] }} me-1"></i>{{ $infoTab['label'] }}
+                    @if ($kunciTab === 'aktif' && $jumlahTerlambat > 0)
+                        <span class="badge bg-danger ms-1">{{ $jumlahTerlambat }} terlambat</span>
+                    @endif
+                </a>
+            </li>
+        @endforeach
+    </ul>
 
     <!-- Tabel Data -->
     <div class="card border-0 shadow-sm">
@@ -253,7 +276,7 @@
                     </div>
                 @endif
             @else
-                @component('partials.empty-state', ['ikon' => 'fas fa-building', 'pesan' => 'Belum ada data peminjaman ruang'])
+                @component('partials.empty-state', ['ikon' => 'fas fa-building', 'pesan' => $tab === 'aktif' ? 'Tidak ada peminjaman ruang yang sedang berjalan' : ($tab === 'riwayat' ? 'Belum ada riwayat pengembalian peminjaman ruang' : 'Belum ada data peminjaman ruang')])
                     @slot('aksi')
                         @auth
                             <a href="{{ route('peminjaman-ruang.create') }}" class="btn btn-primary btn-sm">

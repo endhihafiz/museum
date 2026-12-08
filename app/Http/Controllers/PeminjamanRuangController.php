@@ -51,12 +51,52 @@ class PeminjamanRuangController extends Controller
     }
 
     /**
+     * Tab yang aktif pada halaman daftar: aktif | riwayat | semua.
+     * Parameter tab yang tidak valid/absen dipetakan dari parameter status
+     * lama (dipinjam -> aktif, dikembalikan -> riwayat) agar tautan dan
+     * bookmark lama tetap bekerja.
+     */
+    private function tabAktif(Request $request): string
+    {
+        $tab = $request->input('tab');
+        if (in_array($tab, ['aktif', 'riwayat', 'semua'], true)) {
+            return $tab;
+        }
+
+        return match ($request->input('status')) {
+            'dipinjam'     => 'aktif',
+            'dikembalikan' => 'riwayat',
+            default        => 'semua',
+        };
+    }
+
+    /**
+     * Nilai kolom status yang sesuai tab aktif (null = tanpa filter status).
+     */
+    private function statusDariTab(Request $request): ?string
+    {
+        return match ($this->tabAktif($request)) {
+            'aktif'   => 'dipinjam',
+            'riwayat' => 'dikembalikan',
+            default   => null,
+        };
+    }
+
+    /**
      * Menampilkan daftar data peminjaman ruang.
      */
     public function index(Request $request)
     {
-        $sort  = $request->input('sort', 'desc');
-        $query = PeminjamanRuang::with(['peminjam', 'ruang'])->orderBy('tanggal_pinjam', $sort);
+        $sort = $request->input('sort', 'desc');
+        $tab  = $this->tabAktif($request);
+
+        $query = PeminjamanRuang::with(['peminjam', 'ruang']);
+
+        // Kondisi status berasal dari tab (menggantikan filter status lama)
+        $statusTab = $this->statusDariTab($request);
+        if ($statusTab) {
+            $query->where('status', $statusTab);
+        }
 
         $start = $request->input('tanggal_mulai') ?? $request->input('start_date');
         $end   = $request->input('tanggal_selesai') ?? $request->input('end_date');
@@ -74,8 +114,26 @@ class PeminjamanRuangController extends Controller
             });
         }
 
+        // Urutan bawaan per tab; tab "semua" mempertahankan perilaku lama.
+        if ($tab === 'aktif') {
+            // Paling mendesak dulu: yang sudah melewati jatuh tempo,
+            // lalu yang jatuh temponya paling dekat.
+            $query->orderByRaw('CASE WHEN tanggal_kembali IS NOT NULL AND tanggal_kembali < ? THEN 0 ELSE 1 END', [Carbon::today()->toDateString()])
+                  ->orderByRaw('tanggal_kembali IS NULL')
+                  ->orderBy('tanggal_kembali', 'asc');
+        } elseif ($tab === 'riwayat') {
+            $query->orderBy('tanggal_kembali_aktual', 'desc')
+                  ->orderBy('tanggal_pinjam', 'desc');
+        } else {
+            $query->orderBy('tanggal_pinjam', $sort);
+        }
+
         $perPage    = (int) $request->input('per_page', 10);
         $peminjaman = $query->paginate($perPage)->appends($request->except('page'));
+
+        // Lencana pada tab Sedang Dipinjam: pinjaman aktif yang terlambat
+        $jumlahTerlambat = PeminjamanRuang::where('status', 'dipinjam')
+            ->whereDate('tanggal_kembali', '<', Carbon::today())->count();
 
         $totalPeminjaman = PeminjamanRuang::count();
         $bulanIniCount   = PeminjamanRuang::whereMonth('tanggal_pinjam', Carbon::now()->month)
@@ -85,7 +143,8 @@ class PeminjamanRuangController extends Controller
         $hariIniCount    = PeminjamanRuang::whereDate('tanggal_pinjam', Carbon::today())->count();
 
         return view('dashboard.peminjaman-ruang.index', compact(
-            'peminjaman', 'totalPeminjaman', 'bulanIniCount', 'mingguIniCount', 'hariIniCount'
+            'peminjaman', 'totalPeminjaman', 'bulanIniCount', 'mingguIniCount', 'hariIniCount',
+            'tab', 'jumlahTerlambat'
         ));
     }
 
@@ -250,8 +309,10 @@ class PeminjamanRuangController extends Controller
     {
         $from     = $request->input('tanggal_mulai') ?? $request->input('start_date');
         $to       = $request->input('tanggal_selesai') ?? $request->input('end_date');
+        // Export mengikuti tab yang aktif di halaman index
+        $status   = $this->statusDariTab($request);
         $fileName = 'peminjaman_ruang_' . now()->format('Ymd_His') . '.xlsx';
-        return Excel::download(new PeminjamanRuangExport($from, $to), $fileName);
+        return Excel::download(new PeminjamanRuangExport($from, $to, false, $status), $fileName);
     }
 
     /**

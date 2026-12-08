@@ -19,12 +19,14 @@ class PeminjamanRuangExport implements FromArray, WithTitle, WithStyles
     protected $from;
     protected $to;
     protected $isTemplate;
+    protected $status;
 
-    public function __construct($from = null, $to = null, $isTemplate = false)
+    public function __construct($from = null, $to = null, $isTemplate = false, $status = null)
     {
         $this->from = $from;
         $this->to = $to;
         $this->isTemplate = $isTemplate;
+        $this->status = $status;
     }
 
     /**
@@ -59,6 +61,11 @@ class PeminjamanRuangExport implements FromArray, WithTitle, WithStyles
         }
 
         $query = PeminjamanRuang::query()->with('peminjam')->orderBy('tanggal_pinjam', 'asc');
+
+        // Status mengikuti tab aktif di halaman index (aktif/riwayat)
+        if ($this->status) {
+            $query->where('status', $this->status);
+        }
 
         if ($this->from) {
             $query->whereDate('tanggal_pinjam', '>=', $this->from);

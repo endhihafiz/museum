@@ -884,6 +884,29 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
 }
 .empty-state-text:last-child { margin-bottom: 0; }
 
+/* Tab Sedang Dipinjam / Riwayat / Semua pada halaman peminjaman.
+   Bahasa visual mengikuti chip filter periode: tab aktif ditandai
+   cokelat museum dengan garis bawah emas. */
+.nav-tabs.tab-peminjaman { border-bottom: 2px solid var(--museum-border); }
+.nav-tabs.tab-peminjaman .nav-link {
+    color: var(--museum-text-muted);
+    font-weight: 600;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    padding: .6rem 1.1rem;
+}
+.nav-tabs.tab-peminjaman .nav-link:hover {
+    color: var(--museum-brown);
+    border-bottom-color: var(--museum-gold-light);
+}
+.nav-tabs.tab-peminjaman .nav-link.active {
+    color: var(--museum-brown);
+    background: transparent;
+    border-bottom: 3px solid var(--museum-gold);
+}
+
 /* Hormati preferensi gerak minimum dari sistem pengguna */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
