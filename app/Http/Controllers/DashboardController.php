@@ -4,7 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Kunjungan;
 use App\Models\Peminjam;
+use App\Models\KoleksiBuku;
 use App\Models\KoleksiMuseum;
+use App\Models\PeminjamanBuku;
+use App\Models\PeminjamanKoleksi;
+use App\Models\PeminjamanRuang;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -72,11 +76,42 @@ class DashboardController extends Controller
             }
         }
 
+        // Statistik operasional (F11)
+        $totalKoleksiMuseum = KoleksiMuseum::count();
+        $totalKoleksiBuku   = KoleksiBuku::count();
+        $totalPeminjam      = Peminjam::count();
+
+        $peminjamanRuangAktif   = PeminjamanRuang::where('status', 'dipinjam')->get();
+        $peminjamanKoleksiAktif = PeminjamanKoleksi::where('status', 'dipinjam')->get();
+        $peminjamanBukuAktif    = PeminjamanBuku::where('status', 'dipinjam')->get();
+
+        $peminjamanAktifPerJenis = [
+            'ruang'   => $peminjamanRuangAktif->count(),
+            'koleksi' => $peminjamanKoleksiAktif->count(),
+            'buku'    => $peminjamanBukuAktif->count(),
+        ];
+        $peminjamanAktif = array_sum($peminjamanAktifPerJenis);
+
+        // Terlambat dihitung via method hariTerlambat() pada tiap model peminjaman aktif
+        $peminjamanTerlambatPerJenis = [
+            'ruang'   => $peminjamanRuangAktif->filter(fn ($item) => $item->hariTerlambat() > 0)->count(),
+            'koleksi' => $peminjamanKoleksiAktif->filter(fn ($item) => $item->hariTerlambat() > 0)->count(),
+            'buku'    => $peminjamanBukuAktif->filter(fn ($item) => $item->hariTerlambat() > 0)->count(),
+        ];
+        $peminjamanTerlambat = array_sum($peminjamanTerlambatPerJenis);
+
         return view('dashboard.index', [
-            'kunjunganHariIni'  => $kunjunganHariIni,
-            'totalKunjungan'    => $totalKunjungan,
-            'chartData'         => $chartData,
-            'categoryChartData' => $categoryChartData,
+            'kunjunganHariIni'            => $kunjunganHariIni,
+            'totalKunjungan'              => $totalKunjungan,
+            'chartData'                   => $chartData,
+            'categoryChartData'           => $categoryChartData,
+            'totalKoleksiMuseum'          => $totalKoleksiMuseum,
+            'totalKoleksiBuku'            => $totalKoleksiBuku,
+            'totalPeminjam'               => $totalPeminjam,
+            'peminjamanAktif'             => $peminjamanAktif,
+            'peminjamanAktifPerJenis'     => $peminjamanAktifPerJenis,
+            'peminjamanTerlambat'        => $peminjamanTerlambat,
+            'peminjamanTerlambatPerJenis' => $peminjamanTerlambatPerJenis,
         ]);
     }
 }
