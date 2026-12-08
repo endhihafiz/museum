@@ -166,15 +166,15 @@
                     </div>
                 @endif
             @else
-                <div class="text-center py-5">
-                    <i class="fas fa-box-open text-muted fa-3x mb-3"></i>
-                    <p class="text-muted">Belum ada data peminjaman koleksi</p>
-                    @auth
-                        <a href="{{ route('peminjaman-koleksi.create') }}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-plus me-1"></i>Tambah Peminjaman Pertama
-                        </a>
-                    @endauth
-                </div>
+                @component('partials.empty-state', ['ikon' => 'fas fa-box-open', 'pesan' => 'Belum ada data peminjaman koleksi'])
+                    @slot('aksi')
+                        @auth
+                            <a href="{{ route('peminjaman-koleksi.create') }}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-plus me-1"></i>Tambah Peminjaman Pertama
+                            </a>
+                        @endauth
+                    @endslot
+                @endcomponent
             @endif
         </div>
     </div>

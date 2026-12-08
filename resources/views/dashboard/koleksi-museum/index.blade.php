@@ -207,15 +207,17 @@
                     </div>
                 @endif
             @else
-                <div class="text-center py-5">
-                    <i class="fas fa-monument text-muted fa-3x mb-3"></i>
-                    <p class="text-muted">Belum ada data koleksi museum</p>
-                    @auth @if(auth()->user()->isAdmin())
-                        <a href="{{ route('koleksi-museum.create') }}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-plus me-1"></i>Tambah Koleksi Pertama
-                        </a>
-                    @endif @endauth
-                </div>
+                @component('partials.empty-state', ['ikon' => 'fas fa-monument', 'pesan' => 'Belum ada data koleksi museum'])
+                    @slot('aksi')
+                        @auth
+                            @if (auth()->user()->isAdmin())
+                                <a href="{{ route('koleksi-museum.create') }}" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-plus me-1"></i>Tambah Koleksi Pertama
+                                </a>
+                            @endif
+                        @endauth
+                    @endslot
+                @endcomponent
             @endif
         </div>
     </div>

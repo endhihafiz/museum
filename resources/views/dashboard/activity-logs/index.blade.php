@@ -49,10 +49,8 @@
                     </table>
                 </div>
             @else
-                <div class="text-center py-5">
-                    <i class="fas fa-history text-muted fa-3x mb-3"></i>
-                    <p class="text-muted">Belum ada aktivitas tercatat</p>
-                </div>
+                @component('partials.empty-state', ['ikon' => 'fas fa-history', 'pesan' => 'Belum ada aktivitas tercatat'])
+                @endcomponent
             @endif
         </div>
         @if($logs->hasPages())

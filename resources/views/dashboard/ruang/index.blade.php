@@ -134,15 +134,17 @@
                     </div>
                 @endif
             @else
-                <div class="text-center py-5">
-                    <i class="fas fa-door-open text-muted fa-3x mb-3"></i>
-                    <p class="text-muted">Belum ada data ruang</p>
-                    @auth @if(auth()->user()->isAdmin())
-                        <a href="{{ route('ruang.create') }}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-plus me-1"></i>Tambah Ruang Pertama
-                        </a>
-                    @endif @endauth
-                </div>
+                @component('partials.empty-state', ['ikon' => 'fas fa-door-open', 'pesan' => 'Belum ada data ruang'])
+                    @slot('aksi')
+                        @auth
+                            @if (auth()->user()->isAdmin())
+                                <a href="{{ route('ruang.create') }}" class="btn btn-primary btn-sm">
+                                    <i class="fas fa-plus me-1"></i>Tambah Ruang Pertama
+                                </a>
+                            @endif
+                        @endauth
+                    @endslot
+                @endcomponent
             @endif
         </div>
     </div>

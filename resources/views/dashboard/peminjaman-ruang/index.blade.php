@@ -253,15 +253,15 @@
                     </div>
                 @endif
             @else
-                <div class="text-center py-5">
-                    <i class="fas fa-building text-muted fa-3x mb-3"></i>
-                    <p class="text-muted">Tidak ada data peminjaman ruang</p>
-                    @auth
-                        <a href="{{ route('peminjaman-ruang.create') }}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-plus me-1"></i>Tambah Data Pertama
-                        </a>
-                    @endauth
-                </div>
+                @component('partials.empty-state', ['ikon' => 'fas fa-building', 'pesan' => 'Belum ada data peminjaman ruang'])
+                    @slot('aksi')
+                        @auth
+                            <a href="{{ route('peminjaman-ruang.create') }}" class="btn btn-primary btn-sm">
+                                <i class="fas fa-plus me-1"></i>Tambah Data Pertama
+                            </a>
+                        @endauth
+                    @endslot
+                @endcomponent
             @endif
         </div>
     </div>

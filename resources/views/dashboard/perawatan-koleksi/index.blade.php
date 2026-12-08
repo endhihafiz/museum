@@ -86,11 +86,11 @@
                     <div class="card-footer bg-white border-0 py-3">{{ $perawatans->links('pagination::bootstrap-5') }}</div>
                 @endif
             @else
-                <div class="text-center py-5">
-                    <i class="fas fa-tools text-muted fa-3x mb-3"></i>
-                    <p class="text-muted">Belum ada data perawatan koleksi</p>
-                    <a href="{{ route('perawatan-koleksi.create') }}" class="btn btn-primary btn-sm"><i class="fas fa-plus me-1"></i>Tambah Perawatan Pertama</a>
-                </div>
+                @component('partials.empty-state', ['ikon' => 'fas fa-tools', 'pesan' => 'Belum ada data perawatan koleksi'])
+                    @slot('aksi')
+                        <a href="{{ route('perawatan-koleksi.create') }}" class="btn btn-primary btn-sm"><i class="fas fa-plus me-1"></i>Tambah Perawatan Pertama</a>
+                    @endslot
+                @endcomponent
             @endif
         </div>
     </div>

@@ -168,15 +168,15 @@
                     </div>
                 @endif
             @else
-                <div class="text-center py-5">
-                    <i class="fas fa-users text-muted fa-3x mb-3"></i>
-                    <p class="text-muted">Belum ada data peminjam</p>
-                    @auth
+                @component('partials.empty-state', ['ikon' => 'fas fa-users', 'pesan' => 'Belum ada data peminjam'])
+                    @slot('aksi')
+                        @auth
                             <a href="{{ route('peminjam.create') }}" class="btn btn-primary btn-sm">
                                 <i class="fas fa-plus me-1"></i>Tambah Peminjam Pertama
                             </a>
-                    @endauth
-                </div>
+                        @endauth
+                    @endslot
+                @endcomponent
             @endif
         </div>
     </div>

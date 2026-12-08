@@ -65,11 +65,11 @@
                     <div class="card-footer bg-white border-0 py-3">{{ $kategoris->links('pagination::bootstrap-5') }}</div>
                 @endif
             @else
-                <div class="text-center py-5">
-                    <i class="fas fa-tags text-muted fa-3x mb-3"></i>
-                    <p class="text-muted">Belum ada data kategori</p>
-                    <a href="{{ route('kategori-buku.create') }}" class="btn btn-primary btn-sm"><i class="fas fa-plus me-1"></i>Tambah Kategori Pertama</a>
-                </div>
+                @component('partials.empty-state', ['ikon' => 'fas fa-tags', 'pesan' => 'Belum ada data kategori'])
+                    @slot('aksi')
+                        <a href="{{ route('kategori-buku.create') }}" class="btn btn-primary btn-sm"><i class="fas fa-plus me-1"></i>Tambah Kategori Pertama</a>
+                    @endslot
+                @endcomponent
             @endif
         </div>
     </div>

@@ -70,11 +70,11 @@
                     </table>
                 </div>
             @else
-                <div class="text-center py-5">
-                    <i class="fas fa-user-cog text-muted fa-3x mb-3"></i>
-                    <p class="text-muted">Belum ada data pengguna</p>
-                    <a href="{{ route('users.create') }}" class="btn btn-primary btn-sm"><i class="fas fa-plus me-1"></i>Tambah Pengguna Pertama</a>
-                </div>
+                @component('partials.empty-state', ['ikon' => 'fas fa-user-cog', 'pesan' => 'Belum ada data pengguna'])
+                    @slot('aksi')
+                        <a href="{{ route('users.create') }}" class="btn btn-primary btn-sm"><i class="fas fa-plus me-1"></i>Tambah Pengguna Pertama</a>
+                    @endslot
+                @endcomponent
             @endif
         </div>
     </div>
