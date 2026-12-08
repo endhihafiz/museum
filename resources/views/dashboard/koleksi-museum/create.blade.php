@@ -17,7 +17,7 @@
         </div>
         <div class="card border-0 shadow-sm">
             <div class="card-body p-4">
-                <form action="{{ route('koleksi-museum.store') }}" method="POST">
+                <form action="{{ route('koleksi-museum.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="row">
                         <div class="col-md-8 mb-4">
@@ -61,6 +61,55 @@
                             </select>
                             @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="nomor_registrasi" class="form-label fw-bold">
+                                <i class="fas fa-hashtag text-info me-1"></i>Nomor Registrasi
+                            </label>
+                            <input type="text" class="form-control @error('nomor_registrasi') is-invalid @enderror"
+                                id="nomor_registrasi" name="nomor_registrasi" value="{{ old('nomor_registrasi') }}"
+                                placeholder="Contoh: REG-001">
+                            @error('nomor_registrasi') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="kondisi" class="form-label fw-bold">
+                                <i class="fas fa-heartbeat text-danger me-1"></i>Kondisi
+                            </label>
+                            <input type="text" class="form-control @error('kondisi') is-invalid @enderror"
+                                id="kondisi" name="kondisi" value="{{ old('kondisi') }}"
+                                placeholder="Contoh: Baik, Rusak ringan, Perlu restorasi...">
+                            @error('kondisi') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="lokasi_simpan" class="form-label fw-bold">
+                                <i class="fas fa-map-marker-alt text-success me-1"></i>Lokasi Simpan
+                            </label>
+                            <input type="text" class="form-control @error('lokasi_simpan') is-invalid @enderror"
+                                id="lokasi_simpan" name="lokasi_simpan" value="{{ old('lokasi_simpan') }}"
+                                placeholder="Contoh: Gudang A, Lemari 3...">
+                            @error('lokasi_simpan') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="asal_perolehan" class="form-label fw-bold">
+                                <i class="fas fa-gift text-primary me-1"></i>Asal Perolehan
+                            </label>
+                            <input type="text" class="form-control @error('asal_perolehan') is-invalid @enderror"
+                                id="asal_perolehan" name="asal_perolehan" value="{{ old('asal_perolehan') }}"
+                                placeholder="Contoh: Hibah, Pembelian, Temuan...">
+                            @error('asal_perolehan') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="foto" class="form-label fw-bold">
+                            <i class="fas fa-camera text-warning me-1"></i>Foto Koleksi
+                        </label>
+                        <input type="file" class="form-control @error('foto') is-invalid @enderror"
+                            id="foto" name="foto" accept="image/*">
+                        <div class="form-text">Format gambar, ukuran maksimal 2 MB.</div>
+                        @error('foto') <div class="invalid-feedback">{{ $message }}</div> @enderror
                     </div>
                     <div class="mb-4">
                         <label for="deskripsi" class="form-label fw-bold">

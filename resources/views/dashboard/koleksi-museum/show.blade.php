@@ -37,14 +37,42 @@
     <div class="row">
         <div class="col-lg-8">
             <div class="detail-section">
+                <h5>Foto Koleksi</h5>
+                @if($koleksiMuseum->foto)
+                    <img src="{{ asset('storage/' . $koleksiMuseum->foto) }}" alt="Foto {{ $koleksiMuseum->nama_koleksi }}"
+                        class="img-fluid rounded w-100" style="max-height:420px;object-fit:cover">
+                @else
+                    <div class="text-center py-5 rounded" style="background:#fef3c7;color:#92400e">
+                        <i class="fas fa-landmark fa-3x mb-2"></i>
+                        <p class="mb-0">Belum ada foto koleksi</p>
+                    </div>
+                @endif
+            </div>
+            <div class="detail-section">
                 <h5>Informasi Koleksi</h5>
                 <div class="detail-row">
                     <div class="detail-label">Nama Koleksi</div>
                     <div class="detail-value">{{ $koleksiMuseum->nama_koleksi }}</div>
                 </div>
                 <div class="detail-row">
+                    <div class="detail-label">Nomor Registrasi</div>
+                    <div class="detail-value">{{ $koleksiMuseum->nomor_registrasi ?? '-' }}</div>
+                </div>
+                <div class="detail-row">
                     <div class="detail-label">Kategori</div>
                     <div class="detail-value">{{ $koleksiMuseum->kategori ?? '-' }}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Kondisi</div>
+                    <div class="detail-value">{{ $koleksiMuseum->kondisi ?? '-' }}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Lokasi Simpan</div>
+                    <div class="detail-value">{{ $koleksiMuseum->lokasi_simpan ?? '-' }}</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Asal Perolehan</div>
+                    <div class="detail-value">{{ $koleksiMuseum->asal_perolehan ?? '-' }}</div>
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Tahun</div>

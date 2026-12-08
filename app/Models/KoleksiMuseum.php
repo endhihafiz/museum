@@ -10,7 +10,7 @@ class KoleksiMuseum extends Model
     use HasFactory;
 
     protected $table = 'koleksi_museums';
-    protected $fillable = ['nama_koleksi', 'kategori', 'tahun', 'deskripsi', 'status'];
+    protected $fillable = ['nama_koleksi', 'kategori', 'tahun', 'deskripsi', 'status', 'nomor_registrasi', 'foto', 'kondisi', 'lokasi_simpan', 'asal_perolehan'];
 
     // Relasi: KoleksiMuseum -> PeminjamanKoleksi
     public function peminjamanKoleksis()

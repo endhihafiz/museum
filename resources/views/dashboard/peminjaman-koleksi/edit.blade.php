@@ -49,7 +49,7 @@
                                 @foreach($koleksiMuseums as $k)
                                     <option value="{{ $k->id }}"
                                         {{ old('koleksi_museum_id', $peminjamanKoleksi->koleksi_museum_id)==$k->id?'selected':'' }}>
-                                        {{ $k->nama_koleksi }} {{ $k->kategori ? '('.$k->kategori.')' : '' }}
+                                        {{ $k->nama_koleksi }}{{ $k->nomor_registrasi ? ' — No. Reg: '.$k->nomor_registrasi : '' }} {{ $k->kategori ? '('.$k->kategori.')' : '' }}
                                     </option>
                                 @endforeach
                             </select>
@@ -58,16 +58,7 @@
                     </div>
 
                     <div class="row">
-                        <div class="col-md-4 mb-4">
-                            <label for="nomor_regis" class="form-label fw-bold">
-                                <i class="fas fa-hashtag text-info me-1"></i>Nomor Registrasi
-                            </label>
-                            <input type="text" class="form-control @error('nomor_regis') is-invalid @enderror"
-                                id="nomor_regis" name="nomor_regis"
-                                value="{{ old('nomor_regis', $peminjamanKoleksi->nomor_regis) }}">
-                            @error('nomor_regis') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                        </div>
-                        <div class="col-md-4 mb-4">
+                        <div class="col-md-6 mb-4">
                             <label for="tanggal_peminjaman" class="form-label fw-bold">
                                 <i class="fas fa-calendar-check text-success me-1"></i>Tanggal Peminjaman <span class="text-danger">*</span>
                             </label>
@@ -76,7 +67,7 @@
                                 value="{{ old('tanggal_peminjaman', $peminjamanKoleksi->tanggal_peminjaman?->format('Y-m-d')) }}" required>
                             @error('tanggal_peminjaman') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
-                        <div class="col-md-4 mb-4">
+                        <div class="col-md-6 mb-4">
                             <label for="tanggal_pengembalian" class="form-label fw-bold">
                                 <i class="fas fa-calendar-times text-warning me-1"></i>Tanggal Pengembalian
                             </label>

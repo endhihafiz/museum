@@ -97,7 +97,6 @@ class PeminjamanKoleksiController extends Controller
         $validated = $request->validate([
             'peminjam_id'       => 'required|exists:peminjams,id',
             'koleksi_museum_id'   => 'required|exists:koleksi_museums,id',
-            'nomor_regis'         => 'nullable|string|max:100',
             'tanggal_peminjaman'  => 'required|date',
             'tanggal_pengembalian'=> 'nullable|date|after_or_equal:tanggal_peminjaman',
             'status'              => 'nullable|string|in:dipinjam,dikembalikan',
@@ -154,7 +153,6 @@ class PeminjamanKoleksiController extends Controller
         $validated = $request->validate([
             'peminjam_id'       => 'required|exists:peminjams,id',
             'koleksi_museum_id'   => 'required|exists:koleksi_museums,id',
-            'nomor_regis'         => 'nullable|string|max:100',
             'tanggal_peminjaman'  => 'required|date',
             'tanggal_pengembalian'=> 'nullable|date|after_or_equal:tanggal_peminjaman',
             'status'              => 'nullable|string|in:dipinjam,dikembalikan',

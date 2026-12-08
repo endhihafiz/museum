@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\KoleksiMuseum;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class KoleksiMuseumController extends Controller
 {
@@ -48,11 +50,26 @@ class KoleksiMuseumController extends Controller
             'tahun'        => 'nullable|integer|min:1|max:' . date('Y'),
             'deskripsi'    => 'nullable|string',
             'status'       => 'required|in:dipamerkan,dipinjam,disimpan',
+            'nomor_registrasi' => 'nullable|string|max:255|unique:koleksi_museums,nomor_registrasi',
+            'foto'             => 'nullable|image|max:2048',
+            'kondisi'          => 'nullable|string|max:255',
+            'lokasi_simpan'    => 'nullable|string|max:255',
+            'asal_perolehan'   => 'nullable|string|max:255',
         ], [
             'nama_koleksi.required' => 'Nama koleksi wajib diisi.',
             'status.required'       => 'Status wajib dipilih.',
             'status.in'             => 'Status tidak valid.',
+            'nomor_registrasi.unique' => 'Nomor registrasi sudah digunakan oleh koleksi lain.',
+            'foto.image'            => 'Foto harus berupa file gambar.',
+            'foto.max'              => 'Ukuran foto maksimal 2 MB.',
         ]);
+
+        // Upload foto ke disk public (folder koleksi); simpan path-nya saja
+        if ($request->hasFile('foto')) {
+            $validated['foto'] = $request->file('foto')->store('koleksi', 'public');
+        } else {
+            unset($validated['foto']);
+        }
 
         try {
             KoleksiMuseum::create($validated);
@@ -84,11 +101,29 @@ class KoleksiMuseumController extends Controller
             'tahun'        => 'nullable|integer|min:1|max:' . date('Y'),
             'deskripsi'    => 'nullable|string',
             'status'       => 'required|in:dipamerkan,dipinjam,disimpan',
+            'nomor_registrasi' => ['nullable', 'string', 'max:255', Rule::unique('koleksi_museums', 'nomor_registrasi')->ignore($koleksiMuseum->id)],
+            'foto'             => 'nullable|image|max:2048',
+            'kondisi'          => 'nullable|string|max:255',
+            'lokasi_simpan'    => 'nullable|string|max:255',
+            'asal_perolehan'   => 'nullable|string|max:255',
         ], [
             'nama_koleksi.required' => 'Nama koleksi wajib diisi.',
             'status.required'       => 'Status wajib dipilih.',
             'status.in'             => 'Status tidak valid.',
+            'nomor_registrasi.unique' => 'Nomor registrasi sudah digunakan oleh koleksi lain.',
+            'foto.image'            => 'Foto harus berupa file gambar.',
+            'foto.max'              => 'Ukuran foto maksimal 2 MB.',
         ]);
+
+        // Foto baru menggantikan foto lama: hapus file lama dari disk public
+        if ($request->hasFile('foto')) {
+            if ($koleksiMuseum->foto) {
+                Storage::disk('public')->delete($koleksiMuseum->foto);
+            }
+            $validated['foto'] = $request->file('foto')->store('koleksi', 'public');
+        } else {
+            unset($validated['foto']);
+        }
 
         try {
             $koleksiMuseum->update($validated);
@@ -104,6 +139,9 @@ class KoleksiMuseumController extends Controller
     public function destroy(KoleksiMuseum $koleksiMuseum)
     {
         try {
+            if ($koleksiMuseum->foto) {
+                Storage::disk('public')->delete($koleksiMuseum->foto);
+            }
             $koleksiMuseum->delete();
             return redirect()->route('koleksi-museum.index')
                 ->with('success', 'Data koleksi museum berhasil dihapus!');

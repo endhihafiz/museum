@@ -10,6 +10,8 @@
     .summary-card::before { content:""; position:absolute; top:-45%; right:-15%; width:180px; height:180px; background:rgba(255,255,255,.08); border-radius:50%; }
     .summary-value { font-size:1.75rem; font-weight:700; margin:.35rem 0; }
     .status-badge { font-size:.78rem; padding:.3em .7em; border-radius:20px; }
+    .koleksi-thumb { width:56px; height:56px; object-fit:cover; border-radius:8px; }
+    .koleksi-thumb-placeholder { width:56px; height:56px; border-radius:8px; background:#fef3c7; color:#92400e; display:flex; align-items:center; justify-content:center; font-size:1.25rem; }
 </style>
 @endpush
 
@@ -124,11 +126,13 @@
                     <table class="table table-hover align-middle mb-0" id="dataTable">
                         <thead class="table-light">
                             <tr>
-                                <th class="ps-4" style="width:5%">No</th>
-                                <th style="width:28%">Nama Koleksi</th>
-                                <th style="width:15%">Kategori</th>
-                                <th style="width:8%">Tahun</th>
-                                <th style="width:28%">Deskripsi</th>
+                                <th class="ps-4" style="width:4%">No</th>
+                                <th style="width:8%">Foto</th>
+                                <th style="width:21%">Nama Koleksi</th>
+                                <th style="width:12%">Nomor Registrasi</th>
+                                <th style="width:12%">Kategori</th>
+                                <th style="width:6%">Tahun</th>
+                                <th style="width:21%">Deskripsi</th>
                                 <th style="width:8%">Status</th>
                                 <th class="pe-4 text-center" style="width:8%">Aksi</th>
                             </tr>
@@ -137,7 +141,15 @@
                             @foreach($koleksis as $koleksi)
                             <tr onclick="window.location='{{ route('koleksi-museum.show', $koleksi) }}'" style="cursor:pointer">
                                 <td class="ps-4">{{ ($koleksis->currentPage()-1)*$koleksis->perPage()+$loop->iteration }}</td>
+                                <td>
+                                    @if($koleksi->foto)
+                                        <img src="{{ asset('storage/' . $koleksi->foto) }}" alt="Foto {{ $koleksi->nama_koleksi }}" class="koleksi-thumb">
+                                    @else
+                                        <div class="koleksi-thumb-placeholder"><i class="fas fa-landmark"></i></div>
+                                    @endif
+                                </td>
                                 <td><strong>{{ $koleksi->nama_koleksi }}</strong></td>
+                                <td>{{ $koleksi->nomor_registrasi ?? '-' }}</td>
                                 <td>{{ $koleksi->kategori ?? '-' }}</td>
                                 <td>{{ $koleksi->tahun ?? '-' }}</td>
                                 <td><small class="text-muted">{{ Str::limit($koleksi->deskripsi, 60) ?? '-' }}</small></td>
