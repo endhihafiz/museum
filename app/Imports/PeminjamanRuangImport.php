@@ -20,6 +20,10 @@ class PeminjamanRuangImport implements ToModel, WithHeadingRow, SkipsEmptyRows
     /** Jumlah baris yang dilewati karena gagal resolusi/validasi. */
     public $failCount = 0;
 
+    /** Rentang [tanggal_pinjam, tanggal_kembali] baris aktif yang sudah
+     *  diterima dari file ini, dikelompokkan per ruang_id (untuk cek F13). */
+    private array $rentangDiterima = [];
+
     /**
      * @param array $row
      *
@@ -70,6 +74,20 @@ class PeminjamanRuangImport implements ToModel, WithHeadingRow, SkipsEmptyRows
             return null;
         }
 
+        // --- F13: cek bentrok jadwal (aturan yang sama dengan form) ---
+        // Hanya baris aktif yang dicek; baris 'dikembalikan' adalah data
+        // riwayat dan tidak dicek, sama seperti di form. Baris yang bentrok
+        // tidak disimpan dan dihitung gagal seperti kegagalan lainnya.
+        $tanggalPinjamStr  = $tanggalPinjam->format('Y-m-d');
+        $tanggalKembaliStr = $tanggalKembali?->format('Y-m-d');
+
+        if ($status === 'dipinjam'
+            && $this->jadwalBentrok($ruang->id, $tanggalPinjamStr, $tanggalKembaliStr)) {
+            $this->failCount++;
+
+            return null;
+        }
+
         // Sama seperti import Peminjaman Koleksi: untuk baris berstatus
         // dikembalikan, tanggal aktual mengikuti tanggal kembali pada file.
         $tanggalKembaliAktual = $status === 'dikembalikan'
@@ -77,6 +95,10 @@ class PeminjamanRuangImport implements ToModel, WithHeadingRow, SkipsEmptyRows
             : null;
 
         $this->rowCount++;
+
+        if ($status === 'dipinjam') {
+            $this->rentangDiterima[$ruang->id][] = [$tanggalPinjamStr, $tanggalKembaliStr];
+        }
 
         return new PeminjamanRuang([
             'peminjam_id'             => $peminjam->id,
@@ -90,6 +112,35 @@ class PeminjamanRuangImport implements ToModel, WithHeadingRow, SkipsEmptyRows
             'keterangan'              => $keterangan,
             'status'                  => $status,
         ]);
+    }
+
+    /**
+     * F13: Apakah baris aktif ini bentrok jadwal? Dicek ke database lewat
+     * aturan bersama PeminjamanRuang::adaBentrok() DAN ke baris aktif lain
+     * yang sudah diterima dari file yang sama. Baris ToModel tersimpan satu
+     * per satu, jadi baris awal file sebenarnya ikut terbaca dari database;
+     * daftar internal ini menjamin hasil yang sama apa pun pola
+     * penyimpanannya — dua baris aktif yang bentrok dalam satu file tidak
+     * bisa sama-sama masuk.
+     */
+    private function jadwalBentrok(int $ruangId, string $tanggalPinjam, ?string $tanggalKembali): bool
+    {
+        if (PeminjamanRuang::adaBentrok($ruangId, $tanggalPinjam, $tanggalKembali)) {
+            return true;
+        }
+
+        $akhirDiminta = $tanggalKembali ?? $tanggalPinjam;
+
+        foreach ($this->rentangDiterima[$ruangId] ?? [] as [$pinjamAda, $kembaliAda]) {
+            $akhirAda = $kembaliAda ?? $pinjamAda;
+
+            // Rumus overlap yang sama: pinjam <= akhir lawan DAN akhir >= pinjam lawan
+            if ($pinjamAda <= $akhirDiminta && $akhirAda >= $tanggalPinjam) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }
 
