@@ -12,7 +12,7 @@
         $data = \App\Models\Kunjungan::hariIni()->first();
     @endphp
 
-    <!-- Header dengan Kartu Tanggal -->
+    <!-- Header dengan Kartu Total Pengunjung -->
     <div class="row mb-4 align-items-center">
         <div class="col-lg-6">
             <h2 class="fw-bold mb-2">
@@ -22,10 +22,6 @@
         </div>
         <div class="col-lg-6">
             <div class="date-hero-card">
-                <div class="date-hero-tile" aria-hidden="true">
-                    <div class="date-hero-tile-band">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('MMM YYYY') }}</div>
-                    <div class="date-hero-tile-day">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('DD') }}</div>
-                </div>
                 <div class="date-hero-total">
                     <div class="date-hero-total-label">Total Pengunjung</div>
                     <div class="date-hero-total-value">{{ number_format($data->total ?? 0, 0, ',', '.') }}</div>
