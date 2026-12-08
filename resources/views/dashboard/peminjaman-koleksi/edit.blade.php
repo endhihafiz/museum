@@ -49,7 +49,7 @@
                                 @foreach($koleksiMuseums as $k)
                                     <option value="{{ $k->id }}"
                                         {{ old('koleksi_museum_id', $peminjamanKoleksi->koleksi_museum_id)==$k->id?'selected':'' }}>
-                                        {{ $k->nama_koleksi }}{{ $k->nomor_registrasi ? ' — No. Reg: '.$k->nomor_registrasi : '' }} {{ $k->kategori ? '('.$k->kategori.')' : '' }}
+                                        {{ $k->nama_koleksi }}{{ $k->nomor_registrasi ? ' — No. Reg: '.$k->nomor_registrasi : '' }} {{ $k->kategori ? '('.$k->kategori->nama.')' : '' }}
                                     </option>
                                 @endforeach
                             </select>

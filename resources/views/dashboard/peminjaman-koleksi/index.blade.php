@@ -118,7 +118,7 @@
                                     </td>
                                     <td>
                                         <div>{{ $peminjaman->koleksiMuseum?->nama_koleksi ?? '-' }}</div>
-                                        <small class="text-muted">{{ $peminjaman->koleksiMuseum?->kategori ?? '' }}</small>
+                                        <small class="text-muted">{{ $peminjaman->koleksiMuseum?->kategori?->nama ?? '' }}</small>
                                     </td>
                                     <td>{{ $peminjaman->nomor_regis ?? '-' }}</td>
                                     <td>{{ $peminjaman->tanggal_peminjaman?->format('d M Y') }}</td>

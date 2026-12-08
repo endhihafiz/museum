@@ -97,6 +97,13 @@
                 </a>
             </div>
             <div class="nav-item">
+                <a href="{{ route('kategori-koleksi.index') }}"
+                    class="nav-link {{ request()->routeIs('kategori-koleksi.*') ? 'active' : '' }}">
+                    <i class="fas fa-tags"></i>
+                    <span>Kategori Koleksi</span>
+                </a>
+            </div>
+            <div class="nav-item">
                 <a href="{{ route('ruang.index') }}"
                     class="nav-link {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
                     <i class="fas fa-door-open"></i>
@@ -139,6 +146,13 @@
                     class="nav-link {{ request()->routeIs('koleksi-buku.*') ? 'active' : '' }}">
                     <i class="fas fa-book"></i>
                     <span>Koleksi Buku</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{{ route('kategori-buku.index') }}"
+                    class="nav-link {{ request()->routeIs('kategori-buku.*') ? 'active' : '' }}">
+                    <i class="fas fa-tags"></i>
+                    <span>Kategori Buku</span>
                 </a>
             </div>
             @endif

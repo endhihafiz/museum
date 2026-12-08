@@ -29,7 +29,7 @@
             </div>
             <div>
                 <h2 class="mb-1">{{ $koleksiMuseum->nama_koleksi }}</h2>
-                <p class="mb-0 opacity-90">{{ $koleksiMuseum->kategori ?? 'Tanpa kategori' }} &bull; {{ $koleksiMuseum->tahun ?? '-' }}</p>
+                <p class="mb-0 opacity-90">{{ $koleksiMuseum->kategori?->nama ?? 'Tanpa kategori' }} &bull; {{ $koleksiMuseum->tahun ?? '-' }}</p>
             </div>
         </div>
     </div>
@@ -60,7 +60,7 @@
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Kategori</div>
-                    <div class="detail-value">{{ $koleksiMuseum->kategori ?? '-' }}</div>
+                    <div class="detail-value">{{ $koleksiMuseum->kategori?->nama ?? '-' }}</div>
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Kondisi</div>

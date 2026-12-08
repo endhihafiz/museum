@@ -67,7 +67,7 @@
                                 <span class="badge bg-info text-dark fs-6">{{ $peminjamanKoleksi->koleksiMuseum?->nama_koleksi }}</span>
                             </a>
                             @if($peminjamanKoleksi->koleksiMuseum?->kategori)
-                                <small class="text-muted ms-2">{{ $peminjamanKoleksi->koleksiMuseum->kategori }}</small>
+                                <small class="text-muted ms-2">{{ $peminjamanKoleksi->koleksiMuseum->kategori->nama }}</small>
                             @endif
                         @else
                             <span class="text-muted">-</span>
@@ -122,7 +122,7 @@
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Kategori</div>
-                    <div class="detail-value">{{ $peminjamanKoleksi->koleksiMuseum->kategori ?? '-' }}</div>
+                    <div class="detail-value">{{ $peminjamanKoleksi->koleksiMuseum->kategori?->nama ?? '-' }}</div>
                 </div>
                 <div class="detail-row">
                     <div class="detail-label">Tahun</div>

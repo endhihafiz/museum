@@ -98,16 +98,23 @@
 
                             <!-- Kategori -->
                             <div class="col-md-4 mb-4">
-                                <label for="kategori" class="form-label fw-bold">
+                                <label for="kategori_id" class="form-label fw-bold">
                                     <i class="fas fa-tag text-info me-1"></i>
                                     Kategori <span class="text-danger">*</span>
                                 </label>
-                                <input type="text" class="form-control @error('kategori') is-invalid @enderror"
-                                    id="kategori" name="kategori" value="{{ old('kategori') }}"
-                                    placeholder="Sejarah, Seni, dll" required>
-                                @error('kategori')
+                                <select class="form-select @error('kategori_id') is-invalid @enderror"
+                                    id="kategori_id" name="kategori_id" required>
+                                    <option value="">-- Pilih Kategori --</option>
+                                    @foreach($kategoris as $kategori)
+                                        <option value="{{ $kategori->id }}" {{ old('kategori_id')==$kategori->id?'selected':'' }}>{{ $kategori->nama }}</option>
+                                    @endforeach
+                                </select>
+                                @error('kategori_id')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
+                                @if(auth()->user()->isAdmin())
+                                    <div class="form-text"><a href="{{ route('kategori-buku.index') }}">Kelola kategori</a></div>
+                                @endif
                             </div>
 
                             <!-- Jumlah Halaman -->

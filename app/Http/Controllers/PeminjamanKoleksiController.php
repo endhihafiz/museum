@@ -18,7 +18,7 @@ class PeminjamanKoleksiController extends Controller
      */
     public function index(Request $request)
     {
-        $query = PeminjamanKoleksi::with(['peminjam', 'koleksiMuseum']);
+        $query = PeminjamanKoleksi::with(['peminjam', 'koleksiMuseum.kategori']);
 
         // Filter pencarian
         if ($request->filled('search')) {
@@ -49,7 +49,7 @@ class PeminjamanKoleksiController extends Controller
     public function create()
     {
         $peminjams   = Peminjam::orderBy('nama')->get();
-        $koleksiMuseums = KoleksiMuseum::orderBy('nama_koleksi')->get();
+        $koleksiMuseums = KoleksiMuseum::with('kategori')->orderBy('nama_koleksi')->get();
         return view('dashboard.peminjaman-koleksi.create', compact('peminjams', 'koleksiMuseums'));
     }
 
@@ -131,7 +131,7 @@ class PeminjamanKoleksiController extends Controller
      */
     public function show(PeminjamanKoleksi $peminjamanKoleksi)
     {
-        $peminjamanKoleksi->load(['peminjam', 'koleksiMuseum']);
+        $peminjamanKoleksi->load(['peminjam', 'koleksiMuseum.kategori']);
         return view('dashboard.peminjaman-koleksi.show', compact('peminjamanKoleksi'));
     }
 
@@ -141,7 +141,7 @@ class PeminjamanKoleksiController extends Controller
     public function edit(PeminjamanKoleksi $peminjamanKoleksi)
     {
         $peminjams   = Peminjam::orderBy('nama')->get();
-        $koleksiMuseums = KoleksiMuseum::orderBy('nama_koleksi')->get();
+        $koleksiMuseums = KoleksiMuseum::with('kategori')->orderBy('nama_koleksi')->get();
         return view('dashboard.peminjaman-koleksi.edit', compact('peminjamanKoleksi', 'peminjams', 'koleksiMuseums'));
     }
 

@@ -2,6 +2,7 @@
 
 namespace App\Imports;
 
+use App\Models\KategoriBuku;
 use App\Models\KoleksiBuku;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithHeadingRow;
@@ -49,6 +50,13 @@ class KoleksiBukuImport implements ToModel, WithHeadingRow, SkipsEmptyRows, With
             ];
         }
 
+        // Kategori pada file import berupa nama: cocokkan ke master data,
+        // buat baru bila belum ada.
+        $kategoriId = null;
+        if (!empty($kategori)) {
+            $kategoriId = KategoriBuku::firstOrCreate(['nama' => trim($kategori)])->id;
+        }
+
         // Create or update record
         return KoleksiBuku::updateOrCreate(
             $searchData,
@@ -58,7 +66,7 @@ class KoleksiBukuImport implements ToModel, WithHeadingRow, SkipsEmptyRows, With
                 'penerbit' => $penerbit,
                 'tahun_terbit' => $tahunTerbit,
                 'isbn' => $isbn,
-                'kategori' => $kategori,
+                'kategori_id' => $kategoriId,
                 'jumlah_halaman' => $jumlahHalaman,
                 'deskripsi' => $deskripsi,
                 'stok' => $stok,
@@ -82,8 +90,8 @@ class KoleksiBukuImport implements ToModel, WithHeadingRow, SkipsEmptyRows, With
             '*.tahun_terbit' => 'nullable|integer|min:1900',
             '*.year' => 'nullable|integer|min:1900',
             '*.isbn' => 'nullable|string|max:20',
-            '*.kategori' => 'nullable|string|max:50',
-            '*.category' => 'nullable|string|max:50',
+            '*.kategori' => 'nullable|string|max:255',
+            '*.category' => 'nullable|string|max:255',
             '*.jumlah_halaman' => 'nullable|integer|min:1',
             '*.pages' => 'nullable|integer|min:1',
             '*.deskripsi' => 'nullable|string',

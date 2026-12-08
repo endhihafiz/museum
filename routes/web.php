@@ -10,6 +10,8 @@ use App\Http\Controllers\PeminjamanKoleksiController;
 use App\Http\Controllers\ProfileController;
 
 use App\Http\Controllers\PeminjamController;
+use App\Http\Controllers\KategoriBukuController;
+use App\Http\Controllers\KategoriKoleksiController;
 use App\Http\Controllers\KoleksiMuseumController;
 use App\Http\Controllers\RuangController;
 use App\Http\Controllers\PeminjamanBukuController;
@@ -80,6 +82,9 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
         // Koleksi Museum Routes (CRUD)
         Route::resource('koleksi-museum', KoleksiMuseumController::class);
 
+        // Kategori Koleksi Routes (CRUD, master data khusus admin)
+        Route::resource('kategori-koleksi', KategoriKoleksiController::class);
+
         // Ruang Routes (CRUD)
         Route::resource('ruang', RuangController::class);
     });
@@ -119,6 +124,9 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
             Route::post('/import', [KoleksiBukuController::class, 'import'])->name('import');
         });
         Route::resource('koleksi-buku', KoleksiBukuController::class);
+
+        // Kategori Buku Routes (CRUD, master data khusus admin)
+        Route::resource('kategori-buku', KategoriBukuController::class);
     });
 
     // Profile Routes

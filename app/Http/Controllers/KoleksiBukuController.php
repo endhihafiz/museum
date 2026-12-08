@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoriBuku;
 use App\Models\KoleksiBuku;
 use App\Exports\KoleksiBukuExport;
 use App\Imports\KoleksiBukuImport;
@@ -16,7 +17,7 @@ class KoleksiBukuController extends Controller
      */
     public function index(Request $request)
     {
-        $query = KoleksiBuku::orderBy('created_at', 'desc');
+        $query = KoleksiBuku::with('kategori')->orderBy('created_at', 'desc');
 
         // Search (by judul, penulis, penerbit, kategori, isbn)
         if ($request->filled('search')) {
@@ -25,14 +26,16 @@ class KoleksiBukuController extends Controller
                 $q->where('judul', 'like', "%{$search}%")
                     ->orWhere('penulis', 'like', "%{$search}%")
                     ->orWhere('penerbit', 'like', "%{$search}%")
-                    ->orWhere('kategori', 'like', "%{$search}%")
+                    ->orWhereHas('kategori', function ($qk) use ($search) {
+                        $qk->where('nama', 'like', "%{$search}%");
+                    })
                     ->orWhere('isbn', 'like', "%{$search}%");
             });
         }
 
-        // Filter by kategori
-        if ($request->filled('kategori')) {
-            $query->where('kategori', $request->input('kategori'));
+        // Filter by kategori (master data, berdasarkan id)
+        if ($request->filled('kategori_id')) {
+            $query->where('kategori_id', $request->input('kategori_id'));
         }
 
         // Filter by kondisi
@@ -49,11 +52,8 @@ class KoleksiBukuController extends Controller
         $kondisiBaik = KoleksiBuku::where('kondisi', 'Baik')->count();
         $kondisiRusak = KoleksiBuku::where('kondisi', 'Rusak')->count();
 
-        // Get unique categories for filter
-        $kategoriBuku = KoleksiBuku::select('kategori')
-            ->distinct()
-            ->orderBy('kategori')
-            ->pluck('kategori');
+        // Daftar kategori (master data) untuk filter
+        $kategoriBuku = KategoriBuku::orderBy('nama')->get();
 
         return view('dashboard.koleksi-buku.index', compact(
             'koleksiBuku',
@@ -70,7 +70,8 @@ class KoleksiBukuController extends Controller
      */
     public function create()
     {
-        return view('dashboard.koleksi-buku.create');
+        $kategoris = KategoriBuku::orderBy('nama')->get();
+        return view('dashboard.koleksi-buku.create', compact('kategoris'));
     }
 
     /**
@@ -84,7 +85,7 @@ class KoleksiBukuController extends Controller
             'penerbit' => 'required|string|max:100',
             'tahun_terbit' => 'required|integer|min:1900|max:' . (date('Y') + 1),
             'isbn' => 'nullable|string|max:20',
-            'kategori' => 'required|string|max:50',
+            'kategori_id' => 'required|exists:kategori_bukus,id',
             'jumlah_halaman' => 'nullable|integer|min:1',
             'deskripsi' => 'nullable|string',
             'stok' => 'required|integer|min:0',
@@ -108,6 +109,7 @@ class KoleksiBukuController extends Controller
      */
     public function show(KoleksiBuku $koleksiBuku)
     {
+        $koleksiBuku->load('kategori');
         return view('dashboard.koleksi-buku.show', compact('koleksiBuku'));
     }
 
@@ -116,7 +118,8 @@ class KoleksiBukuController extends Controller
      */
     public function edit(KoleksiBuku $koleksiBuku)
     {
-        return view('dashboard.koleksi-buku.edit', compact('koleksiBuku'));
+        $kategoris = KategoriBuku::orderBy('nama')->get();
+        return view('dashboard.koleksi-buku.edit', compact('koleksiBuku', 'kategoris'));
     }
 
     /**
@@ -130,7 +133,7 @@ class KoleksiBukuController extends Controller
             'penerbit' => 'required|string|max:100',
             'tahun_terbit' => 'required|integer|min:1900|max:' . (date('Y') + 1),
             'isbn' => 'nullable|string|max:20',
-            'kategori' => 'required|string|max:50',
+            'kategori_id' => 'required|exists:kategori_bukus,id',
             'jumlah_halaman' => 'nullable|integer|min:1',
             'deskripsi' => 'nullable|string',
             'stok' => 'required|integer|min:0',
@@ -177,7 +180,7 @@ class KoleksiBukuController extends Controller
                 new KoleksiBukuExport(
                     $request->input('start_date'),
                     $request->input('end_date'),
-                    $request->input('kategori'),
+                    $request->input('kategori_id', $request->input('kategori')),
                     $request->input('kondisi')
                 ),
                 $fileName

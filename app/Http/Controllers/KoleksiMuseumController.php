@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoriKoleksi;
 use App\Models\KoleksiMuseum;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -11,13 +12,19 @@ class KoleksiMuseumController extends Controller
 {
     public function index(Request $request)
     {
-        $query = KoleksiMuseum::query();
+        $query = KoleksiMuseum::with('kategori');
 
         if ($request->filled('search')) {
             $search = $request->search;
             $query->where('nama_koleksi', 'like', "%{$search}%")
-                  ->orWhere('kategori', 'like', "%{$search}%")
+                  ->orWhereHas('kategori', function ($q) use ($search) {
+                      $q->where('nama', 'like', "%{$search}%");
+                  })
                   ->orWhere('deskripsi', 'like', "%{$search}%");
+        }
+
+        if ($request->filled('kategori_id')) {
+            $query->where('kategori_id', $request->input('kategori_id'));
         }
 
         if ($request->filled('status')) {
@@ -32,21 +39,24 @@ class KoleksiMuseumController extends Controller
         $dipinjam        = KoleksiMuseum::where('status', 'dipinjam')->count();
         $disimpan        = KoleksiMuseum::where('status', 'disimpan')->count();
 
+        $kategoriKoleksis = KategoriKoleksi::orderBy('nama')->get();
+
         return view('dashboard.koleksi-museum.index', compact(
-            'koleksis', 'totalKoleksi', 'dipamerkan', 'dipinjam', 'disimpan'
+            'koleksis', 'totalKoleksi', 'dipamerkan', 'dipinjam', 'disimpan', 'kategoriKoleksis'
         ));
     }
 
     public function create()
     {
-        return view('dashboard.koleksi-museum.create');
+        $kategoris = KategoriKoleksi::orderBy('nama')->get();
+        return view('dashboard.koleksi-museum.create', compact('kategoris'));
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
             'nama_koleksi' => 'required|string|max:255',
-            'kategori'     => 'nullable|string|max:100',
+            'kategori_id'  => 'nullable|exists:kategori_koleksis,id',
             'tahun'        => 'nullable|integer|min:1|max:' . date('Y'),
             'deskripsi'    => 'nullable|string',
             'status'       => 'required|in:dipamerkan,dipinjam,disimpan',
@@ -84,20 +94,21 @@ class KoleksiMuseumController extends Controller
 
     public function show(KoleksiMuseum $koleksiMuseum)
     {
-        $koleksiMuseum->load('peminjamanKoleksis.peminjam');
+        $koleksiMuseum->load(['kategori', 'peminjamanKoleksis.peminjam']);
         return view('dashboard.koleksi-museum.show', compact('koleksiMuseum'));
     }
 
     public function edit(KoleksiMuseum $koleksiMuseum)
     {
-        return view('dashboard.koleksi-museum.edit', compact('koleksiMuseum'));
+        $kategoris = KategoriKoleksi::orderBy('nama')->get();
+        return view('dashboard.koleksi-museum.edit', compact('koleksiMuseum', 'kategoris'));
     }
 
     public function update(Request $request, KoleksiMuseum $koleksiMuseum)
     {
         $validated = $request->validate([
             'nama_koleksi' => 'required|string|max:255',
-            'kategori'     => 'nullable|string|max:100',
+            'kategori_id'  => 'nullable|exists:kategori_koleksis,id',
             'tahun'        => 'nullable|integer|min:1|max:' . date('Y'),
             'deskripsi'    => 'nullable|string',
             'status'       => 'required|in:dipamerkan,dipinjam,disimpan',

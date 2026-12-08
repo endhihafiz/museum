@@ -184,11 +184,11 @@
                         </div>
                     </div>
                     <div class="col-md-2">
-                        <select class="form-select" name="kategori" id="kategoriFilter" onchange="this.form.submit()">
+                        <select class="form-select" name="kategori_id" id="kategoriFilter" onchange="this.form.submit()">
                             <option value="">Semua Kategori</option>
                             @foreach ($kategoriBuku as $kat)
-                                <option value="{{ $kat }}" {{ request('kategori') == $kat ? 'selected' : '' }}>
-                                    {{ $kat }}
+                                <option value="{{ $kat->id }}" {{ request('kategori_id') == $kat->id ? 'selected' : '' }}>
+                                    {{ $kat->nama }}
                                 </option>
                             @endforeach
                         </select>
@@ -215,7 +215,7 @@
                     </div>
                     <div class="col-md-3 text-end">
                         <div class="d-flex gap-2 justify-content-end">
-                            @if (request()->hasAny(['search', 'kategori', 'kondisi']))
+                            @if (request()->hasAny(['search', 'kategori_id', 'kondisi']))
                                 <a href="{{ route('koleksi-buku.index') }}" class="btn btn-outline-secondary">
                                     <i class="fas fa-times me-1"></i>Reset
                                 </a>
@@ -271,7 +271,7 @@
                                     <td>{{ $buku->penerbit }}</td>
                                     <td>{{ $buku->tahun_terbit }}</td>
                                     <td>
-                                        <span class="badge bg-info">{{ $buku->kategori }}</span>
+                                        <span class="badge bg-info">{{ $buku->kategori?->nama ?? '-' }}</span>
                                     </td>
                                     <td>
                                         <span class="badge bg-secondary">{{ $buku->stok }}</span>

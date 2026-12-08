@@ -50,26 +50,30 @@ class KoleksiBukuExport implements FromCollection, WithHeadings, WithStyles, Wit
             $query->whereDate('created_at', '<=', $this->endDate);
         }
 
+        // $this->kategori kini berisi id kategori (kategori_id)
         if ($this->kategori) {
-            $query->where('kategori', $this->kategori);
+            $query->where('kategori_id', $this->kategori);
         }
 
         if ($this->kondisi) {
             $query->where('kondisi', $this->kondisi);
         }
 
-        return $query->select(
-            'judul',
-            'penulis',
-            'penerbit',
-            'tahun_terbit',
-            'isbn',
-            'kategori',
-            'jumlah_halaman',
-            'deskripsi',
-            'stok',
-            'kondisi'
-        )->get();
+        return $query->with('kategori')->get()->map(function ($buku) {
+            return collect([
+                'judul' => $buku->judul,
+                'penulis' => $buku->penulis,
+                'penerbit' => $buku->penerbit,
+                'tahun_terbit' => $buku->tahun_terbit,
+                'isbn' => $buku->isbn,
+                // Nama kategori ditampilkan lewat relasi master data
+                'kategori' => $buku->kategori?->nama,
+                'jumlah_halaman' => $buku->jumlah_halaman,
+                'deskripsi' => $buku->deskripsi,
+                'stok' => $buku->stok,
+                'kondisi' => $buku->kondisi,
+            ]);
+        });
     }
 
     /**

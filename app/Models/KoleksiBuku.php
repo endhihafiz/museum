@@ -17,7 +17,7 @@ class KoleksiBuku extends Model
         'penerbit',
         'tahun_terbit',
         'isbn',
-        'kategori',
+        'kategori_id',
         'jumlah_halaman',
         'deskripsi',
         'stok',
@@ -29,6 +29,12 @@ class KoleksiBuku extends Model
         'jumlah_halaman' => 'integer',
         'stok' => 'integer',
     ];
+
+    // Relasi: KoleksiBuku -> KategoriBuku
+    public function kategori()
+    {
+        return $this->belongsTo(KategoriBuku::class, 'kategori_id');
+    }
 
     public function peminjamanBukus()
     {

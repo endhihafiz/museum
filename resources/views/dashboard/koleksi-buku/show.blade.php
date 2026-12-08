@@ -155,7 +155,7 @@
                 <div class="detail-row">
                     <div class="detail-label">Kategori</div>
                     <div class="detail-value">
-                        <span class="badge bg-info">{{ $koleksiBuku->kategori }}</span>
+                        <span class="badge bg-info">{{ $koleksiBuku->kategori?->nama ?? '-' }}</span>
                     </div>
                 </div>
 

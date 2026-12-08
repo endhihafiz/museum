@@ -92,6 +92,12 @@
                 </div>
                 <div class="col-md-3">
                     <form method="GET" action="{{ route('koleksi-museum.index') }}" id="filterForm">
+                        <select class="form-select mb-2" name="kategori_id" onchange="document.getElementById('filterForm').submit()">
+                            <option value="">-- Semua Kategori --</option>
+                            @foreach($kategoriKoleksis as $kategori)
+                                <option value="{{ $kategori->id }}" {{ request('kategori_id') == $kategori->id ? 'selected' : '' }}>{{ $kategori->nama }}</option>
+                            @endforeach
+                        </select>
                         <select class="form-select" name="status" onchange="document.getElementById('filterForm').submit()">
                             <option value="">-- Semua Status --</option>
                             <option value="dipamerkan" {{ request('status') == 'dipamerkan' ? 'selected' : '' }}>Dipamerkan</option>
@@ -107,7 +113,7 @@
                         <option value="50" {{ request('per_page')==50?'selected':'' }}>50/halaman</option>
                     </select>
                 </div>
-                @if(request('status'))
+                @if(request('status') || request('kategori_id'))
                 <div class="col-md-2">
                     <a href="{{ route('koleksi-museum.index') }}" class="btn btn-outline-secondary w-100">
                         <i class="fas fa-undo me-1"></i>Reset
@@ -150,7 +156,7 @@
                                 </td>
                                 <td><strong>{{ $koleksi->nama_koleksi }}</strong></td>
                                 <td>{{ $koleksi->nomor_registrasi ?? '-' }}</td>
-                                <td>{{ $koleksi->kategori ?? '-' }}</td>
+                                <td>{{ $koleksi->kategori?->nama ?? '-' }}</td>
                                 <td>{{ $koleksi->tahun ?? '-' }}</td>
                                 <td><small class="text-muted">{{ Str::limit($koleksi->deskripsi, 60) ?? '-' }}</small></td>
                                 <td>
