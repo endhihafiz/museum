@@ -207,8 +207,8 @@
                     <div class="row g-2">
                         <div class="col-12">
                             <a href="{{ route('kunjungan.hari-ini') }}" class="quick-action">
-                                <div class="quick-action-icon" style="background:#fef3c7">
-                                    <i class="fas fa-calendar-plus" style="color:#d97706"></i>
+                                <div class="quick-action-icon" style="background:var(--museum-gold-pale)">
+                                    <i class="fas fa-calendar-plus" style="color:#a07020"></i>
                                 </div>
                                 <div>
                                     <div class="quick-action-label">Tambah</div>
@@ -218,8 +218,8 @@
                         </div>
                         <div class="col-12">
                             <a href="{{ route('peminjam.create') }}" class="quick-action">
-                                <div class="quick-action-icon" style="background:#ede9fe">
-                                    <i class="fas fa-user-plus" style="color:#7c3aed"></i>
+                                <div class="quick-action-icon" style="background:var(--museum-cream-dark)">
+                                    <i class="fas fa-user-plus" style="color:var(--museum-brown-mid)"></i>
                                 </div>
                                 <div>
                                     <div class="quick-action-label">Daftarkan</div>
@@ -229,8 +229,8 @@
                         </div>
                         <div class="col-12">
                             <a href="{{ route('peminjaman-ruang.create') }}" class="quick-action">
-                                <div class="quick-action-icon" style="background:#dcfce7">
-                                    <i class="fas fa-key" style="color:#16a34a"></i>
+                                <div class="quick-action-icon" style="background:var(--museum-gold-pale)">
+                                    <i class="fas fa-key" style="color:var(--museum-brown-light)"></i>
                                 </div>
                                 <div>
                                     <div class="quick-action-label">Catat</div>
@@ -240,8 +240,8 @@
                         </div>
                         <div class="col-12">
                             <a href="{{ route('peminjaman-buku.create') }}" class="quick-action">
-                                <div class="quick-action-icon" style="background:#fce7f3">
-                                    <i class="fas fa-book-open" style="color:#be185d"></i>
+                                <div class="quick-action-icon" style="background:var(--museum-cream-dark)">
+                                    <i class="fas fa-book-open" style="color:#a07020"></i>
                                 </div>
                                 <div>
                                     <div class="quick-action-label">Catat</div>
