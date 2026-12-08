@@ -10,6 +10,7 @@ use App\Imports\KunjunganImport;
 use App\Http\Requests\StoreKunjunganRequest;
 use App\Http\Requests\UpdateKunjunganRequest;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel;
@@ -135,6 +136,64 @@ class KunjunganController extends Controller
             'totalKunjungan' => $totalKunjungan,
             'totalKunjungan' => $totalKunjungan,
         ]);
+    }
+
+    /**
+     * Rekap Kunjungan Bulanan siap cetak (print view browser, F12).
+     * Agregasi memakai kolom kategori pada tabel kunjungan yang sama
+     * dengan index/statistik: paud, sd, smp, sma, wna, umum,
+     * penelitian, gratis (accessor total pada model Kunjungan).
+     */
+    public function rekapBulanan(Request $request)
+    {
+        $bulan = (int) $request->input('bulan', now()->month);
+        if ($bulan < 1 || $bulan > 12) {
+            $bulan = (int) now()->month;
+        }
+
+        $tahun = (int) $request->input('tahun', now()->year);
+        if ($tahun < 2000 || $tahun > 2100) {
+            $tahun = (int) now()->year;
+        }
+
+        $awalBulan  = Carbon::create($tahun, $bulan, 1)->startOfMonth();
+        $akhirBulan = $awalBulan->copy()->endOfMonth();
+
+        $kunjungans = Kunjungan::whereBetween('tanggal', [
+                $awalBulan->toDateString(),
+                $akhirBulan->toDateString(),
+            ])
+            ->orderBy('tanggal', 'asc')
+            ->get();
+
+        $kategoriKolom = [
+            'PAUD'       => 'paud',
+            'SD'         => 'sd',
+            'SMP'        => 'smp',
+            'SMA'        => 'sma',
+            'WNA'        => 'wna',
+            'Umum'       => 'umum',
+            'Penelitian' => 'penelitian',
+            'Gratis'     => 'gratis',
+        ];
+
+        $totalPerKategori = [];
+        foreach ($kategoriKolom as $kolom) {
+            $totalPerKategori[$kolom] = (int) $kunjungans->sum($kolom);
+        }
+        $totalKeseluruhan = (int) $kunjungans->sum(fn ($item) => $item->total ?? 0);
+
+        $namaBulan = [
+            1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+            5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+            9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
+        ];
+        $namaPeriode = $awalBulan->locale('id')->translatedFormat('F Y');
+
+        return view('dashboard.kunjungan.rekap-bulanan', compact(
+            'kunjungans', 'kategoriKolom', 'totalPerKategori', 'totalKeseluruhan',
+            'bulan', 'tahun', 'namaBulan', 'namaPeriode'
+        ));
     }
 
     public function hariIni()

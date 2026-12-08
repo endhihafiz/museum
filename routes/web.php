@@ -39,6 +39,7 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
         Route::get('/hari-ini', [KunjunganController::class, 'hariIni'])->name('hari-ini');
         Route::get('/riwayat', [KunjunganController::class, 'index'])->name('index');
         Route::get('/statistik', [KunjunganController::class, 'statistik'])->name('statistik');
+        Route::get('/rekap-bulanan', [KunjunganController::class, 'rekapBulanan'])->name('rekap-bulanan');
 
         // API/Ajax Routes
         Route::get('/details', [KunjunganController::class, 'getDetailsByCategory'])->name('details');
@@ -108,6 +109,7 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 
     // Peminjaman Ruang Routes
     Route::prefix('peminjaman-ruang')->name('peminjaman-ruang.')->group(function () {
+        Route::get('/{id}/cetak-bukti', [PeminjamanRuangController::class, 'cetakBukti'])->name('cetak-bukti');
         Route::get('/template', [PeminjamanRuangController::class, 'downloadTemplate'])->name('template');
         Route::get('/export', [PeminjamanRuangController::class, 'export'])->name('export');
         Route::post('/import', [PeminjamanRuangController::class, 'import'])->name('import');
@@ -116,6 +118,7 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 
     // Peminjaman Koleksi Routes
     Route::prefix('peminjaman-koleksi')->name('peminjaman-koleksi.')->group(function () {
+        Route::get('/{id}/cetak-berita-acara', [PeminjamanKoleksiController::class, 'cetakBeritaAcara'])->name('cetak-berita-acara');
         Route::get('/template', [PeminjamanKoleksiController::class, 'downloadTemplate'])->name('template');
         Route::get('/export', [PeminjamanKoleksiController::class, 'export'])->name('export');
         Route::post('/import', [PeminjamanKoleksiController::class, 'import'])->name('import');

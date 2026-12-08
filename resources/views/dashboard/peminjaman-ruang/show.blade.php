@@ -118,6 +118,9 @@
                 <h5>Aksi</h5>
                 @auth
                 <div class="d-flex flex-column gap-2">
+                    <a href="{{ route('peminjaman-ruang.cetak-bukti', $peminjamanRuang->id) }}" class="btn btn-primary" target="_blank">
+                        <i class="fas fa-print me-2"></i>Cetak Bukti Peminjaman
+                    </a>
                     <a href="{{ route('peminjaman-ruang.edit', $peminjamanRuang) }}" class="btn btn-warning">
                         <i class="fas fa-edit me-2"></i>Edit Data
                     </a>

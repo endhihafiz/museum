@@ -157,6 +157,15 @@ class PeminjamanRuangController extends Controller
     }
 
     /**
+     * Cetak Bukti Peminjaman Ruang (print view browser, F12).
+     */
+    public function cetakBukti(int $id)
+    {
+        $peminjamanRuang = PeminjamanRuang::with(['peminjam', 'ruang'])->findOrFail($id);
+        return view('dashboard.peminjaman-ruang.cetak-bukti', compact('peminjamanRuang'));
+    }
+
+    /**
      * Menampilkan form untuk mengedit data.
      */
     public function edit(PeminjamanRuang $peminjamanRuang)

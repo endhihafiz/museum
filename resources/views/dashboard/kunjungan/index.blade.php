@@ -102,6 +102,9 @@
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#importModal">
                         <i class="fas fa-file-import me-1"></i>Import Excel
                     </button>
+                    <a href="{{ route('kunjungan.rekap-bulanan') }}" class="btn btn-outline-primary ms-2" target="_blank">
+                        <i class="fas fa-print me-1"></i>Cetak Rekap Bulanan
+                    </a>
             @endauth
         </div>
     </div>

@@ -145,6 +145,15 @@ class PeminjamanKoleksiController extends Controller
     }
 
     /**
+     * Cetak Berita Acara Peminjaman Koleksi (print view browser, F12).
+     */
+    public function cetakBeritaAcara(int $id)
+    {
+        $peminjamanKoleksi = PeminjamanKoleksi::with(['peminjam', 'koleksiMuseum.kategori'])->findOrFail($id);
+        return view('dashboard.peminjaman-koleksi.cetak-berita-acara', compact('peminjamanKoleksi'));
+    }
+
+    /**
      * Show the form for editing the resource.
      */
     public function edit(PeminjamanKoleksi $peminjamanKoleksi)
