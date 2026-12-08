@@ -318,7 +318,7 @@ npm run build
 2. Di sidebar, klik **Backup Database** (di blok menu admin, di bawah "Kelola Pengguna").
 3. File dump akan langsung diunduh dengan nama `backup-museum-<tanggal>-<waktu>.sql`.
 
-Backup dibuat dengan `mysqldump` dari konfigurasi database aplikasi (`.env`), jadi pastikan `mysqldump` tersedia di PATH — pada Laragon, binary ini sudah termasuk di folder `bin/mysql`. Simpan file `.sql` hasil backup di tempat aman di luar folder aplikasi.
+Backup dibuat dengan `mysqldump` memakai konfigurasi database aplikasi (`.env`). Program `mysqldump` dicari otomatis: pertama dari folder MySQL/MariaDB bawaan **Laragon** (`C:\laragon\bin\mysql\*\bin`) atau **XAMPP** (`C:\xampp\mysql\bin`), lalu dari PATH — jadi pada Laragon tidak perlu pengaturan apa pun. Bila mysqldump ada di lokasi khusus, arahkan lewat `MYSQLDUMP_PATH` di `.env`. Bila mysqldump tetap tidak ditemukan sama sekali, backup otomatis dibuat dengan **cadangan bawaan PHP** lewat koneksi database aplikasi, sehingga tombol ini tetap bekerja. Simpan file `.sql` hasil backup di tempat aman di luar folder aplikasi.
 
 ### Restore Manual
 
@@ -351,3 +351,4 @@ Untuk bug report atau feature request, silakan buat issue di repository.
 ## License
 
 Aplikasi ini adalah proprietary software untuk Museum.
+
