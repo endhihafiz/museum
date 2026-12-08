@@ -940,16 +940,16 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
    DATE HERO CARD (Kunjungan Hari Ini)
    =================================================== */
 .date-hero-card {
-    display: flex; align-items: stretch; gap: 1.1rem;
+    display: flex; align-items: stretch; gap: .9rem;
     background: #fff;
     border: 1px solid var(--museum-border);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-sm);
-    padding: 1rem 1.25rem;
+    padding: .55rem 1rem;
 }
 
 .date-hero-tile {
-    flex-shrink: 0; width: 76px;
+    flex-shrink: 0; width: 62px;
     display: flex; flex-direction: column;
     border: 1px solid var(--museum-border);
     border-radius: var(--radius-sm);
@@ -969,45 +969,16 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
     display: flex; align-items: center; justify-content: center;
     background: var(--museum-cream);
     font-family: 'Playfair Display', serif;
-    font-size: 2rem; font-weight: 700; line-height: 1;
+    font-size: 1.55rem; font-weight: 700; line-height: 1;
     color: var(--museum-brown);
-    padding: .35rem 0;
+    padding: .22rem 0;
 }
-
-.date-hero-info {
-    display: flex; flex-direction: column; justify-content: center;
-    min-width: 0;
-}
-
-.date-hero-badge {
-    align-self: flex-start;
-    display: inline-flex; align-items: center; gap: .4rem;
-    background: var(--museum-gold-pale);
-    color: var(--museum-brown-mid);
-    font-size: .68rem; font-weight: 700;
-    letter-spacing: .07em; text-transform: uppercase;
-    padding: .22rem .6rem; border-radius: 999px;
-    margin-bottom: .35rem;
-}
-
-.date-hero-badge-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--museum-gold); flex-shrink: 0;
-}
-
-.date-hero-dayname {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.55rem; font-weight: 700; line-height: 1.1;
-    color: var(--museum-text);
-}
-
-.date-hero-fulldate { font-size: .85rem; color: var(--museum-text-muted); }
 
 .date-hero-total {
     margin-left: auto; text-align: right;
     display: flex; flex-direction: column; justify-content: center;
     border-left: 1px solid var(--museum-border);
-    padding-left: 1.1rem;
+    padding-left: .9rem;
 }
 
 .date-hero-total-label {
@@ -1018,7 +989,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
 
 .date-hero-total-value {
     font-family: 'Playfair Display', serif;
-    font-size: 2rem; font-weight: 700; line-height: 1.05;
+    font-size: 1.55rem; font-weight: 700; line-height: 1.05;
     color: var(--museum-brown);
 }
 

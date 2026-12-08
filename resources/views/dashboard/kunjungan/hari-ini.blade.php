@@ -26,11 +26,6 @@
                     <div class="date-hero-tile-band">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('MMM YYYY') }}</div>
                     <div class="date-hero-tile-day">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('DD') }}</div>
                 </div>
-                <div class="date-hero-info">
-                    <span class="date-hero-badge"><span class="date-hero-badge-dot"></span>Hari Ini</span>
-                    <div class="date-hero-dayname">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd') }}</div>
-                    <div class="date-hero-fulldate">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('DD MMMM YYYY') }}</div>
-                </div>
                 <div class="date-hero-total">
                     <div class="date-hero-total-label">Total Pengunjung</div>
                     <div class="date-hero-total-value">{{ number_format($data->total ?? 0, 0, ',', '.') }}</div>
