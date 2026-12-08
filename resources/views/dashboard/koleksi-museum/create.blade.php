@@ -1,0 +1,87 @@
+@extends('layouts.app')
+
+@section('title', 'Tambah Koleksi Museum - Museum')
+@section('breadcrumb', 'Tambah Koleksi Museum')
+
+@section('content')
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold mb-2"><i class="fas fa-plus-circle text-warning me-2"></i>Tambah Koleksi Museum</h2>
+                <p class="text-muted mb-0">Daftarkan koleksi benda museum baru</p>
+            </div>
+            <a href="{{ route('koleksi-museum.index') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Kembali
+            </a>
+        </div>
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <form action="{{ route('koleksi-museum.store') }}" method="POST">
+                    @csrf
+                    <div class="row">
+                        <div class="col-md-8 mb-4">
+                            <label for="nama_koleksi" class="form-label fw-bold">
+                                <i class="fas fa-landmark text-warning me-1"></i>Nama Koleksi <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control @error('nama_koleksi') is-invalid @enderror"
+                                id="nama_koleksi" name="nama_koleksi" value="{{ old('nama_koleksi') }}"
+                                placeholder="Nama benda koleksi" required>
+                            @error('nama_koleksi') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <label for="tahun" class="form-label fw-bold">
+                                <i class="fas fa-calendar text-info me-1"></i>Tahun
+                            </label>
+                            <input type="number" class="form-control @error('tahun') is-invalid @enderror"
+                                id="tahun" name="tahun" value="{{ old('tahun') }}"
+                                placeholder="Contoh: 1800" min="1" max="{{ date('Y') }}">
+                            @error('tahun') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label for="kategori" class="form-label fw-bold">
+                                <i class="fas fa-tag text-primary me-1"></i>Kategori
+                            </label>
+                            <input type="text" class="form-control @error('kategori') is-invalid @enderror"
+                                id="kategori" name="kategori" value="{{ old('kategori') }}"
+                                placeholder="Contoh: Arkeologi, Numismatik, Etnografi...">
+                            @error('kategori') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label for="status" class="form-label fw-bold">
+                                <i class="fas fa-info-circle text-success me-1"></i>Status <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select @error('status') is-invalid @enderror" id="status" name="status" required>
+                                <option value="">-- Pilih Status --</option>
+                                <option value="dipamerkan" {{ old('status')=='dipamerkan'?'selected':'' }}>Dipamerkan</option>
+                                <option value="dipinjam"   {{ old('status')=='dipinjam'?'selected':'' }}>Dipinjam</option>
+                                <option value="disimpan"   {{ old('status','disimpan')=='disimpan'?'selected':'' }}>Disimpan</option>
+                            </select>
+                            @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="deskripsi" class="form-label fw-bold">
+                            <i class="fas fa-align-left text-muted me-1"></i>Deskripsi
+                        </label>
+                        <textarea class="form-control @error('deskripsi') is-invalid @enderror"
+                            id="deskripsi" name="deskripsi" rows="4"
+                            placeholder="Deskripsi lengkap koleksi...">{{ old('deskripsi') }}</textarea>
+                        @error('deskripsi') <div class="invalid-feedback">{{ $message }}</div> @enderror
+                    </div>
+                    <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                        <a href="{{ route('koleksi-museum.index') }}" class="btn btn-secondary">
+                            <i class="fas fa-times me-1"></i>Batal
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-save me-1"></i>Simpan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

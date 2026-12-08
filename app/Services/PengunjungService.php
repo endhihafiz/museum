@@ -2,12 +2,12 @@
 
 namespace App\Services;
 
-use App\Models\Pengunjung;
+use App\Models\Kunjungan;
 
-class PengunjungService
+class KunjunganService
 {
     /**
-     * Default structure for new pengunjung entry
+     * Default structure for new kunjungan entry
      */
     public static function getDefaultStructure(): array
     {
@@ -24,11 +24,11 @@ class PengunjungService
     }
 
     /**
-     * Get or create pengunjung for today
+     * Get or create kunjungan for today
      */
-    public static function getOrCreateToday(): Pengunjung
+    public static function getOrCreateToday(): Kunjungan
     {
-        return Pengunjung::firstOrCreate(
+        return Kunjungan::firstOrCreate(
             ['tanggal' => today()],
             self::getDefaultStructure()
         );
@@ -49,7 +49,7 @@ class PengunjungService
     }
 
     /**
-     * Valid categories for pengunjung
+     * Valid categories for kunjungan
      */
     public static function getValidCategories(): array
     {

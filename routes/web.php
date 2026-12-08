@@ -3,11 +3,16 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\PengunjungController;
+use App\Http\Controllers\KunjunganController;
 use App\Http\Controllers\PeminjamanRuangController;
 use App\Http\Controllers\KoleksiBukuController;
 use App\Http\Controllers\PeminjamanKoleksiController;
 use App\Http\Controllers\ProfileController;
+
+use App\Http\Controllers\PengunjungController;
+use App\Http\Controllers\KoleksiMuseumController;
+use App\Http\Controllers\RuangController;
+use App\Http\Controllers\PeminjamanBukuController;
 
 Route::get('/', function () {
     return redirect('/login');
@@ -23,39 +28,56 @@ Route::middleware(['auth', 'admin'])->group(function () {
     // Dashboard Routes
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Pengunjung Routes
-    Route::prefix('pengunjung')->name('pengunjung.')->group(function () {
-        Route::get('/hari-ini', [PengunjungController::class, 'hariIni'])->name('hari-ini');
-        Route::get('/riwayat', [PengunjungController::class, 'index'])->name('index'); // Replaces /riwayat-pengunjung
-        Route::get('/statistik', [PengunjungController::class, 'statistik'])->name('statistik'); // Replaces /statistik-institusi
-        
-        // API/Ajax Routes
-        Route::get('/details', [PengunjungController::class, 'getDetailsByCategory'])->name('details');
-        Route::get('/statistik-detail', [PengunjungController::class, 'getStatistikDetail'])->name('statistik.detail');
-        Route::get('/data', [PengunjungController::class, 'getPengunjungByTanggal'])->name('data');
-        Route::post('/quick-add', [PengunjungController::class, 'quickIncrement'])->name('quick-add');
-        Route::post('/quick-add-with-detail', [PengunjungController::class, 'quickIncrementWithDetail'])->name('quick-add-detail');
-        Route::post('/quick-minus', [PengunjungController::class, 'quickDecrement'])->name('quick-minus');
-        Route::post('/quick-add-gratis', [PengunjungController::class, 'quickAddGratis'])->name('quick-add-gratis');
-        Route::post('/quick-minus-gratis', [PengunjungController::class, 'quickMinusGratis'])->name('quick-minus-gratis');
-        Route::post('/update-gratis', [PengunjungController::class, 'updateGratis'])->name('update-gratis');
-        Route::put('/detail/{id}', [PengunjungController::class, 'updateDetail'])->name('detail.update');
-        Route::delete('/detail/{id}', [PengunjungController::class, 'deleteDetail'])->name('detail.destroy');
-        
-        // Export/Import
-        Route::get('/template', [PengunjungController::class, 'downloadTemplate'])->name('template');
-        Route::get('/export', [PengunjungController::class, 'export'])->name('export');
-        Route::get('/export-institusi', [PengunjungController::class, 'exportInstitusi'])->name('export-institusi');
-        Route::post('/import', [PengunjungController::class, 'import'])->name('import');
-    });
-    
-    // Standard Resource Routes for Pengunjung (store, update, destroy)
-    Route::resource('pengunjung', PengunjungController::class)->except(['index', 'create', 'show', 'edit']);
+    // Kunjungan Routes
+    Route::prefix('kunjungan')->name('kunjungan.')->group(function () {
+        Route::get('/hari-ini', [KunjunganController::class, 'hariIni'])->name('hari-ini');
+        Route::get('/riwayat', [KunjunganController::class, 'index'])->name('index');
+        Route::get('/statistik', [KunjunganController::class, 'statistik'])->name('statistik');
 
-    // Legacy Redirects (Optional, to keep old links working if any)
-    Route::redirect('/riwayat-pengunjung', '/pengunjung/riwayat');
-    Route::redirect('/statistik-institusi', '/pengunjung/statistik');
-    Route::redirect('/pengunjung-hari-ini', '/pengunjung/hari-ini');
+        // API/Ajax Routes
+        Route::get('/details', [KunjunganController::class, 'getDetailsByCategory'])->name('details');
+        Route::get('/statistik-detail', [KunjunganController::class, 'getStatistikDetail'])->name('statistik.detail');
+        Route::get('/data', [KunjunganController::class, 'getKunjunganByTanggal'])->name('data');
+        Route::post('/quick-add', [KunjunganController::class, 'quickIncrement'])->name('quick-add');
+        Route::post('/quick-add-with-detail', [KunjunganController::class, 'quickIncrementWithDetail'])->name('quick-add-detail');
+        Route::post('/quick-minus', [KunjunganController::class, 'quickDecrement'])->name('quick-minus');
+        Route::post('/quick-add-gratis', [KunjunganController::class, 'quickAddGratis'])->name('quick-add-gratis');
+        Route::post('/quick-minus-gratis', [KunjunganController::class, 'quickMinusGratis'])->name('quick-minus-gratis');
+        Route::post('/update-gratis', [KunjunganController::class, 'updateGratis'])->name('update-gratis');
+        Route::put('/detail/{id}', [KunjunganController::class, 'updateDetail'])->name('detail.update');
+        Route::delete('/detail/{id}', [KunjunganController::class, 'deleteDetail'])->name('detail.destroy');
+
+        // Export/Import
+        Route::get('/template', [KunjunganController::class, 'downloadTemplate'])->name('template');
+        Route::get('/export', [KunjunganController::class, 'export'])->name('export');
+        Route::get('/export-institusi', [KunjunganController::class, 'exportInstitusi'])->name('export-institusi');
+        Route::post('/import', [KunjunganController::class, 'import'])->name('import');
+    });
+
+    // Standard Resource Routes for Kunjungan (store, update, destroy)
+    Route::resource('kunjungan', KunjunganController::class)->except(['index', 'create', 'show', 'edit']);
+
+    // Legacy Redirects
+    Route::redirect('/riwayat-kunjungan', '/kunjungan/riwayat');
+    Route::redirect('/statistik-institusi', '/kunjungan/statistik');
+    Route::redirect('/kunjungan-hari-ini', '/kunjungan/hari-ini');
+
+    // ==========================================
+    // DATA MASTER
+    // ==========================================
+
+    // Pengunjung Routes (CRUD)
+    Route::resource('pengunjung', PengunjungController::class);
+
+    // Koleksi Museum Routes (CRUD)
+    Route::resource('koleksi-museum', KoleksiMuseumController::class);
+
+    // Ruang Routes (CRUD)
+    Route::resource('ruang', RuangController::class);
+
+    // ==========================================
+    // PEMINJAMAN
+    // ==========================================
 
     // Peminjaman Ruang Routes
     Route::prefix('peminjaman-ruang')->name('peminjaman-ruang.')->group(function () {
@@ -65,14 +87,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     });
     Route::resource('peminjaman-ruang', PeminjamanRuangController::class);
 
-    // Koleksi Buku Routes
-    Route::prefix('koleksi-buku')->name('koleksi-buku.')->group(function () {
-        Route::get('/template', [KoleksiBukuController::class, 'downloadTemplate'])->name('template');
-        Route::get('/export', [KoleksiBukuController::class, 'export'])->name('export');
-        Route::post('/import', [KoleksiBukuController::class, 'import'])->name('import');
-    });
-    Route::resource('koleksi-buku', KoleksiBukuController::class);
-
     // Peminjaman Koleksi Routes
     Route::prefix('peminjaman-koleksi')->name('peminjaman-koleksi.')->group(function () {
         Route::get('/template', [PeminjamanKoleksiController::class, 'downloadTemplate'])->name('template');
@@ -80,6 +94,21 @@ Route::middleware(['auth', 'admin'])->group(function () {
         Route::post('/import', [PeminjamanKoleksiController::class, 'import'])->name('import');
     });
     Route::resource('peminjaman-koleksi', PeminjamanKoleksiController::class);
+
+    // Peminjaman Buku Routes (CRUD)
+    Route::resource('peminjaman-buku', PeminjamanBukuController::class);
+
+    // ==========================================
+    // BUKU / KOLEKSI BUKU
+    // ==========================================
+
+    // Koleksi Buku Routes
+    Route::prefix('koleksi-buku')->name('koleksi-buku.')->group(function () {
+        Route::get('/template', [KoleksiBukuController::class, 'downloadTemplate'])->name('template');
+        Route::get('/export', [KoleksiBukuController::class, 'export'])->name('export');
+        Route::post('/import', [KoleksiBukuController::class, 'import'])->name('import');
+    });
+    Route::resource('koleksi-buku', KoleksiBukuController::class);
 
     // Profile Routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

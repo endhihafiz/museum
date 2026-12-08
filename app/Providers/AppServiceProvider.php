@@ -3,8 +3,8 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
-use App\Models\PengunjungDetail;
-use App\Observers\PengunjungDetailObserver;
+use App\Models\KunjunganDetail;
+use App\Observers\KunjunganDetailObserver;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -22,6 +22,6 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Register observers untuk auto-sync data
-        PengunjungDetail::observe(PengunjungDetailObserver::class);
+        KunjunganDetail::observe(KunjunganDetailObserver::class);
     }
 }

@@ -2,8 +2,8 @@
 
 namespace App\Exports;
 
-use App\Models\Pengunjung;
-use App\Models\PengunjungDetail;
+use App\Models\Kunjungan;
+use App\Models\KunjunganDetail;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithMultipleSheets;
 use Maatwebsite\Excel\Concerns\WithTitle;
@@ -13,7 +13,7 @@ use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 use Illuminate\Support\Facades\DB;
 
-class PengunjungExport implements WithMultipleSheets
+class KunjunganExport implements WithMultipleSheets
 {
     protected $startDate;
     protected $endDate;
@@ -29,16 +29,16 @@ class PengunjungExport implements WithMultipleSheets
     public function sheets(): array
     {
         return [
-            new PengunjungGeneralSheet($this->startDate, $this->endDate),
-            new PengunjungDetailSheet($this->startDate, $this->endDate, $this->kategori),
+            new KunjunganGeneralSheet($this->startDate, $this->endDate),
+            new KunjunganDetailSheet($this->startDate, $this->endDate, $this->kategori),
         ];
     }
 }
 
 /**
- * Sheet 1: Data Pengunjung Umum
+ * Sheet 1: Data Kunjungan Umum
  */
-class PengunjungGeneralSheet implements FromArray, WithTitle, WithStyles
+class KunjunganGeneralSheet implements FromArray, WithTitle, WithStyles
 {
     protected $startDate;
     protected $endDate;
@@ -51,7 +51,7 @@ class PengunjungGeneralSheet implements FromArray, WithTitle, WithStyles
 
     public function array(): array
     {
-        $query = Pengunjung::query()->orderBy('tanggal', 'desc');
+        $query = Kunjungan::query()->orderBy('tanggal', 'desc');
 
         // Apply date filter if provided
         if ($this->startDate) {
@@ -107,7 +107,7 @@ class PengunjungGeneralSheet implements FromArray, WithTitle, WithStyles
 
     public function title(): string
     {
-        return 'Pengunjung Umum';
+        return 'Kunjungan Umum';
     }
 
     public function styles($worksheet)
@@ -174,9 +174,9 @@ class PengunjungGeneralSheet implements FromArray, WithTitle, WithStyles
 }
 
 /**
- * Sheet 2: Data Detail Pengunjung (Institusi/Negara, Jumlah, Waktu)
+ * Sheet 2: Data Detail Kunjungan (Institusi/Negara, Jumlah, Waktu)
  */
-class PengunjungDetailSheet implements FromArray, WithTitle, WithStyles
+class KunjunganDetailSheet implements FromArray, WithTitle, WithStyles
 {
     protected $startDate;
     protected $endDate;
@@ -191,31 +191,31 @@ class PengunjungDetailSheet implements FromArray, WithTitle, WithStyles
 
     public function array(): array
     {
-        // Get detail pengunjung (kategori: paud, sd, smp, sma, wna, umum, penelitian)
-        $queryDetail = PengunjungDetail::join('pengunjung', 'pengunjung_detail.pengunjung_id', '=', 'pengunjung.id');
+        // Get detail kunjungan (kategori: paud, sd, smp, sma, wna, umum, penelitian)
+        $queryDetail = KunjunganDetail::join('kunjungan', 'kunjungan_detail.kunjungan_id', '=', 'kunjungan.id');
 
         if ($this->startDate) {
-            $queryDetail->whereDate('pengunjung.tanggal', '>=', $this->startDate);
+            $queryDetail->whereDate('kunjungan.tanggal', '>=', $this->startDate);
         }
 
         if ($this->endDate) {
-            $queryDetail->whereDate('pengunjung.tanggal', '<=', $this->endDate);
+            $queryDetail->whereDate('kunjungan.tanggal', '<=', $this->endDate);
         }
 
         if ($this->kategori) {
-            $queryDetail->where('pengunjung_detail.kategori', $this->kategori);
+            $queryDetail->where('kunjungan_detail.kategori', $this->kategori);
         }
 
         $allDetails = $queryDetail->select(
-            'pengunjung.tanggal',
-            'pengunjung_detail.kategori',
-            'pengunjung_detail.institusi',
-            'pengunjung_detail.jumlah',
-            'pengunjung_detail.created_at'
+            'kunjungan.tanggal',
+            'kunjungan_detail.kategori',
+            'kunjungan_detail.institusi',
+            'kunjungan_detail.jumlah',
+            'kunjungan_detail.created_at'
         )
-            ->orderBy('pengunjung.tanggal', 'desc')
-            ->orderBy('pengunjung_detail.kategori')
-            ->orderBy('pengunjung_detail.created_at', 'desc')
+            ->orderBy('kunjungan.tanggal', 'desc')
+            ->orderBy('kunjungan_detail.kategori')
+            ->orderBy('kunjungan_detail.created_at', 'desc')
             ->get();
 
         // Build array
@@ -239,7 +239,7 @@ class PengunjungDetailSheet implements FromArray, WithTitle, WithStyles
 
     public function title(): string
     {
-        return 'Detail Pengunjung';
+        return 'Detail Kunjungan';
     }
 
     public function styles($worksheet)

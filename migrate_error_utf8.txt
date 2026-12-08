@@ -1,0 +1,26 @@
+﻿
+   INFO  Running migrations.  
+
+  2026_01_01_000004_create_peminjaman_ruang_table  10.23ms FAIL
+
+   Illuminate\Database\QueryException 
+
+  SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'peminjaman_ruang' already exists (Connection: mysql, Host: 127.0.0.1, Port: 3306, Database: museum, SQL: create table `peminjaman_ruang` (`id` bigint unsigned not null auto_increment primary key, `pengunjung_id` bigint unsigned not null, `ruang_id` bigint unsigned not null, `tanggal_pinjam` date not null, `tanggal_kembali` date null, `dasar_peminjaman` text null, `keterangan` text null, `status` varchar(255) not null default 'dipinjam', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci')
+
+  at vendor\laravel\framework\src\Illuminate\Database\Connection.php:838
+    834Γûò             $exceptionType = $this->isUniqueConstraintError($e)
+    835Γûò                 ? UniqueConstraintViolationException::class
+    836Γûò                 : QueryException::class;
+    837Γûò 
+  Γ₧£ 838Γûò             throw new $exceptionType(
+    839Γûò                 $this->getNameWithReadWriteType(),
+    840Γûò                 $query,
+    841Γûò                 $this->prepareBindings($bindings),
+    842Γûò                 $e,
+
+  1   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+      PDOException::("SQLSTATE[42S01]: Base table or view already exists: 1050 Table 'peminjaman_ruang' already exists")
+
+  2   vendor\laravel\framework\src\Illuminate\Database\Connection.php:584
+      PDOStatement::execute()
+

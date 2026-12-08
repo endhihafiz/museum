@@ -5,288 +5,111 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Museum - Data Pengunjung')</title>
+    <title>@yield('title', 'Museum Kartini — Admin Panel')</title>
+    <meta name="description" content="Sistem Informasi Manajemen Museum Kartini">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <!-- Vite Assets (includes Bootstrap) -->
+    <!-- Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     @stack('styles')
-
-    <style>
-        :root {
-            --sidebar-width: 250px;
-            --sidebar-collapsed-width: 70px;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow-x: hidden;
-        }
-
-        input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]),
-        textarea {
-            cursor: text;
-        }
-
-        /* Sidebar Styles */
-        .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 100vh;
-            width: var(--sidebar-width);
-            background: #fff;
-            border-right: 1px solid #dee2e6;
-            transition: width 0.3s ease;
-            z-index: 1040;
-            overflow-x: hidden;
-            display: block !important;
-            visibility: visible !important;
-        }
-
-        .sidebar.collapsed {
-            width: var(--sidebar-collapsed-width);
-        }
-
-        .sidebar-header {
-            padding: 1.25rem 1rem;
-            border-bottom: 1px solid #dee2e6;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            white-space: nowrap;
-        }
-
-        .sidebar-logo {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #1e293b;
-            transition: opacity 0.3s;
-        }
-
-        .sidebar-logo i {
-            font-size: 1.5rem;
-            color: #3b82f6;
-        }
-
-        .sidebar-section-title {
-            padding: 0.75rem 1.5rem 0.25rem;
-            font-size: 0.75rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #94a3b8;
-            margin-bottom: 0.5rem;
-        }
-
-        .sidebar.collapsed .sidebar-logo {
-            display: none;
-        }
-
-        .sidebar.collapsed .sidebar-header {
-            justify-content: center;
-        }
-
-        .sidebar.collapsed .sidebar-toggle {
-            margin: 0 auto;
-        }
-
-        .sidebar.collapsed .sidebar-section-title {
-            display: none;
-            margin-bottom: 1rem;
-        }
-
-        .sidebar-toggle {
-            background: none;
-            border: none;
-            cursor: pointer;
-            padding: 0.5rem;
-            color: #64748b;
-            transition: transform 0.3s;
-            display: block !important;
-            visibility: visible !important;
-        }
-
-        .sidebar-toggle:hover {
-            background-color: #e5e7eb;
-            border-radius: 0.25rem;
-        }
-
-        .sidebar.collapsed .sidebar-toggle i {
-            transform: rotate(180deg);
-        }
-
-        .sidebar-nav {
-            padding: 1rem 0;
-        }
-
-        .nav-item {
-            margin: 0.25rem 0.75rem;
-        }
-
-        .nav-link {
-            padding: 0.75rem 1rem;
-            color: #64748b;
-            text-decoration: none;
-            border-radius: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-
-        .nav-link:hover {
-            background-color: #e5e7eb;
-            color: #3b82f6;
-        }
-
-        .nav-link.active {
-            background: linear-gradient(135deg, #3b82f6, #2563eb);
-            color: white;
-        }
-
-        .nav-link i {
-            width: 24px;
-            text-align: center;
-            font-size: 1.1rem;
-        }
-
-        .sidebar.collapsed .nav-link span {
-            opacity: 0;
-            width: 0;
-        }
-
-        /* Main Content */
-        .main-wrapper {
-            margin-left: var(--sidebar-width);
-            transition: margin-left 0.3s ease;
-            min-height: 100vh;
-            background: #f3f4f6;
-        }
-
-        .sidebar.collapsed~.main-wrapper {
-            margin-left: var(--sidebar-collapsed-width);
-        }
-
-        /* Top Navbar */
-        .top-navbar {
-            background: #f9fafb;
-            border-bottom: 1px solid #e5e7eb;
-            padding: 1rem 1.5rem;
-            position: sticky;
-            top: 0;
-            z-index: 1030;
-        }
-
-        /* Global Card Styling */
-        .card {
-            background: #fafbfc;
-            border-color: #e5e7eb;
-        }
-
-        .card-header {
-            background: #fafbfc;
-        }
-
-        .table-light {
-            background: #f3f4f6;
-        }
-
-        /* Mobile Styles */
-        @media (max-width: 768px) {
-            .sidebar {
-                transform: translateX(-100%);
-                transition: transform 0.3s ease-in-out;
-            }
-
-            .sidebar.show {
-                transform: translateX(0);
-            }
-
-            .main-wrapper {
-                margin-left: 0 !important;
-            }
-
-            .sidebar-toggle {
-                display: none !important;
-            }
-
-            .overlay {
-                display: none;
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0, 0, 0, 0.5);
-                z-index: 1039;
-                opacity: 0;
-                transition: opacity 0.3s ease-in-out;
-            }
-
-            .overlay.show {
-                display: block;
-                opacity: 1;
-            }
-        }
-    </style>
 </head>
 
 <body>
-    <!-- Sidebar -->
+
+    <!-- ======================================================
+         SIDEBAR
+    ====================================================== -->
     <aside class="sidebar" id="sidebar">
+
+        <!-- Sidebar Header / Logo -->
         <div class="sidebar-header">
-            <div class="sidebar-logo">
-                <i class="fas fa-landmark"></i>
-                <span>Museum Kartini</span>
-            </div>
-            <button class="sidebar-toggle" id="sidebarToggle">
+            <a href="{{ route('dashboard') }}" class="sidebar-logo" style="text-decoration:none">
+                <div class="sidebar-logo-icon">
+                    <i class="fas fa-landmark"></i>
+                </div>
+                <div class="sidebar-logo-text">
+                    <span class="sidebar-logo-title">Museum Kartini</span>
+                    <span class="sidebar-logo-sub">Admin Panel</span>
+                </div>
+            </a>
+            <button class="sidebar-toggle" id="sidebarToggle" title="Tutup/buka sidebar">
                 <i class="fas fa-chevron-left"></i>
             </button>
         </div>
 
+        <!-- Navigation -->
         <nav class="sidebar-nav">
+
+            <!-- Dashboard -->
             <div class="nav-item">
-                <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                    <i class="fas fa-home"></i>
+                <a href="{{ route('dashboard') }}"
+                    class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    <i class="fas fa-th-large"></i>
                     <span>Dashboard</span>
                 </a>
             </div>
 
-            <div class="sidebar-section-title mt-3">Pengunjung</div>
+            <!-- KUNJUNGAN -->
+            <div class="sidebar-section-title mt-2">Kunjungan</div>
+
             <div class="nav-item">
-                <a href="{{ route('pengunjung.hari-ini') }}"
-                    class="nav-link {{ request()->routeIs('pengunjung.hari-ini') ? 'active' : '' }}">
+                <a href="{{ route('kunjungan.hari-ini') }}"
+                    class="nav-link {{ request()->routeIs('kunjungan.hari-ini') ? 'active' : '' }}">
                     <i class="fas fa-calendar-day"></i>
-                    <span>Pengunjung Hari Ini</span>
+                    <span>Kunjungan Hari Ini</span>
                 </a>
             </div>
             <div class="nav-item">
-                <a href="{{ route('pengunjung.index') }}"
-                    class="nav-link {{ request()->routeIs('pengunjung.index') ? 'active' : '' }}">
+                <a href="{{ route('kunjungan.index') }}"
+                    class="nav-link {{ request()->routeIs('kunjungan.index') ? 'active' : '' }}">
                     <i class="fas fa-history"></i>
-                    <span>Riwayat Pengunjung</span>
+                    <span>Riwayat Kunjungan</span>
                 </a>
             </div>
             <div class="nav-item">
-                <a href="{{ route('pengunjung.statistik') }}"
-                    class="nav-link {{ request()->routeIs('pengunjung.statistik') ? 'active' : '' }}">
+                <a href="{{ route('kunjungan.statistik') }}"
+                    class="nav-link {{ request()->routeIs('kunjungan.statistik') ? 'active' : '' }}">
                     <i class="fas fa-chart-bar"></i>
                     <span>Statistik Institusi</span>
                 </a>
             </div>
 
-            <div class="sidebar-section-title mt-3">Peminjaman</div>
+            <!-- DATA MASTER -->
+            <div class="sidebar-section-title mt-2">Data Master</div>
+
+            <div class="nav-item">
+                <a href="{{ route('pengunjung.index') }}"
+                    class="nav-link {{ request()->routeIs('pengunjung.*') ? 'active' : '' }}">
+                    <i class="fas fa-users"></i>
+                    <span>Pengunjung</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{{ route('koleksi-museum.index') }}"
+                    class="nav-link {{ request()->routeIs('koleksi-museum.*') ? 'active' : '' }}">
+                    <i class="fas fa-monument"></i>
+                    <span>Koleksi Museum</span>
+                </a>
+            </div>
+            <div class="nav-item">
+                <a href="{{ route('ruang.index') }}"
+                    class="nav-link {{ request()->routeIs('ruang.*') ? 'active' : '' }}">
+                    <i class="fas fa-door-open"></i>
+                    <span>Ruang</span>
+                </a>
+            </div>
+
+            <!-- PEMINJAMAN -->
+            <div class="sidebar-section-title mt-2">Peminjaman</div>
+
             <div class="nav-item">
                 <a href="{{ route('peminjaman-ruang.index') }}"
                     class="nav-link {{ request()->routeIs('peminjaman-ruang.*') ? 'active' : '' }}">
-                    <i class="fas fa-handshake"></i>
+                    <i class="fas fa-key"></i>
                     <span>Peminjaman Ruang</span>
                 </a>
             </div>
@@ -297,8 +120,17 @@
                     <span>Peminjaman Koleksi</span>
                 </a>
             </div>
+            <div class="nav-item">
+                <a href="{{ route('peminjaman-buku.index') }}"
+                    class="nav-link {{ request()->routeIs('peminjaman-buku.*') ? 'active' : '' }}">
+                    <i class="fas fa-book-open"></i>
+                    <span>Peminjaman Buku</span>
+                </a>
+            </div>
 
-            <div class="sidebar-section-title mt-3">Buku</div>
+            <!-- KOLEKSI BUKU -->
+            <div class="sidebar-section-title mt-2">Perpustakaan</div>
+
             <div class="nav-item">
                 <a href="{{ route('koleksi-buku.index') }}"
                     class="nav-link {{ request()->routeIs('koleksi-buku.*') ? 'active' : '' }}">
@@ -306,168 +138,213 @@
                     <span>Koleksi Buku</span>
                 </a>
             </div>
+
         </nav>
+
     </aside>
 
-    <!-- Overlay for mobile -->
+    <!-- Mobile Overlay -->
     <div class="overlay" id="overlay"></div>
 
-    <!-- Main Wrapper -->
+    <!-- ======================================================
+         MAIN WRAPPER
+    ====================================================== -->
     <div class="main-wrapper">
+
         <!-- Top Navbar -->
-        <nav class="navbar navbar-expand-lg top-navbar">
-            <div class="container-fluid">
-                <button class="btn btn-link d-md-none text-dark" id="menuToggleMobile">
-                    <i class="fas fa-bars fa-lg"></i>
-                </button>
+        <nav class="top-navbar">
 
-                <nav aria-label="breadcrumb" class="d-none d-md-block">
-                    <ol class="breadcrumb mb-0">
-                        <li class="breadcrumb-item"><a href="{{ url('/dashboard') }}">Museum Kartini</a></li>
-                        <li class="breadcrumb-item active">@yield('breadcrumb', 'Dashboard')</li>
-                    </ol>
-                </nav>
+            <!-- Mobile hamburger -->
+            <button class="navbar-icon-btn d-md-none me-3 border-0" id="menuToggleMobile"
+                style="background:transparent; border:none; width:auto; padding:.4rem">
+                <i class="fas fa-bars fa-lg" style="color:var(--museum-brown)"></i>
+            </button>
 
-                <div class="ms-auto">
-                    @auth
-                        <div class="dropdown">
-                            <button class="btn btn-link dropdown-toggle text-decoration-none text-dark" type="button"
-                                data-bs-toggle="dropdown">
-                                <div class="d-inline-flex align-items-center gap-2">
-                                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
-                                        style="width: 36px; height: 36px; font-size: 0.875rem;">
-                                        {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 2)) }}
-                                    </div>
-                                    <span class="d-none d-sm-inline">{{ auth()->user()->name ?? 'Admin' }}</span>
-                                </div>
-                            </button>
-                            <ul class="dropdown-menu dropdown-menu-end">
-                                <li>
-                                    <div class="px-3 py-2 text-muted small">
-                                        {{ auth()->user()->email ?? 'admin@museum.com' }}
-                                    </div>
-                                </li>
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-                                <li><a class="dropdown-item" href="{{ url('/profile') }}"><i
-                                            class="fas fa-user me-2"></i>Profil</a></li>
-                                <li>
-                                    <hr class="dropdown-divider">
-                                </li>
-                                <li>
-                                    <form action="{{ url('/logout') }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="dropdown-item text-danger">
-                                            <i class="fas fa-sign-out-alt me-2"></i>Keluar
-                                        </button>
-                                    </form>
-                                </li>
-                            </ul>
-                        </div>
-                    @else
-                        <a href="{{ url('/login') }}" class="btn btn-primary btn-sm">
-                            <i class="fas fa-sign-in-alt me-1"></i>Login
+            <!-- Breadcrumb (desktop) -->
+            <nav aria-label="breadcrumb" class="d-none d-md-block">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item">
+                        <a href="{{ url('/dashboard') }}">
+                            <i class="fas fa-landmark me-1" style="color:var(--museum-gold)"></i>
+                            Museum Kartini
                         </a>
-                    @endauth
+                    </li>
+                    <li class="breadcrumb-item active">@yield('breadcrumb', 'Dashboard')</li>
+                </ol>
+            </nav>
+
+            <!-- Right actions -->
+            <div class="ms-auto d-flex align-items-center gap-2">
+
+                <!-- Current date badge -->
+                <div class="d-none d-lg-flex align-items-center gap-2 px-3 py-1 rounded-pill"
+                    style="background:var(--museum-gold-pale);border:1px solid var(--museum-border);font-size:.78rem;color:var(--museum-text-muted)">
+                    <i class="fas fa-calendar-alt" style="color:var(--museum-gold);font-size:.75rem"></i>
+                    <span>{{ now()->isoFormat('dddd, D MMMM Y') }}</span>
                 </div>
+
+                <div class="navbar-divider d-none d-md-block"></div>
+
+                @auth
+                <!-- User Dropdown -->
+                <div class="dropdown">
+                    <button class="navbar-user dropdown-toggle border-0 bg-transparent p-0" type="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        <div class="navbar-user-avatar">
+                            {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 2)) }}
+                        </div>
+                        <div class="d-none d-sm-block text-start">
+                            <div class="navbar-user-name">{{ auth()->user()->name ?? 'Admin' }}</div>
+                            <div class="navbar-user-role">Administrator</div>
+                        </div>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end" style="min-width:200px">
+                        <li>
+                            <div class="px-3 py-2">
+                                <div style="font-size:.82rem;font-weight:600;color:var(--museum-text)">
+                                    {{ auth()->user()->name ?? 'Admin' }}
+                                </div>
+                                <div style="font-size:.75rem;color:var(--museum-text-muted)">
+                                    {{ auth()->user()->email ?? '' }}
+                                </div>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item" href="{{ url('/profile') }}">
+                                <i class="fas fa-user-circle"></i> Profil Saya
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form action="{{ url('/logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="fas fa-sign-out-alt"></i> Keluar
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+                @else
+                    <a href="{{ url('/login') }}" class="btn btn-primary btn-sm">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                @endauth
             </div>
         </nav>
 
-        <!-- Content -->
-        <div class="container-fluid p-4">
+        <!-- Page Content -->
+        <div class="page-content">
+
+            {{-- Success Flash --}}
             @if (session('success'))
-                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">
                     <i class="fas fa-check-circle me-2"></i>{{ session('success') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
 
+            {{-- Error Flash --}}
             @if (session('error'))
-                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <div class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
                     <i class="fas fa-exclamation-circle me-2"></i>{{ session('error') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
+
+            {{-- Warning Flash --}}
+            @if (session('warning'))
+                <div class="alert alert-warning alert-dismissible fade show mb-3" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i>{{ session('warning') }}
                     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
             @endif
 
             @yield('content')
         </div>
-    </div>
 
+        <!-- Footer -->
+        <footer class="text-center py-3 mt-auto"
+            style="font-size:.75rem;color:var(--museum-text-muted);border-top:1px solid var(--museum-border);background:#fff">
+            &copy; {{ date('Y') }} <strong style="color:var(--museum-brown)">Museum Kartini</strong>
+            &mdash; Sistem Informasi Manajemen Museum
+        </footer>
+
+    </div><!-- /.main-wrapper -->
+
+    <!-- ======================================================
+         JAVASCRIPT
+    ====================================================== -->
     <script>
+        /* Auto-dismiss alerts after 4s */
         function autoDismissAlerts() {
             const alerts = document.querySelectorAll('.alert.alert-dismissible');
             if (!alerts.length) return;
-
             setTimeout(() => {
-                alerts.forEach((alertEl) => {
-                    const bsAlert = bootstrap.Alert.getOrCreateInstance(alertEl);
-                    bsAlert.close();
+                alerts.forEach(el => {
+                    try { bootstrap.Alert.getOrCreateInstance(el).close(); } catch(e) {}
                 });
-            }, 4000);
+            }, 4500);
         }
 
+        /* Sidebar logic */
         function initSidebar() {
-            const sidebar = document.getElementById('sidebar');
-            const sidebarToggle = document.getElementById('sidebarToggle');
-            const menuToggleMobile = document.getElementById('menuToggleMobile');
-            const overlay = document.getElementById('overlay');
+            const sidebar  = document.getElementById('sidebar');
+            const toggle   = document.getElementById('sidebarToggle');
+            const mToggle  = document.getElementById('menuToggleMobile');
+            const overlay  = document.getElementById('overlay');
 
             if (!sidebar) return;
 
-            // Remove collapsed class by default
-            sidebar.classList.remove('collapsed');
-
-            // Load saved sidebar state (desktop only)
+            // Restore desktop collapsed state
             if (window.innerWidth > 768) {
-                const isCollapsed = localStorage.getItem('sidebarCollapsed');
-                if (isCollapsed === 'true') {
-                    sidebar.classList.add('collapsed');
-                } else if (isCollapsed === null) {
-                    // First time load - keep sidebar open
-                    sidebar.classList.remove('collapsed');
-                    localStorage.setItem('sidebarCollapsed', 'false');
-                }
+                const saved = localStorage.getItem('sidebarCollapsed');
+                if (saved === 'true') sidebar.classList.add('collapsed');
             }
 
-            // Desktop sidebar toggle
-            if (sidebarToggle) {
-                sidebarToggle.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    sidebar.classList.toggle('collapsed');
-                    localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
-                });
-            }
+            // Desktop toggle
+            toggle?.addEventListener('click', e => {
+                e.preventDefault();
+                sidebar.classList.toggle('collapsed');
+                localStorage.setItem('sidebarCollapsed', sidebar.classList.contains('collapsed'));
+            });
 
-            // Mobile menu toggle
-            if (menuToggleMobile) {
-                menuToggleMobile.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    sidebar.classList.toggle('show');
-                    if (overlay) overlay.classList.toggle('show');
-                });
-            }
+            // Mobile toggle
+            mToggle?.addEventListener('click', e => {
+                e.preventDefault();
+                sidebar.classList.toggle('show');
+                overlay?.classList.toggle('show');
+            });
 
-            // Close sidebar when clicking overlay
-            if (overlay) {
-                overlay.addEventListener('click', () => {
-                    sidebar.classList.remove('show');
-                    overlay.classList.remove('show');
-                });
-            }
+            // Close on overlay click
+            overlay?.addEventListener('click', () => {
+                sidebar.classList.remove('show');
+                overlay.classList.remove('show');
+            });
 
-            // Close sidebar when clicking menu link on mobile
+            // Close sidebar on nav click (mobile)
             if (window.innerWidth <= 768) {
                 document.querySelectorAll('.nav-link').forEach(link => {
                     link.addEventListener('click', () => {
                         sidebar.classList.remove('show');
-                        if (overlay) overlay.classList.remove('show');
+                        overlay?.classList.remove('show');
                     });
                 });
             }
         }
 
-        // Initialize sidebar and auto-dismiss alerts when DOM is ready
+        /* Active nav highlight current path */
+        function highlightActiveNav() {
+            const path = window.location.pathname;
+            document.querySelectorAll('.sidebar-nav .nav-link').forEach(link => {
+                if (link.getAttribute('href') === path) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
         if (document.readyState === 'loading') {
             document.addEventListener('DOMContentLoaded', () => {
                 initSidebar();
@@ -480,6 +357,6 @@
     </script>
 
     @stack('scripts')
-</body>
 
+</body>
 </html>

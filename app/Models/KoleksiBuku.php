@@ -29,4 +29,9 @@ class KoleksiBuku extends Model
         'jumlah_halaman' => 'integer',
         'stok' => 'integer',
     ];
+
+    public function peminjamanBukus()
+    {
+        return $this->hasMany(PeminjamanBuku::class, 'koleksi_buku_id');
+    }
 }

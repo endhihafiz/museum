@@ -13,15 +13,17 @@ return new class extends Migration
     {
         Schema::create('peminjaman_ruang', function (Blueprint $table) {
             $table->id();
-            $table->string('nama_peminjam', 100);
+            $table->foreignId('pengunjung_id')->constrained('pengunjungs')->onDelete('cascade');
+            $table->foreignId('ruang_id')->constrained('ruangs')->onDelete('cascade');
             $table->date('tanggal_pinjam');
-            $table->text('dasar_peminjaman');
+            $table->date('tanggal_kembali')->nullable();
+            $table->text('dasar_peminjaman')->nullable();
             $table->text('keterangan')->nullable();
+            $table->string('status')->default('dipinjam');
             $table->timestamps();
 
             // Index untuk query cepat
             $table->index('tanggal_pinjam');
-            $table->index('nama_peminjam');
         });
     }
 

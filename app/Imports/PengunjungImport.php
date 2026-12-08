@@ -2,14 +2,14 @@
 
 namespace App\Imports;
 
-use App\Models\Pengunjung;
+use App\Models\Kunjungan;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Concerns\ToCollection;
 
 
-class PengunjungImport implements ToCollection
+class KunjunganImport implements ToCollection
 {
     public $imported = 0;
     public $skipped = 0;
@@ -119,15 +119,15 @@ class PengunjungImport implements ToCollection
              }
 
              // Check duplicate
-             $exists = Pengunjung::where('tanggal', $tanggalFormatted)->exists();
+             $exists = Kunjungan::where('tanggal', $tanggalFormatted)->exists();
              if ($exists) {
                  $this->skipped++;
                  return;
              }
 
              try {
-                // Initialize Pengunjung array with default 0 so observer syncing behaves correctly
-                $pengunjung = Pengunjung::create([
+                // Initialize Kunjungan array with default 0 so observer syncing behaves correctly
+                $kunjungan = Kunjungan::create([
                     'tanggal' => $tanggalFormatted,
                     'paud' => 0,
                     'sd' => 0,
@@ -153,8 +153,8 @@ class PengunjungImport implements ToCollection
                 // Populate via detail table for stability
                 foreach ($categoriesData as $kategori => $jumlah) {
                     if ($jumlah > 0) {
-                        \App\Models\PengunjungDetail::create([
-                            'pengunjung_id' => $pengunjung->id,
+                        \App\Models\KunjunganDetail::create([
+                            'kunjungan_id' => $kunjungan->id,
                             'kategori'      => $kategori,
                             'institusi'     => 'Data Import', // Placeholder untuk import
                             'jumlah'        => $jumlah

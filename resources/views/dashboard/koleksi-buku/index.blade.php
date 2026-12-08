@@ -179,8 +179,8 @@
                             <span class="input-group-text bg-white">
                                 <i class="fas fa-search text-muted"></i>
                             </span>
-                            <input type="text" class="form-control border-start-0" name="search" id="searchInput"
-                                placeholder="Cari judul, penulis, penerbit..." value="{{ request('search') }}">
+                            <input type="text" class="form-control border-start-0" id="searchInput"
+                                placeholder="Cari judul, penulis, penerbit..." onkeyup="searchTable()">
                         </div>
                     </div>
                     <div class="col-md-2">
@@ -240,7 +240,7 @@
         <div class="card-body p-0">
             @if ($koleksiBuku->count() > 0)
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0">
+                    <table class="table table-hover align-middle mb-0" id="dataTable">
                         <thead class="table-light">
                             <tr>
                                 <th class="ps-4" style="width: 4%">No</th>
@@ -422,6 +422,18 @@
 
 @push('scripts')
     <script>
+        function searchTable() {
+            const searchTerm = document.getElementById("searchInput").value.toLowerCase();
+            const table = document.getElementById("dataTable");
+            if (!table) return;
+            const rows = table.querySelectorAll("tbody tr");
+
+            rows.forEach((row) => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? "" : "none";
+            });
+        }
+
         function openDeleteModal(action, itemName) {
             document.getElementById('deleteForm').action = action;
             document.getElementById('deleteItemName').textContent = itemName;

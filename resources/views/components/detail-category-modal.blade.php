@@ -172,7 +172,7 @@
 
             // Load data
             try {
-                const response = await fetch(`/pengunjung/details?tanggal=${tanggal}&kategori=${kategori}`, {
+                const response = await fetch(`/kunjungan/details?tanggal=${tanggal}&kategori=${kategori}`, {
                     headers: {
                         'Accept': 'application/json'
                     }
@@ -183,7 +183,7 @@
                 if (result.success) {
                     displayCategoryDetails(result);
                 } else {
-                    // Jika pengunjung tidak ditemukan, tampilkan empty state tanpa error
+                    // Jika kunjungan tidak ditemukan, tampilkan empty state tanpa error
                     // karena ini bisa terjadi jika semua detail sudah dihapus
                     const tbody = document.getElementById('detail-tbody');
                     tbody.innerHTML = `
@@ -306,7 +306,7 @@
             }
 
             try {
-                const response = await fetch(`/pengunjung/detail/${id}`, {
+                const response = await fetch(`/kunjungan/detail/${id}`, {
                     method: 'PUT',
                     headers: {
                         'Content-Type': 'application/json',
@@ -350,16 +350,16 @@
                     (async () => {
                         try {
                             const response = await fetch(
-                                `/pengunjung/data?tanggal=${currentCategoryData.tanggal}`, {
+                                `/kunjungan/data?tanggal=${currentCategoryData.tanggal}`, {
                                     headers: {
                                         'Accept': 'application/json'
                                     }
                                 });
-                            const pengunjungData = await response.json();
+                            const kunjunganData = await response.json();
 
                             // Data fetched successfully
 
-                            if (pengunjungData.success) {
+                            if (kunjunganData.success) {
                                 // Update cell kategori - cari dari parent table dulu
                                 let categoryCell = document.getElementById(`data-${kategori}`);
                                 if (!categoryCell) {
@@ -368,7 +368,7 @@
                                 }
 
                                 if (categoryCell) {
-                                    const value = pengunjungData[kategori] || 0;
+                                    const value = kunjunganData[kategori] || 0;
                                     if (value > 0) {
                                         categoryCell.innerHTML =
                                             `<button class="btn btn-sm btn-link text-decoration-none p-0" onclick="openDetailCategory('${currentCategoryData.tanggal}', '${kategori}')">${value}</button>`;
@@ -384,7 +384,7 @@
                                 }
 
                                 if (totalCell) {
-                                    totalCell.textContent = pengunjungData.total;
+                                    totalCell.textContent = kunjunganData.total;
                                 }
                             }
                         } catch (e) {
@@ -442,7 +442,7 @@
                     }
 
                     try {
-                        const response = await fetch(`/pengunjung/detail/${id}?kategori=${kategori}`, {
+                        const response = await fetch(`/kunjungan/detail/${id}?kategori=${kategori}`, {
                             method: 'DELETE',
                             headers: {
                                 'Content-Type': 'application/json',
@@ -483,16 +483,16 @@
                             setTimeout(async () => {
                                 try {
                                     const response = await fetch(
-                                        `/pengunjung/data?tanggal=${tanggal}`, {
+                                        `/kunjungan/data?tanggal=${tanggal}`, {
                                             headers: {
                                                 'Accept': 'application/json'
                                             }
                                         });
-                                    const pengunjungData = await response.json();
+                                    const kunjunganData = await response.json();
 
                                     // Update table with new data
 
-                                    if (pengunjungData.success) {
+                                    if (kunjunganData.success) {
                                         // Update cell kategori
                                         let categoryCell = document.getElementById(
                                             `data-${kategori}`);
@@ -502,7 +502,7 @@
                                         }
 
                                         if (categoryCell) {
-                                            const value = pengunjungData[kategori] || 0;
+                                            const value = kunjunganData[kategori] || 0;
                                             if (value > 0) {
                                                 categoryCell.innerHTML =
                                                     `<button class="btn btn-sm btn-link text-decoration-none p-0" onclick="openDetailCategory('${tanggal}', '${kategori}')">${value}</button>`;
@@ -518,7 +518,7 @@
                                         }
 
                                         if (totalCell) {
-                                            totalCell.textContent = pengunjungData.total;
+                                            totalCell.textContent = kunjunganData.total;
                                         }
                                     }
                                 } catch (e) {

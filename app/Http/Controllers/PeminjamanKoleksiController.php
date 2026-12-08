@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\PeminjamanKoleksi;
+use App\Models\Pengunjung;
+use App\Models\KoleksiMuseum;
 use Illuminate\Http\Request;
 use App\Exports\PeminjamanKoleksiExport;
 use App\Imports\PeminjamanKoleksiImport;
@@ -16,22 +18,22 @@ class PeminjamanKoleksiController extends Controller
      */
     public function index(Request $request)
     {
-        $query = PeminjamanKoleksi::query();
+        $query = PeminjamanKoleksi::with(['pengunjung', 'koleksiMuseum']);
 
-        // Optional filtering by search
-        if ($request->has('search')) {
+        // Filter pencarian
+        if ($request->filled('search')) {
             $search = $request->search;
-            $query->where('peminjam', 'like', "%{$search}%")
-                  ->orWhere('nama_koleksi', 'like', "%{$search}%")
-                  ->orWhere('nomor_regis', 'like', "%{$search}%");
+            $query->whereHas('pengunjung', function ($q) use ($search) {
+                $q->where('nama', 'like', "%{$search}%");
+            })->orWhereHas('koleksiMuseum', function ($q) use ($search) {
+                $q->where('nama_koleksi', 'like', "%{$search}%");
+            })->orWhere('nomor_regis', 'like', "%{$search}%");
         }
 
-        // Filtering by start_date
+        // Filter tanggal
         if ($request->filled('start_date')) {
             $query->whereDate('tanggal_peminjaman', '>=', $request->start_date);
         }
-
-        // Filtering by end_date
         if ($request->filled('end_date')) {
             $query->whereDate('tanggal_peminjaman', '<=', $request->end_date);
         }
@@ -46,7 +48,9 @@ class PeminjamanKoleksiController extends Controller
      */
     public function create()
     {
-        return view('dashboard.peminjaman-koleksi.create');
+        $pengunjungs   = Pengunjung::orderBy('nama')->get();
+        $koleksiMuseums = KoleksiMuseum::orderBy('nama_koleksi')->get();
+        return view('dashboard.peminjaman-koleksi.create', compact('pengunjungs', 'koleksiMuseums'));
     }
 
     /**
@@ -55,12 +59,23 @@ class PeminjamanKoleksiController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'peminjam' => 'required|string|max:255',
-            'nama_koleksi' => 'required|string|max:255',
-            'nomor_regis' => 'required|string|max:100',
-            'tanggal_peminjaman' => 'required|date',
-            'tanggal_pengembalian' => 'nullable|date|after_or_equal:tanggal_peminjaman',
+            'pengunjung_id'       => 'required|exists:pengunjungs,id',
+            'koleksi_museum_id'   => 'required|exists:koleksi_museums,id',
+            'nomor_regis'         => 'nullable|string|max:100',
+            'tanggal_peminjaman'  => 'required|date',
+            'tanggal_pengembalian'=> 'nullable|date|after_or_equal:tanggal_peminjaman',
+            'status'              => 'nullable|string|in:dipinjam,dikembalikan',
+        ], [
+            'pengunjung_id.required'     => 'Pengunjung wajib dipilih.',
+            'pengunjung_id.exists'       => 'Pengunjung tidak ditemukan.',
+            'koleksi_museum_id.required' => 'Koleksi museum wajib dipilih.',
+            'koleksi_museum_id.exists'   => 'Koleksi museum tidak ditemukan.',
+            'tanggal_peminjaman.required'=> 'Tanggal peminjaman wajib diisi.',
         ]);
+
+        if (empty($validated['status'])) {
+            $validated['status'] = 'dipinjam';
+        }
 
         PeminjamanKoleksi::create($validated);
 
@@ -73,15 +88,18 @@ class PeminjamanKoleksiController extends Controller
      */
     public function show(PeminjamanKoleksi $peminjamanKoleksi)
     {
+        $peminjamanKoleksi->load(['pengunjung', 'koleksiMuseum']);
         return view('dashboard.peminjaman-koleksi.show', compact('peminjamanKoleksi'));
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Show the form for editing the resource.
      */
     public function edit(PeminjamanKoleksi $peminjamanKoleksi)
     {
-        return view('dashboard.peminjaman-koleksi.edit', compact('peminjamanKoleksi'));
+        $pengunjungs   = Pengunjung::orderBy('nama')->get();
+        $koleksiMuseums = KoleksiMuseum::orderBy('nama_koleksi')->get();
+        return view('dashboard.peminjaman-koleksi.edit', compact('peminjamanKoleksi', 'pengunjungs', 'koleksiMuseums'));
     }
 
     /**
@@ -90,11 +108,16 @@ class PeminjamanKoleksiController extends Controller
     public function update(Request $request, PeminjamanKoleksi $peminjamanKoleksi)
     {
         $validated = $request->validate([
-            'peminjam' => 'required|string|max:255',
-            'nama_koleksi' => 'required|string|max:255',
-            'nomor_regis' => 'required|string|max:100',
-            'tanggal_peminjaman' => 'required|date',
-            'tanggal_pengembalian' => 'nullable|date|after_or_equal:tanggal_peminjaman',
+            'pengunjung_id'       => 'required|exists:pengunjungs,id',
+            'koleksi_museum_id'   => 'required|exists:koleksi_museums,id',
+            'nomor_regis'         => 'nullable|string|max:100',
+            'tanggal_peminjaman'  => 'required|date',
+            'tanggal_pengembalian'=> 'nullable|date|after_or_equal:tanggal_peminjaman',
+            'status'              => 'nullable|string|in:dipinjam,dikembalikan',
+        ], [
+            'pengunjung_id.required'     => 'Pengunjung wajib dipilih.',
+            'koleksi_museum_id.required' => 'Koleksi museum wajib dipilih.',
+            'tanggal_peminjaman.required'=> 'Tanggal peminjaman wajib diisi.',
         ]);
 
         $peminjamanKoleksi->update($validated);
@@ -109,52 +132,42 @@ class PeminjamanKoleksiController extends Controller
     public function destroy(PeminjamanKoleksi $peminjamanKoleksi)
     {
         $peminjamanKoleksi->delete();
-
         return redirect()->route('peminjaman-koleksi.index')
             ->with('success', 'Data peminjaman koleksi berhasil dihapus.');
     }
 
     /**
-     * Download template for import
+     * Download template for import.
      */
     public function downloadTemplate()
     {
         try {
-            $fileName = 'template_peminjaman_koleksi.xlsx';
-
             return Excel::download(
                 new PeminjamanKoleksiExport(null, null, true),
-                $fileName
+                'template_peminjaman_koleksi.xlsx'
             );
         } catch (\Exception $e) {
-            return redirect()->back()
-                ->with('error', 'Gagal download template: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Gagal download template: ' . $e->getMessage());
         }
     }
 
     /**
-     * Export peminjaman koleksi to Excel
+     * Export to Excel.
      */
     public function export(Request $request)
     {
         try {
-            $fileName = 'peminjaman_koleksi_' . date('Y-m-d_H-i-s') . '.xlsx';
-
             return Excel::download(
-                new PeminjamanKoleksiExport(
-                    $request->input('start_date'),
-                    $request->input('end_date')
-                ),
-                $fileName
+                new PeminjamanKoleksiExport($request->input('start_date'), $request->input('end_date')),
+                'peminjaman_koleksi_' . date('Y-m-d_H-i-s') . '.xlsx'
             );
         } catch (\Exception $e) {
-            return redirect()->back()
-                ->with('error', 'Gagal mengexport data: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Gagal export data: ' . $e->getMessage());
         }
     }
 
     /**
-     * Import peminjaman koleksi from Excel
+     * Import from Excel.
      */
     public function import(Request $request)
     {
@@ -162,50 +175,49 @@ class PeminjamanKoleksiController extends Controller
             'file' => 'required|file|mimes:xlsx,xls,csv|max:5120',
         ], [
             'file.required' => 'File harus dipilih',
-            'file.mimes' => 'File harus berformat .xlsx, .xls, atau .csv',
-            'file.max' => 'Ukuran file maksimal 5MB',
+            'file.mimes'    => 'File harus berformat .xlsx, .xls, atau .csv',
+            'file.max'      => 'Ukuran file maksimal 5MB',
         ]);
 
         try {
-            $file = $request->file('file');
+            $file     = $request->file('file');
+            $filename = rand() . '_' . $file->getClientOriginalName();
+            $file->storeAs('temp', $filename, 'local');
+            $path = storage_path('app/temp/' . $filename);
+
             $import = new PeminjamanKoleksiImport();
-            $data = Excel::toArray($import, $file);
+            $data   = Excel::toArray($import, $path);
 
             $successCount = 0;
-            $failCount = 0;
-            $errors = [];
+            $failCount    = 0;
 
             foreach ($data[0] as $rowIndex => $row) {
                 if (empty($row['peminjam'] ?? null) || empty($row['nama_koleksi'] ?? null)) {
                     $failCount++;
                     continue;
                 }
-
                 try {
                     $import->model($row);
                     $successCount++;
                 } catch (\Exception $e) {
                     $failCount++;
-                    $errors[] = "Baris " . ($rowIndex + 2) . ": " . $e->getMessage();
                 }
             }
 
-            $message = "Import berhasil: {$successCount} data peminjaman ditambahkan/diperbarui";
+            if (file_exists($path)) {
+                unlink($path);
+            }
+
+            $message = "Import berhasil: {$successCount} data ditambahkan";
             if ($failCount > 0) {
                 $message .= ", {$failCount} baris gagal";
             }
 
-            return redirect()->route('peminjaman-koleksi.index')
-                ->with('success', $message)
-                ->with('errors', $errors);
+            return redirect()->route('peminjaman-koleksi.index')->with('success', $message);
         } catch (ValidationException $e) {
-            return redirect()->back()
-                ->withInput()
-                ->with('error', 'Validasi data gagal: ' . json_encode($e->errors()));
+            return redirect()->back()->with('error', 'Validasi gagal: ' . json_encode($e->errors()));
         } catch (\Exception $e) {
-            return redirect()->back()
-                ->withInput()
-                ->with('error', 'Gagal mengimport data: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Gagal import: ' . $e->getMessage());
         }
     }
 }

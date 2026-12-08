@@ -223,8 +223,14 @@ class KoleksiBukuController extends Controller
 
         try {
             $file = $request->file('file');
+            
+            // Simpan file sementara ke dalam folder storage agar tidak error
+            $filename = rand() . '_' . $file->getClientOriginalName();
+            $file->storeAs('temp', $filename, 'local');
+            $path = storage_path('app/temp/' . $filename);
+
             $import = new KoleksiBukuImport();
-            $data = Excel::toArray($import, $file);
+            $data = Excel::toArray($import, $path);
 
             $successCount = 0;
             $failCount = 0;
@@ -248,6 +254,11 @@ class KoleksiBukuController extends Controller
             $message = "Import berhasil: {$successCount} buku ditambahkan/diperbarui";
             if ($failCount > 0) {
                 $message .= ", {$failCount} baris gagal";
+            }
+
+            // Hapus file sementara setelah selesai
+            if (file_exists($path)) {
+                unlink($path);
             }
 
             return redirect()->route('koleksi-buku.index')
