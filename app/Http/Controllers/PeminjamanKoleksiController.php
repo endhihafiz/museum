@@ -54,6 +54,42 @@ class PeminjamanKoleksiController extends Controller
     }
 
     /**
+     * Pastikan koleksi tidak sedang dipinjam oleh peminjaman aktif lain
+     * dan status master koleksi tidak sedang 'dipinjam'.
+     *
+     * @param  int                        $koleksiMuseumId
+     * @param  PeminjamanKoleksi|null     $peminjamanSaatIni  Peminjaman yang sedang diedit (dikecualikan dari pengecekan).
+     */
+    private function pastikanKoleksiTersedia(int $koleksiMuseumId, ?PeminjamanKoleksi $peminjamanSaatIni = null): void
+    {
+        $query = PeminjamanKoleksi::where('koleksi_museum_id', $koleksiMuseumId)
+            ->where('status', 'dipinjam');
+
+        if ($peminjamanSaatIni) {
+            $query->where('id', '!=', $peminjamanSaatIni->id);
+        }
+
+        $dipinjamPeminjamanLain = $query->exists();
+
+        // Status master 'dipinjam' ikut menghalangi, kecuali bila peminjaman
+        // yang sedang diedit inilah yang sedang menahan koleksi tersebut.
+        $ditahanOlehPeminjamanIni = $peminjamanSaatIni
+            && (int) $peminjamanSaatIni->koleksi_museum_id === $koleksiMuseumId
+            && $peminjamanSaatIni->status === 'dipinjam';
+
+        $koleksi = KoleksiMuseum::find($koleksiMuseumId);
+        $statusMasterDipinjam = $koleksi
+            && $koleksi->status === 'dipinjam'
+            && ! $ditahanOlehPeminjamanIni;
+
+        if ($dipinjamPeminjamanLain || $statusMasterDipinjam) {
+            throw ValidationException::withMessages([
+                'koleksi_museum_id' => 'Koleksi ini sedang dipinjam dan belum dikembalikan.',
+            ]);
+        }
+    }
+
+    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
@@ -77,7 +113,15 @@ class PeminjamanKoleksiController extends Controller
             $validated['status'] = 'dipinjam';
         }
 
-        PeminjamanKoleksi::create($validated);
+        // Koleksi yang masih dipinjam tidak boleh dipinjam lagi
+        if ($validated['status'] === 'dipinjam') {
+            $this->pastikanKoleksiTersedia((int) $validated['koleksi_museum_id']);
+        }
+
+        $peminjaman = PeminjamanKoleksi::create($validated);
+
+        // Sinkronkan status koleksi di data master
+        $peminjaman->koleksiMuseum?->sinkronkanStatusPeminjaman();
 
         return redirect()->route('peminjaman-koleksi.index')
             ->with('success', 'Data peminjaman koleksi berhasil ditambahkan.');
@@ -116,11 +160,27 @@ class PeminjamanKoleksiController extends Controller
             'status'              => 'nullable|string|in:dipinjam,dikembalikan',
         ], [
             'peminjam_id.required'     => 'Peminjam wajib dipilih.',
+            'peminjam_id.exists'       => 'Peminjam tidak ditemukan.',
             'koleksi_museum_id.required' => 'Koleksi museum wajib dipilih.',
             'tanggal_peminjaman.required'=> 'Tanggal peminjaman wajib diisi.',
         ]);
 
+        $koleksiLamaId = (int) $peminjamanKoleksi->koleksi_museum_id;
+        $koleksiBaruId = (int) $validated['koleksi_museum_id'];
+        $statusBaru    = $validated['status'] ?? $peminjamanKoleksi->status;
+
+        // Bila hasil edit berstatus aktif, koleksi tujuan harus tersedia
+        if ($statusBaru === 'dipinjam') {
+            $this->pastikanKoleksiTersedia($koleksiBaruId, $peminjamanKoleksi);
+        }
+
         $peminjamanKoleksi->update($validated);
+
+        // Sinkronkan status koleksi lama dan koleksi baru di data master
+        KoleksiMuseum::find($koleksiLamaId)?->sinkronkanStatusPeminjaman();
+        if ($koleksiBaruId !== $koleksiLamaId) {
+            KoleksiMuseum::find($koleksiBaruId)?->sinkronkanStatusPeminjaman();
+        }
 
         return redirect()->route('peminjaman-koleksi.index')
             ->with('success', 'Data peminjaman koleksi berhasil diperbarui.');
@@ -131,7 +191,13 @@ class PeminjamanKoleksiController extends Controller
      */
     public function destroy(PeminjamanKoleksi $peminjamanKoleksi)
     {
+        $koleksi = $peminjamanKoleksi->koleksiMuseum;
+
         $peminjamanKoleksi->delete();
+
+        // Bebaskan status koleksi di data master bila tidak ada peminjaman aktif lain
+        $koleksi?->sinkronkanStatusPeminjaman();
+
         return redirect()->route('peminjaman-koleksi.index')
             ->with('success', 'Data peminjaman koleksi berhasil dihapus.');
     }

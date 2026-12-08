@@ -17,4 +17,27 @@ class KoleksiMuseum extends Model
     {
         return $this->hasMany(PeminjamanKoleksi::class, 'koleksi_museum_id');
     }
+
+    /**
+     * Sinkronkan status koleksi dengan data peminjaman koleksi:
+     * - Masih ada peminjaman berstatus 'dipinjam' -> status koleksi 'dipinjam'
+     * - Tidak ada lagi peminjaman aktif dan status saat ini 'dipinjam'
+     *   -> status kembali 'disimpan' (status awal/default koleksi)
+     * Status lain yang diatur manual (mis. 'dipamerkan') tidak diubah
+     * selama tidak ada peminjaman aktif.
+     */
+    public function sinkronkanStatusPeminjaman(): void
+    {
+        $masihDipinjam = $this->peminjamanKoleksis()
+            ->where('status', 'dipinjam')
+            ->exists();
+
+        if ($masihDipinjam) {
+            if ($this->status !== 'dipinjam') {
+                $this->update(['status' => 'dipinjam']);
+            }
+        } elseif ($this->status === 'dipinjam') {
+            $this->update(['status' => 'disimpan']);
+        }
+    }
 }
