@@ -935,3 +935,101 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
         animation-duration: .01ms !important;
     }
 }
+
+/* ===================================================
+   DATE HERO CARD (Kunjungan Hari Ini)
+   =================================================== */
+.date-hero-card {
+    display: flex; align-items: stretch; gap: 1.1rem;
+    background: #fff;
+    border: 1px solid var(--museum-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 1.25rem;
+}
+
+.date-hero-tile {
+    flex-shrink: 0; width: 76px;
+    display: flex; flex-direction: column;
+    border: 1px solid var(--museum-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden; text-align: center;
+}
+
+.date-hero-tile-band {
+    background: var(--museum-brown);
+    color: var(--museum-gold-light);
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    padding: .32rem .2rem;
+}
+
+.date-hero-tile-day {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--museum-cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; line-height: 1;
+    color: var(--museum-brown);
+    padding: .35rem 0;
+}
+
+.date-hero-info {
+    display: flex; flex-direction: column; justify-content: center;
+    min-width: 0;
+}
+
+.date-hero-badge {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: .4rem;
+    background: var(--museum-gold-pale);
+    color: var(--museum-brown-mid);
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .07em; text-transform: uppercase;
+    padding: .22rem .6rem; border-radius: 999px;
+    margin-bottom: .35rem;
+}
+
+.date-hero-badge-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--museum-gold); flex-shrink: 0;
+}
+
+.date-hero-dayname {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.55rem; font-weight: 700; line-height: 1.1;
+    color: var(--museum-text);
+}
+
+.date-hero-fulldate { font-size: .85rem; color: var(--museum-text-muted); }
+
+.date-hero-total {
+    margin-left: auto; text-align: right;
+    display: flex; flex-direction: column; justify-content: center;
+    border-left: 1px solid var(--museum-border);
+    padding-left: 1.1rem;
+}
+
+.date-hero-total-label {
+    font-size: .7rem; font-weight: 600;
+    letter-spacing: .05em; text-transform: uppercase;
+    color: var(--museum-text-muted);
+}
+
+.date-hero-total-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; line-height: 1.05;
+    color: var(--museum-brown);
+}
+
+.date-hero-total-sub { font-size: .78rem; color: var(--museum-text-muted); }
+
+@media (max-width: 575.98px) {
+    .date-hero-card { flex-wrap: wrap; }
+    .date-hero-total {
+        width: 100%; margin-left: 0; text-align: left;
+        border-left: none; padding-left: 0;
+        border-top: 1px solid var(--museum-border);
+        padding-top: .75rem;
+    }
+}

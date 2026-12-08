@@ -8,22 +8,33 @@
 @endpush
 
 @section('content')
-    <!-- Header dengan Date Card -->
+    @php
+        $data = \App\Models\Kunjungan::hariIni()->first();
+    @endphp
+
+    <!-- Header dengan Kartu Tanggal -->
     <div class="row mb-4 align-items-center">
-        <div class="col-md-8">
+        <div class="col-lg-6">
             <h2 class="fw-bold mb-2">
                 Kunjungan Hari Ini
             </h2>
             <p class="text-muted mb-0">Data kunjungan yang berkunjung pada hari ini</p>
         </div>
-        <div class="col-md-4">
-            <div class="date-info-card text-center">
-                <div class="d-flex align-items-center justify-content-center gap-3">
-                    <i class="fas fa-calendar-day fa-2x"></i>
-                    <div class="text-start">
-                        <div class="fw-bold fs-5">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('DD MMM YYYY') }}</div>
-                        <div class="opacity-75">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd') }}</div>
-                    </div>
+        <div class="col-lg-6">
+            <div class="date-hero-card">
+                <div class="date-hero-tile" aria-hidden="true">
+                    <div class="date-hero-tile-band">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('MMM YYYY') }}</div>
+                    <div class="date-hero-tile-day">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('DD') }}</div>
+                </div>
+                <div class="date-hero-info">
+                    <span class="date-hero-badge"><span class="date-hero-badge-dot"></span>Hari Ini</span>
+                    <div class="date-hero-dayname">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('dddd') }}</div>
+                    <div class="date-hero-fulldate">{{ \Carbon\Carbon::now()->locale('id')->isoFormat('DD MMMM YYYY') }}</div>
+                </div>
+                <div class="date-hero-total">
+                    <div class="date-hero-total-label">Total Pengunjung</div>
+                    <div class="date-hero-total-value">{{ number_format($data->total ?? 0, 0, ',', '.') }}</div>
+                    <div class="date-hero-total-sub">orang hari ini</div>
                 </div>
             </div>
         </div>
@@ -91,10 +102,6 @@
                         </tr>
                     </thead>
                     <tbody id="dataTableBody">
-                        @php
-                            $data = \App\Models\Kunjungan::hariIni()->first();
-                        @endphp
-
                         @if ($data)
                             <tr data-id="{{ $data->id }}" data-tanggal="{{ $data->tanggal }}">
                                 @foreach (['paud', 'sd', 'smp', 'sma', 'wna', 'umum', 'penelitian'] as $category)
