@@ -62,6 +62,7 @@ class PeminjamanRuangImport implements ToModel, WithHeadingRow, SkipsEmptyRows
         }
 
         if (! $peminjam || ! $ruang || ! $tanggalPinjam || ! $statusValid
+            || ($ruang && ! $ruang->aktif) // ruang nonaktif tidak dapat dipinjam
             || (! empty($kembaliRaw) && ! $tanggalKembali)
             || ($tanggalKembali && $tanggalKembali->lt($tanggalPinjam))) {
             $this->failCount++;
@@ -91,3 +92,4 @@ class PeminjamanRuangImport implements ToModel, WithHeadingRow, SkipsEmptyRows
         ]);
     }
 }
+

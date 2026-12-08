@@ -51,6 +51,21 @@ class PeminjamanRuangController extends Controller
     }
 
     /**
+     * Tolak peminjaman untuk ruang yang dinonaktifkan admin
+     * (Ruang.aktif = false, mis. sedang dalam perawatan).
+     */
+    private function pastikanRuangAktif(int $ruangId): void
+    {
+        $ruang = Ruang::find($ruangId);
+
+        if ($ruang && ! $ruang->aktif) {
+            throw ValidationException::withMessages([
+                'ruang_id' => 'Ruang ini sedang nonaktif / dalam perawatan, tidak dapat dipinjam.',
+            ]);
+        }
+    }
+
+    /**
      * Tab yang aktif pada halaman daftar: aktif | riwayat | semua.
      * Parameter tab yang tidak valid/absen dipetakan dari parameter status
      * lama (dipinjam -> aktif, dikembalikan -> riwayat) agar tautan dan
@@ -154,7 +169,8 @@ class PeminjamanRuangController extends Controller
     public function create()
     {
         $peminjams = Peminjam::orderBy('nama')->get();
-        $ruangs      = Ruang::orderBy('nama_ruang')->get();
+        // Ruang nonaktif tidak ditawarkan untuk peminjaman baru
+        $ruangs      = Ruang::where('aktif', true)->orderBy('nama_ruang')->get();
         return view('dashboard.peminjaman-ruang.create', compact('peminjams', 'ruangs'));
     }
 
@@ -182,8 +198,10 @@ class PeminjamanRuangController extends Controller
             $validated['status'] = 'dipinjam';
         }
 
-        // F13: peminjaman aktif tidak boleh bentrok jadwal dengan peminjaman aktif lain
+        // Ruang nonaktif tidak dapat dipinjam + F13: peminjaman aktif tidak
+        // boleh bentrok jadwal dengan peminjaman aktif lain
         if ($validated['status'] === 'dipinjam') {
+            $this->pastikanRuangAktif((int) $validated['ruang_id']);
             $this->pastikanJadwalRuangTidakBentrok(
                 (int) $validated['ruang_id'],
                 $validated['tanggal_pinjam'],
@@ -259,9 +277,18 @@ class PeminjamanRuangController extends Controller
         // kosongkan saat kembali menjadi 'dipinjam'
         $statusBaru = $validated['status'] ?? $peminjamanRuang->status;
 
-        // F13: hasil edit yang berstatus aktif tidak boleh bentrok jadwal
-        // (record ini sendiri dikecualikan dari pemeriksaan)
+        // Ruang nonaktif tidak dapat dipinjam + F13: hasil edit yang berstatus
+        // aktif tidak boleh bentrok jadwal (record ini sendiri dikecualikan
+        // dari pemeriksaan). Peminjaman aktif lama atas ruang yang sama yang
+        // sudah ada sebelum ruang dinonaktifkan tetap boleh diedit, jadi
+        // pemeriksaan aktif hanya berlaku bila ruang diganti atau status
+        // berubah menjadi 'dipinjam'.
         if ($statusBaru === 'dipinjam') {
+            $sudahAdaSebelumnya = (int) $peminjamanRuang->ruang_id === (int) $validated['ruang_id']
+                && $peminjamanRuang->status === 'dipinjam';
+            if (! $sudahAdaSebelumnya) {
+                $this->pastikanRuangAktif((int) $validated['ruang_id']);
+            }
             $this->pastikanJadwalRuangTidakBentrok(
                 (int) $validated['ruang_id'],
                 $validated['tanggal_pinjam'],
@@ -372,3 +399,4 @@ class PeminjamanRuangController extends Controller
         }
     }
 }
+

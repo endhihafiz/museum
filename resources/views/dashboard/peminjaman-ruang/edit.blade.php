@@ -52,7 +52,7 @@
                                 @foreach($ruangs as $r)
                                     <option value="{{ $r->id }}"
                                         {{ old('ruang_id', $peminjamanRuang->ruang_id)==$r->id?'selected':'' }}>
-                                        {{ $r->nama_ruang }} {{ $r->lokasi ? '('.$r->lokasi.')' : '' }}
+                                        {{ $r->nama_ruang }} {{ $r->lokasi ? '('.$r->lokasi.')' : '' }}{{ $r->aktif ? '' : ' (Nonaktif)' }}
                                     </option>
                                 @endforeach
                             </select>
@@ -135,3 +135,4 @@
     </div>
 </div>
 @endsection
+
