@@ -16,11 +16,51 @@ use Carbon\Carbon;
 class PeminjamanKoleksiController extends Controller
 {
     /**
+     * Tab yang aktif pada halaman daftar: aktif | riwayat | semua.
+     * Parameter tab yang tidak valid/absen dipetakan dari parameter status
+     * lama (dipinjam -> aktif, dikembalikan -> riwayat) agar tautan dan
+     * bookmark lama tetap bekerja.
+     */
+    private function tabAktif(Request $request): string
+    {
+        $tab = $request->input('tab');
+        if (in_array($tab, ['aktif', 'riwayat', 'semua'], true)) {
+            return $tab;
+        }
+
+        return match ($request->input('status')) {
+            'dipinjam'     => 'aktif',
+            'dikembalikan' => 'riwayat',
+            default        => 'semua',
+        };
+    }
+
+    /**
+     * Nilai kolom status yang sesuai tab aktif (null = tanpa filter status).
+     */
+    private function statusDariTab(Request $request): ?string
+    {
+        return match ($this->tabAktif($request)) {
+            'aktif'   => 'dipinjam',
+            'riwayat' => 'dikembalikan',
+            default   => null,
+        };
+    }
+
+    /**
      * Display a listing of the resource.
      */
     public function index(Request $request)
     {
+        $tab = $this->tabAktif($request);
+
         $query = PeminjamanKoleksi::with(['peminjam', 'koleksiMuseum.kategori']);
+
+        // Kondisi status berasal dari tab (menggantikan filter status lama)
+        $statusTab = $this->statusDariTab($request);
+        if ($statusTab) {
+            $query->where('status', $statusTab);
+        }
 
         // Filter pencarian
         if ($request->filled('search')) {
@@ -40,9 +80,27 @@ class PeminjamanKoleksiController extends Controller
             $query->whereDate('tanggal_peminjaman', '<=', $request->end_date);
         }
 
-        $peminjamans = $query->orderBy('tanggal_peminjaman', 'desc')->paginate(10)->withQueryString();
+        // Urutan bawaan per tab; tab "semua" mempertahankan perilaku lama.
+        if ($tab === 'aktif') {
+            // Paling mendesak dulu: yang sudah melewati jatuh tempo,
+            // lalu yang jatuh temponya paling dekat.
+            $query->orderByRaw('CASE WHEN tanggal_kembali IS NOT NULL AND tanggal_kembali < ? THEN 0 ELSE 1 END', [Carbon::today()->toDateString()])
+                  ->orderByRaw('tanggal_kembali IS NULL')
+                  ->orderBy('tanggal_kembali', 'asc');
+        } elseif ($tab === 'riwayat') {
+            $query->orderBy('tanggal_kembali_aktual', 'desc')
+                  ->orderBy('tanggal_peminjaman', 'desc');
+        } else {
+            $query->orderBy('tanggal_peminjaman', 'desc');
+        }
 
-        return view('dashboard.peminjaman-koleksi.index', compact('peminjamans'));
+        $peminjamans = $query->paginate(10)->withQueryString();
+
+        // Lencana pada tab Sedang Dipinjam: pinjaman aktif yang terlambat
+        $jumlahTerlambat = PeminjamanKoleksi::where('status', 'dipinjam')
+            ->whereDate('tanggal_kembali', '<', Carbon::today())->count();
+
+        return view('dashboard.peminjaman-koleksi.index', compact('peminjamans', 'tab', 'jumlahTerlambat'));
     }
 
     /**
@@ -252,7 +310,13 @@ class PeminjamanKoleksiController extends Controller
     {
         try {
             return Excel::download(
-                new PeminjamanKoleksiExport($request->input('start_date'), $request->input('end_date')),
+                new PeminjamanKoleksiExport(
+                    $request->input('start_date'),
+                    $request->input('end_date'),
+                    false,
+                    // Export mengikuti tab yang aktif di halaman index
+                    $this->statusDariTab($request)
+                ),
                 'peminjaman_koleksi_' . now()->format('Ymd_His') . '.xlsx'
             );
         } catch (\Exception $e) {
