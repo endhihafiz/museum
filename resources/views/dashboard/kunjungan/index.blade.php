@@ -94,17 +94,19 @@
             </h2>
             <p class="text-muted mb-0">Data histori kunjungan museum</p>
         </div>
-        <div class="col-md-5 text-end">
+        <div class="col-md-5">
             @auth
-                    <button class="btn btn-success me-2" onclick="openModal()">
+                <div class="d-flex flex-wrap gap-2 justify-content-end">
+                    <button class="btn btn-success" onclick="openModal()">
                         <i class="fas fa-plus me-1"></i>Tambah Kunjungan
                     </button>
                     <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#importModal">
                         <i class="fas fa-file-import me-1"></i>Import Excel
                     </button>
-                    <a href="{{ route('kunjungan.rekap-bulanan') }}" class="btn btn-outline-primary ms-2" target="_blank">
+                    <a href="{{ route('kunjungan.rekap-bulanan') }}" class="btn btn-outline-primary" target="_blank">
                         <i class="fas fa-print me-1"></i>Cetak Rekap Bulanan
                     </a>
+                </div>
             @endauth
         </div>
     </div>
