@@ -5,7 +5,7 @@
 @push('styles')
     <style>
         .book-header {
-            background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+            background: linear-gradient(135deg, #3d1f0e, #6b3a25);
             color: white;
             padding: 2rem;
             border-radius: 12px;
@@ -24,7 +24,7 @@
 
         .detail-section {
             background: white;
-            border: 1px solid #e5e7eb;
+            border: 1px solid #ddd0b8;
             border-radius: 8px;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
@@ -32,10 +32,10 @@
 
         .detail-section h5 {
             font-weight: 700;
-            color: #1f2937;
+            color: #2c1810;
             margin-bottom: 1rem;
             padding-bottom: 0.75rem;
-            border-bottom: 2px solid #e5e7eb;
+            border-bottom: 2px solid #ddd0b8;
         }
 
         .detail-row {
@@ -51,12 +51,12 @@
 
         .detail-label {
             font-weight: 600;
-            color: #6b7280;
+            color: #7a5c4a;
             font-size: 0.95rem;
         }
 
         .detail-value {
-            color: #1f2937;
+            color: #2c1810;
             font-size: 0.95rem;
         }
 
@@ -81,7 +81,7 @@
 
         .meta-info {
             font-size: 0.85rem;
-            color: #9ca3af;
+            color: #a08b74;
         }
 
         @media (max-width: 768px) {
@@ -92,7 +92,7 @@
 
             .detail-label {
                 font-weight: 700;
-                color: #6b7280;
+                color: #7a5c4a;
                 font-size: 0.9rem;
             }
         }

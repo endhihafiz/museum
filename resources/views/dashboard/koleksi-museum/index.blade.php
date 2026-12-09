@@ -31,7 +31,7 @@
     <!-- Stat Cards -->
     <div class="row mb-4 g-3">
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#d97706,#92400e)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#a07020,#c9973a)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Total Koleksi</div>
@@ -42,7 +42,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#059669,#065f46)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#256b41,#2e7d4f)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Dipamerkan</div>
@@ -53,7 +53,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#dc2626,#991b1b)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#92400e,#b45309)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Dipinjam</div>
@@ -64,7 +64,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#6366f1,#4338ca)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#6f5b45,#8a755a)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Disimpan</div>

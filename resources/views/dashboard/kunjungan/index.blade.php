@@ -48,31 +48,31 @@
         }
 
         .pagination .page-link {
-            border: 1px solid #dee2e6;
+            border: 1px solid #ddd0b8;
             border-radius: 6px;
             padding: 0.5rem 0.75rem;
             font-size: 0.9rem;
-            color: #0d6efd;
+            color: #6b3a25;
             transition: all 0.2s ease;
         }
 
         .pagination .page-link:hover {
             color: #fff;
-            background-color: #0d6efd;
-            border-color: #0d6efd;
+            background-color: #3d1f0e;
+            border-color: #3d1f0e;
             transform: translateY(-2px);
         }
 
         .pagination .page-item.active .page-link {
-            background-color: #0d6efd;
-            border-color: #0d6efd;
+            background-color: #3d1f0e;
+            border-color: #3d1f0e;
             color: #fff;
-            box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+            box-shadow: 0 2px 8px rgba(61, 31, 14, 0.3);
         }
 
         .pagination .page-item.disabled .page-link {
-            color: #6c757d;
-            border-color: #dee2e6;
+            color: #7a5c4a;
+            border-color: #ddd0b8;
             cursor: not-allowed;
         }
 
@@ -110,7 +110,7 @@
     @if (($semuaPeriode ?? false) || (isset($startDate) && isset($endDate)))
         <div class="row g-4 mb-4">
             <div class="col-md-4 col-sm-6">
-                <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+                <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #3d1f0e, #6b3a25);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Total Hari</div>
@@ -122,7 +122,7 @@
                 </div>
             </div>
             <div class="col-md-4 col-sm-6">
-                <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #10b981, #059669);">
+                <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #a07020, #c9973a);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Total Kunjungan</div>
@@ -134,7 +134,7 @@
                 </div>
             </div>
             <div class="col-md-4 col-sm-6">
-                <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">
+                <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #6f5b45, #8a755a);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Rata-rata/Hari</div>

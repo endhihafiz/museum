@@ -59,31 +59,31 @@
         }
 
         .pagination .page-link {
-            border: 1px solid #dee2e6;
+            border: 1px solid #ddd0b8;
             border-radius: 6px;
             padding: 0.5rem 0.75rem;
             font-size: 0.9rem;
-            color: #0d6efd;
+            color: #6b3a25;
             transition: all 0.2s ease;
         }
 
         .pagination .page-link:hover {
             color: #fff;
-            background-color: #0d6efd;
-            border-color: #0d6efd;
+            background-color: #3d1f0e;
+            border-color: #3d1f0e;
             transform: translateY(-2px);
         }
 
         .pagination .page-item.active .page-link {
-            background-color: #0d6efd;
-            border-color: #0d6efd;
+            background-color: #3d1f0e;
+            border-color: #3d1f0e;
             color: #fff;
-            box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+            box-shadow: 0 2px 8px rgba(61, 31, 14, 0.3);
         }
 
         .pagination .page-item.disabled .page-link {
-            color: #6c757d;
-            border-color: #dee2e6;
+            color: #7a5c4a;
+            border-color: #ddd0b8;
             cursor: not-allowed;
         }
 
@@ -117,7 +117,7 @@
     <!-- Statistics Cards -->
     <div class="row mb-4">
         <div class="col-md-3 col-sm-6 mb-3">
-            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #1d4ed8, #1e3a8a);">
+            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #3d1f0e, #6b3a25);">
                 <div class="d-flex justify-content-between align-items-center">
                     <div class="position-relative" style="z-index: 1;">
                         <div class="text-white-50">Total Buku</div>
@@ -129,7 +129,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6 mb-3">
-            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #059669, #047857);">
+            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #6f5b45, #8a755a);">
                 <div class="d-flex justify-content-between align-items-center">
                     <div class="position-relative" style="z-index: 1;">
                         <div class="text-white-50">Total Stok</div>
@@ -141,7 +141,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6 mb-3">
-            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #16a34a, #15803d);">
+            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #256b41, #2e7d4f);">
                 <div class="d-flex justify-content-between align-items-center">
                     <div class="position-relative" style="z-index: 1;">
                         <div class="text-white-50">Kondisi Baik</div>
@@ -153,7 +153,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6 mb-3">
-            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #dc2626, #b91c1c);">
+            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #8c3226, #a93e32);">
                 <div class="d-flex justify-content-between align-items-center">
                     <div class="position-relative" style="z-index: 1;">
                         <div class="text-white-50">Kondisi Rusak</div>

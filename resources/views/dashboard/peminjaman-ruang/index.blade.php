@@ -11,9 +11,9 @@
     .summary-value { font-size:1.75rem; font-weight:700; margin:.35rem 0; }
     .action-btn { padding:.35rem .75rem; font-size:.85rem; margin:0 .25rem; }
     .pagination { margin:0; flex-wrap:wrap; gap:.5rem; }
-    .pagination .page-link { border:1px solid #dee2e6; border-radius:6px; padding:.5rem .75rem; font-size:.9rem; color:#0d6efd; transition:all .2s ease; }
-    .pagination .page-link:hover { color:#fff; background-color:#0d6efd; border-color:#0d6efd; transform:translateY(-2px); }
-    .pagination .page-item.active .page-link { background-color:#0d6efd; border-color:#0d6efd; color:#fff; }
+    .pagination .page-link { border:1px solid #ddd0b8; border-radius:6px; padding:.5rem .75rem; font-size:.9rem; color:#6b3a25; transition:all .2s ease; }
+    .pagination .page-link:hover { color:#fff; background-color:#3d1f0e; border-color:#3d1f0e; transform:translateY(-2px); }
+    .pagination .page-item.active .page-link { background-color:#3d1f0e; border-color:#3d1f0e; color:#fff; }
     .pagination-wrapper { display:flex; justify-content:center; align-items:center; }
 </style>
 @endpush
@@ -37,7 +37,7 @@
     <!-- Stat Cards -->
     <div class="row mb-4 g-3">
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#1d4ed8,#1e3a8a)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#3d1f0e,#6b3a25)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Total Peminjaman</div>
@@ -49,7 +49,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#059669,#065f46)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#6f5b45,#8a755a)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Bulan Ini</div>
@@ -60,7 +60,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#d97706,#92400e)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#92400e,#b45309)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Minggu Ini</div>
@@ -71,7 +71,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#a07020,#c9973a)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Hari Ini</div>

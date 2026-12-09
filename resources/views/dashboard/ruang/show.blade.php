@@ -5,12 +5,12 @@
 
 @push('styles')
 <style>
-    .ruang-header { background:linear-gradient(135deg,#0891b2,#0e7490); color:white; padding:2rem; border-radius:12px; margin-bottom:2rem; }
-    .detail-section { background:white; border:1px solid #e5e7eb; border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; }
-    .detail-section h5 { font-weight:700; color:#1f2937; margin-bottom:1rem; padding-bottom:.75rem; border-bottom:2px solid #e5e7eb; }
+    .ruang-header { background:linear-gradient(135deg,#3d1f0e,#6b3a25); color:white; padding:2rem; border-radius:12px; margin-bottom:2rem; }
+    .detail-section { background:white; border:1px solid #ddd0b8; border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; }
+    .detail-section h5 { font-weight:700; color:#2c1810; margin-bottom:1rem; padding-bottom:.75rem; border-bottom:2px solid #ddd0b8; }
     .detail-row { display:grid; grid-template-columns:160px 1fr; gap:1rem; margin-bottom:1rem; }
-    .detail-label { font-weight:600; color:#6b7280; font-size:.95rem; }
-    .detail-value { color:#1f2937; font-size:.95rem; }
+    .detail-label { font-weight:600; color:#7a5c4a; font-size:.95rem; }
+    .detail-value { color:#2c1810; font-size:.95rem; }
     .status-badge { font-size:.78rem; padding:.3em .7em; border-radius:20px; }
 </style>
 @endpush

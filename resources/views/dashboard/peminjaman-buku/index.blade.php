@@ -27,7 +27,7 @@
     <!-- Stat Cards -->
     <div class="row mb-4 g-3">
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#059669,#065f46)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#3d1f0e,#6b3a25)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Total</div>
@@ -38,7 +38,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#d97706,#92400e)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#92400e,#b45309)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Sedang Dipinjam</div>
@@ -49,7 +49,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#2563eb,#1e40af)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#256b41,#2e7d4f)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Sudah Kembali</div>
@@ -60,7 +60,7 @@
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#7c3aed,#5b21b6)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#6f5b45,#8a755a)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Bulan Ini</div>

@@ -29,12 +29,12 @@
     .action-btn { padding: 0.35rem 0.75rem; font-size: 0.85rem; margin: 0 0.25rem; }
     .pagination { margin: 0; flex-wrap: wrap; gap: 0.5rem; }
     .pagination .page-link {
-        border: 1px solid #dee2e6; border-radius: 6px;
+        border: 1px solid #ddd0b8; border-radius: 6px;
         padding: 0.5rem 0.75rem; font-size: 0.9rem;
-        color: #0d6efd; transition: all 0.2s ease;
+        color: #6b3a25; transition: all 0.2s ease;
     }
-    .pagination .page-link:hover { color: #fff; background-color: #0d6efd; border-color: #0d6efd; transform: translateY(-2px); }
-    .pagination .page-item.active .page-link { background-color: #0d6efd; border-color: #0d6efd; color: #fff; }
+    .pagination .page-link:hover { color: #fff; background-color: #3d1f0e; border-color: #3d1f0e; transform: translateY(-2px); }
+    .pagination .page-item.active .page-link { background-color: #3d1f0e; border-color: #3d1f0e; color: #fff; }
     .pagination-wrapper { display: flex; justify-content: center; align-items: center; }
 </style>
 @endpush
@@ -55,7 +55,7 @@
     <!-- Stat Card -->
     <div class="row mb-4">
         <div class="col-md-4 col-sm-6">
-            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #7c3aed, #5b21b6);">
+            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #3d1f0e, #6b3a25);">
                 <div class="d-flex justify-content-between align-items-center">
                     <div class="position-relative" style="z-index:1">
                         <div class="text-white-50">Total Peminjam</div>

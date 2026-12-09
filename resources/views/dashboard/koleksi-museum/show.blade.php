@@ -5,12 +5,12 @@
 
 @push('styles')
 <style>
-    .koleksi-header { background:linear-gradient(135deg,#d97706,#92400e); color:white; padding:2rem; border-radius:12px; margin-bottom:2rem; }
-    .detail-section { background:white; border:1px solid #e5e7eb; border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; }
-    .detail-section h5 { font-weight:700; color:#1f2937; margin-bottom:1rem; padding-bottom:.75rem; border-bottom:2px solid #e5e7eb; }
+    .koleksi-header { background:linear-gradient(135deg,#92400e,#b45309); color:white; padding:2rem; border-radius:12px; margin-bottom:2rem; }
+    .detail-section { background:white; border:1px solid #ddd0b8; border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; }
+    .detail-section h5 { font-weight:700; color:#2c1810; margin-bottom:1rem; padding-bottom:.75rem; border-bottom:2px solid #ddd0b8; }
     .detail-row { display:grid; grid-template-columns:160px 1fr; gap:1rem; margin-bottom:1rem; }
-    .detail-label { font-weight:600; color:#6b7280; font-size:.95rem; }
-    .detail-value { color:#1f2937; font-size:.95rem; }
+    .detail-label { font-weight:600; color:#7a5c4a; font-size:.95rem; }
+    .detail-value { color:#2c1810; font-size:.95rem; }
 </style>
 @endpush
 
@@ -122,7 +122,7 @@
             @endif
 
             <div class="detail-section">
-                <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom:2px solid #e5e7eb">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2" style="border-bottom:2px solid #ddd0b8">
                     <h5 class="mb-0 pb-0" style="border-bottom:none"><i class="fas fa-tools text-info me-2"></i>Riwayat Perawatan</h5>
                     <a href="{{ route('perawatan-koleksi.create', ['koleksi_museum_id' => $koleksiMuseum->id]) }}" class="btn btn-sm btn-success">
                         <i class="fas fa-plus me-1"></i>Tambah Perawatan

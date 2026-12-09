@@ -29,7 +29,7 @@
     <!-- Stat Card -->
     <div class="row mb-4">
         <div class="col-md-4 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#0891b2,#0e7490)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#3d1f0e,#6b3a25)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Total Ruang</div>

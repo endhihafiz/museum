@@ -116,7 +116,7 @@
     @if ($statistikPerKategori && $statistikPerKategori->count() > 0)
         <div class="row g-4 mb-4">
             <div class="col-md-3 col-sm-6">
-                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #3b82f6, #1e40af);">
+                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #3d1f0e, #6b3a25);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Total Institusi</div>
@@ -128,7 +128,7 @@
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
-                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #10b981, #047857);">
+                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #a07020, #c9973a);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Total Kunjungan</div>
@@ -140,7 +140,7 @@
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
-                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">
+                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #6f5b45, #8a755a);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Total Kunjungan</div>
@@ -152,7 +152,7 @@
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
-                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #92400e, #b45309);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Kategori</div>
