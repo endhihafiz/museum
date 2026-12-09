@@ -388,33 +388,6 @@
             </div>
     @endauth
 
-    <!-- Delete Confirmation Modal -->
-    <div class="modal fade" id="deleteModal" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header border-0 bg-danger bg-opacity-10">
-                    <h5 class="modal-title fw-bold text-danger">
-                        <i class="fas fa-exclamation-triangle me-2"></i>Konfirmasi Hapus
-                    </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p class="mb-2">Apakah Anda yakin ingin menghapus data kunjungan pada tanggal:</p>
-                    <p class="fw-bold text-danger fs-5" id="deleteTanggal"></p>
-                    <p class="text-muted small mb-0">Tindakan ini tidak dapat dibatalkan.</p>
-                </div>
-                <div class="modal-footer border-0">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                        <i class="fas fa-times me-1"></i>Batal
-                    </button>
-                    <button type="button" class="btn btn-danger" onclick="confirmDelete()">
-                        <i class="fas fa-trash me-1"></i>Hapus
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
     @include('components.kunjungan-modal')
     @include('components.detail-category-modal')
 

@@ -1,7 +1,5 @@
 // Riwayat Kunjungan - JavaScript
 
-let deleteId = null;
-
 // Initialize Bootstrap tooltips
 document.addEventListener("DOMContentLoaded", function () {
     const tooltipTriggerList = [].slice.call(
@@ -48,64 +46,7 @@ function resetPeminjamanFilter() {
     window.location.search = params.toString();
 }
 
-// Delete Functions
-function openDeleteModal(id, tanggal) {
-    deleteId = id;
-    document.getElementById("deleteTanggal").textContent = tanggal;
-    const modal = new bootstrap.Modal(document.getElementById("deleteModal"));
-    modal.show();
-}
 
-async function confirmDelete() {
-    if (!deleteId) return;
-
-    try {
-        const form = document.createElement("form");
-        form.method = "POST";
-        form.action = `/kunjungan/${deleteId}`;
-
-        const csrfInput = document.createElement("input");
-        csrfInput.type = "hidden";
-        csrfInput.name = "_token";
-        csrfInput.value = document.querySelector(
-            'meta[name="csrf-token"]',
-        ).content;
-
-        const methodInput = document.createElement("input");
-        methodInput.type = "hidden";
-        methodInput.name = "_method";
-        methodInput.value = "DELETE";
-
-        form.appendChild(csrfInput);
-        form.appendChild(methodInput);
-        document.body.appendChild(form);
-
-        // Hide modal before submitting to prevent dark screen
-        const modalEl = document.getElementById("deleteModal");
-        if (modalEl) {
-            const modal = bootstrap.Modal.getInstance(modalEl);
-            if (modal) modal.hide();
-        }
-
-        // Add loading state to button
-        const btnDelete = modalEl?.querySelector('.btn-danger');
-        if (btnDelete) {
-            btnDelete.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>Menghapus...';
-            btnDelete.disabled = true;
-        }
-
-        const row = document.getElementById(`row-${deleteId}`);
-        if (row) {
-            row.classList.add("flash-delete");
-            setTimeout(() => form.submit(), 300);
-        } else {
-            form.submit();
-        }
-    } catch (error) {
-        console.error("Delete error:", error);
-        alert("Terjadi kesalahan saat menghapus data");
-    }
-}
 
 // Search Table
 function searchTable() {
