@@ -28,7 +28,7 @@
             <a class="nav-link {{ $tab === $kunciTab ? 'active' : '' }}" href="{{ route($route) }}?{{ http_build_query(array_merge($paramTab, ['tab' => $kunciTab])) }}">
                 <i class="{{ $infoTab['ikon'] }} me-1"></i>{{ $infoTab['label'] }}
                 @if ($kunciTab === 'aktif' && $jumlahTerlambat > 0)
-                    <span class="badge bg-danger ms-1">{{ $jumlahTerlambat }} terlambat</span>
+                    <span class="badge badge-tema-bahaya ms-1">{{ $jumlahTerlambat }} terlambat</span>
                 @endif
             </a>
         </li>

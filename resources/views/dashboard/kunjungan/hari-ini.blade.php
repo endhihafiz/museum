@@ -100,7 +100,7 @@
                                         type="gratis" />
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge bg-primary rounded-pill fs-6 px-3 py-2"
+                                    <span class="badge badge-tema-cokelat rounded-pill fs-6 px-3 py-2"
                                         id="data-total">{{ $data->total }}</span>
                                 </td>
                                 @auth

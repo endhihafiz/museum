@@ -80,7 +80,7 @@
                 <div class="detail-row">
                     <div class="detail-label">Status</div>
                     <div class="detail-value">
-                        <span class="badge bg-{{ $peminjamanBuku->status=='dikembalikan'?'success':'warning text-dark' }} fs-6 px-3 py-2">
+                        <span class="badge {{ $peminjamanBuku->status=='dikembalikan' ? 'badge-tema-positif' : 'badge-tema-peringatan' }} fs-6 px-3 py-2">
                             {{ $peminjamanBuku->status=='dikembalikan' ? 'Sudah Dikembalikan' : 'Sedang Dipinjam' }}
                         </span>
                     </div>

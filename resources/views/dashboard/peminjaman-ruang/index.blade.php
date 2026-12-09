@@ -145,14 +145,14 @@
                                     </td>
                                     <td>
                                         @if($item->ruang)
-                                            <span class="badge bg-info text-dark">{{ $item->ruang->nama_ruang }}</span>
+                                            <span class="badge badge-tema-netral">{{ $item->ruang->nama_ruang }}</span>
                                         @else
                                             <span class="text-muted">-</span>
                                         @endif
                                     </td>
                                     <td>{{ Str::limit($item->dasar_peminjaman, 50) ?? '-' }}</td>
                                     <td>
-                                        <span class="badge bg-{{ $item->status=='dikembalikan'?'success':'warning text-dark' }}">
+                                        <span class="badge {{ $item->status=='dikembalikan' ? 'badge-tema-positif' : 'badge-tema-peringatan' }}">
                                             {{ ucfirst($item->status) }}
                                         </span>
                                         @if($item->tanggal_kembali_aktual)

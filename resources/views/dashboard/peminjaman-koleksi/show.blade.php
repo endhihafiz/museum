@@ -64,7 +64,7 @@
                     <div class="detail-value">
                         @if($peminjamanKoleksi->koleksi_museum_id)
                             <a href="{{ route('koleksi-museum.show', $peminjamanKoleksi->koleksi_museum_id) }}" class="text-decoration-none">
-                                <span class="badge bg-info text-dark fs-6">{{ $peminjamanKoleksi->koleksiMuseum?->nama_koleksi }}</span>
+                                <span class="badge badge-tema-netral fs-6">{{ $peminjamanKoleksi->koleksiMuseum?->nama_koleksi }}</span>
                             </a>
                             @if($peminjamanKoleksi->koleksiMuseum?->kategori)
                                 <small class="text-muted ms-2">{{ $peminjamanKoleksi->koleksiMuseum->kategori->nama }}</small>
@@ -96,7 +96,7 @@
                 <div class="detail-row">
                     <div class="detail-label">Status</div>
                     <div class="detail-value">
-                        <span class="badge bg-{{ $peminjamanKoleksi->status=='dikembalikan'?'success':'warning text-dark' }} fs-6 px-3 py-2">
+                        <span class="badge {{ $peminjamanKoleksi->status=='dikembalikan' ? 'badge-tema-positif' : 'badge-tema-peringatan' }} fs-6 px-3 py-2">
                             {{ ucfirst($peminjamanKoleksi->status) }}
                         </span>
                     </div>

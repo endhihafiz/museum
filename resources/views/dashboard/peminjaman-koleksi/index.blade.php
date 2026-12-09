@@ -67,7 +67,7 @@
                                     <td>{{ $peminjaman->tanggal_peminjaman?->format('d M Y') }}</td>
                                     <td>
                                         @if($peminjaman->tanggal_kembali)
-                                            <span class="badge bg-success">
+                                            <span class="badge badge-tema-netral">
                                                 {{ $peminjaman->tanggal_kembali->format('d M Y') }}
                                             </span>
                                         @else

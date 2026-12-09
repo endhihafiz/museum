@@ -162,12 +162,12 @@
             <x-periode-chips :base-url="url('/kunjungan/riwayat')" :semua-url="$semuaUrl" :query="$queryTambahan" :mulai="$aktifMulai" :sampai="$aktifSampai" :semua="$modeSemua">
                 <x-slot:badge>
                     @if ($modeSemua)
-                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto">
+                        <span class="badge badge-tema-netral px-3 py-2 ms-auto">
                             <i class="fas fa-calendar-alt me-1"></i>
                             Periode: Semua Data
                         </span>
                     @elseif ($aktifMulai && $aktifSampai)
-                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 ms-auto">
+                        <span class="badge badge-tema-netral px-3 py-2 ms-auto">
                             <i class="fas fa-calendar-alt me-1"></i>
                             Periode: {{ \Carbon\Carbon::parse($aktifMulai)->locale('id')->translatedFormat('j F Y') }}
                             - {{ \Carbon\Carbon::parse($aktifSampai)->locale('id')->translatedFormat('j F Y') }}
@@ -278,7 +278,7 @@
                                         type="gratis" />
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge bg-primary rounded-pill fs-6 px-3 py-2"
+                                    <span class="badge badge-tema-cokelat rounded-pill fs-6 px-3 py-2"
                                         id="data-total">{{ $item->total }}</span>
                                 </td>
                                     <td class="text-center">

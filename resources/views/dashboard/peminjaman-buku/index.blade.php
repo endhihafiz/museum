@@ -135,7 +135,7 @@
                                     <x-badge-terlambat :hari="$peminjaman->hariTerlambat()" />
                                 </td>
                                 <td>
-                                    <span class="badge bg-{{ $peminjaman->status=='dikembalikan'?'success':'warning text-dark' }}">
+                                    <span class="badge {{ $peminjaman->status=='dikembalikan' ? 'badge-tema-positif' : 'badge-tema-peringatan' }}">
                                         {{ $peminjaman->status=='dikembalikan' ? 'Dikembalikan' : 'Dipinjam' }}
                                     </span>
                                 </td>

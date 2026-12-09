@@ -19,7 +19,7 @@
                         </div>
                         <div>
                             <i class="fas fa-users me-2"></i>
-                            <strong>Total:</strong> <span id="detail-total" class="badge bg-primary fs-6 ms-2">0</span>
+                            <strong>Total:</strong> <span id="detail-total" class="badge badge-tema-cokelat fs-6 ms-2">0</span>
                         </div>
                     </div>
                 </div>
@@ -248,7 +248,7 @@
                         ${detail.institusi}
                     </td>
                     <td class="text-center">
-                        <span class="badge bg-success rounded-pill fs-6 px-3 py-2">${detail.jumlah}</span>
+                        <span class="badge badge-tema-positif rounded-pill fs-6 px-3 py-2">${detail.jumlah}</span>
                     </td>
                     <td>
                         <small class="text-muted">

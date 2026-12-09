@@ -43,7 +43,7 @@
         }
 
         .kategori-header {
-            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+            background: linear-gradient(135deg, var(--museum-brown), var(--museum-brown-mid));
             color: white;
             padding: 1rem;
             font-weight: 600;
@@ -174,7 +174,7 @@
                             <i class="fas fa-layer-group me-2"></i>{{ $kategori === 'paud' ? 'PA, RA, KB /Paud' : strtoupper($kategori) }}
                         </div>
                         <div class="d-flex gap-2 align-items-center">
-                            <span class="badge bg-white text-primary">
+                            <span class="badge badge-tema-putih">
                                 <i class="fas fa-calendar-alt me-1"></i>
                                 @if ($semuaPeriode ?? false)
                                     Periode: Semua Data
@@ -185,7 +185,7 @@
                                     {{ \Carbon\Carbon::parse($endDate)->locale('id')->translatedFormat('j F Y') }}
                                 @endif
                             </span>
-                            <span class="badge bg-white text-primary">{{ $items->count() }}
+                            <span class="badge badge-tema-putih">{{ $items->count() }}
                                 {{ $kategori === 'wna' ? 'negara' : 'institusi' }}</span>
                         </div>
                     </div>
@@ -205,15 +205,15 @@
                             @foreach ($items as $index => $item)
                                 <tr style="cursor:pointer" onclick="openDetailModal('{{ $kategori }}', '{{ htmlspecialchars($item->institusi, ENT_QUOTES) }}')">
                                     <td>
-                                        <span class="badge bg-primary bg-opacity-75">{{ $index + 1 }}</span>
+                                        <span class="badge badge-tema-cokelat">{{ $index + 1 }}</span>
                                     </td>
                                     <td>{{ $item->institusi }}</td>
                                     <td class="text-center">
-                                        <span class="badge bg-info bg-opacity-75">{{ $item->total_kunjungan ?? 0 }}</span>
+                                        <span class="badge badge-tema-netral">{{ $item->total_kunjungan ?? 0 }}</span>
                                     </td>
                                     <td class="text-center">
                                         <span
-                                            class="badge bg-success bg-opacity-75">{{ $item->frekuensi_kunjungan ?? 0 }}x</span>
+                                            class="badge badge-tema-positif">{{ $item->frekuensi_kunjungan ?? 0 }}x</span>
                                     </td>
                                     <td class="text-center">
                                         <small
@@ -327,9 +327,9 @@
 
                         html += `
                             <tr>
-                                <td><span class="badge bg-primary bg-opacity-75">${index + 1}</span></td>
+                                <td><span class="badge badge-tema-cokelat">${index + 1}</span></td>
                                 <td class="fw-medium">${dateStr}</td>
-                                <td class="text-center"><span class="badge bg-info text-dark bg-opacity-50 fs-6 px-3 py-2">${row.jumlah}</span></td>
+                                <td class="text-center"><span class="badge badge-tema-netral fs-6 px-3 py-2">${row.jumlah}</span></td>
                             </tr>
                         `;
                     });

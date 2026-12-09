@@ -63,7 +63,7 @@
                     <div class="detail-value">
                         @if($peminjamanRuang->ruang_id)
                             <a href="{{ route('ruang.show', $peminjamanRuang->ruang_id) }}" class="text-decoration-none">
-                                <span class="badge bg-info text-dark fs-6">{{ $peminjamanRuang->ruang?->nama_ruang }}</span>
+                                <span class="badge badge-tema-netral fs-6">{{ $peminjamanRuang->ruang?->nama_ruang }}</span>
                             </a>
                             @if($peminjamanRuang->ruang?->lokasi)
                                 <small class="text-muted ms-2">{{ $peminjamanRuang->ruang->lokasi }}</small>
@@ -91,7 +91,7 @@
                 <div class="detail-row">
                     <div class="detail-label">Status</div>
                     <div class="detail-value">
-                        <span class="badge bg-{{ $peminjamanRuang->status=='dikembalikan'?'success':'warning text-dark' }} fs-6 px-3 py-2">
+                        <span class="badge {{ $peminjamanRuang->status=='dikembalikan' ? 'badge-tema-positif' : 'badge-tema-peringatan' }} fs-6 px-3 py-2">
                             {{ ucfirst($peminjamanRuang->status) }}
                         </span>
                     </div>

@@ -78,7 +78,7 @@
                             <tr>
                                 <td>{{ $pr->ruang?->nama_ruang ?? '-' }}</td>
                                 <td>{{ $pr->tanggal_pinjam?->format('d M Y') ?? '-' }}</td>
-                                <td><span class="badge bg-{{ $pr->status == 'dikembalikan' ? 'success' : 'warning text-dark' }}">{{ ucfirst($pr->status) }}</span></td>
+                                <td><span class="badge {{ $pr->status == 'dikembalikan' ? 'badge-tema-positif' : 'badge-tema-peringatan' }}">{{ ucfirst($pr->status) }}</span></td>
                             </tr>
                             @endforeach
                         </tbody>
@@ -105,7 +105,7 @@
                             <tr>
                                 <td>{{ $pb->koleksiBuku?->judul ?? '-' }}</td>
                                 <td>{{ $pb->tanggal_pinjam?->format('d M Y') ?? '-' }}</td>
-                                <td><span class="badge bg-{{ $pb->status == 'dikembalikan' ? 'success' : 'warning text-dark' }}">{{ ucfirst($pb->status) }}</span></td>
+                                <td><span class="badge {{ $pb->status == 'dikembalikan' ? 'badge-tema-positif' : 'badge-tema-peringatan' }}">{{ ucfirst($pb->status) }}</span></td>
                             </tr>
                             @endforeach
                         </tbody>

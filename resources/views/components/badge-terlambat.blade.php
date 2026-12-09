@@ -14,8 +14,8 @@
 
 @if ($hari > 0)
     @if ($inline)
-        <span class="badge bg-danger ms-2">Terlambat {{ $hari }} hari</span>
+        <span class="badge badge-tema-bahaya ms-2">Terlambat {{ $hari }} hari</span>
     @else
-        <div><span class="badge bg-danger">Terlambat {{ $hari }} hari</span></div>
+        <div><span class="badge badge-tema-bahaya">Terlambat {{ $hari }} hari</span></div>
     @endif
 @endif
