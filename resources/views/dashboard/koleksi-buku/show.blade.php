@@ -155,7 +155,7 @@
                 <div class="detail-row">
                     <div class="detail-label">Kategori</div>
                     <div class="detail-value">
-                        <span class="badge bg-info">{{ $koleksiBuku->kategori?->nama ?? '-' }}</span>
+                        <span class="badge badge-tema-netral">{{ $koleksiBuku->kategori?->nama ?? '-' }}</span>
                     </div>
                 </div>
 
@@ -174,7 +174,7 @@
                 <div class="detail-row">
                     <div class="detail-label">Stok Tersedia</div>
                     <div class="detail-value">
-                        <span class="badge bg-secondary badge-stok">{{ $koleksiBuku->stok }} Eksemplar</span>
+                        <span class="badge badge-tema-abu badge-stok">{{ $koleksiBuku->stok }} Eksemplar</span>
                     </div>
                 </div>
 
@@ -182,15 +182,15 @@
                     <div class="detail-label">Kondisi</div>
                     <div class="detail-value">
                         @if ($koleksiBuku->kondisi == 'Baik')
-                            <span class="badge bg-success badge-stok">
+                            <span class="badge badge-tema-positif badge-stok">
                                 <i class="fas fa-check-circle me-1"></i>Baik
                             </span>
                         @elseif($koleksiBuku->kondisi == 'Cukup')
-                            <span class="badge bg-warning badge-stok">
+                            <span class="badge badge-tema-peringatan badge-stok">
                                 <i class="fas fa-exclamation-circle me-1"></i>Cukup
                             </span>
                         @else
-                            <span class="badge bg-danger badge-stok">
+                            <span class="badge badge-tema-bahaya badge-stok">
                                 <i class="fas fa-times-circle me-1"></i>Rusak
                             </span>
                         @endif

@@ -95,7 +95,7 @@
                                 </td>
                                 <td>
                                     @if($ruang->kapasitas)
-                                        <span class="badge bg-info text-dark">{{ number_format($ruang->kapasitas) }} orang</span>
+                                        <span class="badge badge-tema-netral">{{ number_format($ruang->kapasitas) }} orang</span>
                                     @else
                                         <span class="text-muted">-</span>
                                     @endif
@@ -103,7 +103,7 @@
                                 <td><small class="text-muted">{{ $ruang->lokasi ?? '-' }}</small></td>
                                 <td>
                                     @php $statusRuang = $ruang->statusSaatIni(); @endphp
-                                    <span class="badge bg-{{ $statusRuang['warna'] }}{{ $statusRuang['warna'] === 'warning' ? ' text-dark' : '' }} status-badge">{{ $statusRuang['label'] }}</span>
+                                    <span class="badge {{ $statusRuang['kelas'] }} status-badge">{{ $statusRuang['label'] }}</span>
                                 </td>
                                 <td class="pe-4 text-center" onclick="event.stopPropagation()">
                                     <div class="d-flex justify-content-center gap-1">

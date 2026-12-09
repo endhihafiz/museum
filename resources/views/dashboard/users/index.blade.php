@@ -37,16 +37,16 @@
                                 <td>{{ $user->email }}</td>
                                 <td>
                                     @if($user->isAdmin())
-                                        <span class="badge bg-primary">Admin</span>
+                                        <span class="badge badge-tema-cokelat">Admin</span>
                                     @else
-                                        <span class="badge bg-secondary">Petugas</span>
+                                        <span class="badge badge-tema-abu">Petugas</span>
                                     @endif
                                 </td>
                                 <td>
                                     @if($user->is_active)
-                                        <span class="badge bg-success">Aktif</span>
+                                        <span class="badge badge-tema-positif">Aktif</span>
                                     @else
-                                        <span class="badge bg-danger">Nonaktif</span>
+                                        <span class="badge badge-tema-bahaya">Nonaktif</span>
                                     @endif
                                 </td>
                                 <td>{{ $user->created_at?->format('d M Y') }}</td>

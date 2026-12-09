@@ -164,13 +164,13 @@
                                 <td>
                                     @php
                                         $statusColor = match($koleksi->status) {
-                                            'dipamerkan' => 'success',
-                                            'dipinjam'   => 'danger',
-                                            'disimpan'   => 'secondary',
-                                            default      => 'secondary',
+                                            'dipamerkan' => 'badge-tema-positif',
+                                            'dipinjam'   => 'badge-tema-peringatan',
+                                            'disimpan'   => 'badge-tema-abu',
+                                            default      => 'badge-tema-abu',
                                         };
                                     @endphp
-                                    <span class="badge bg-{{ $statusColor }} status-badge">{{ ucfirst($koleksi->status) }}</span>
+                                    <span class="badge {{ $statusColor }} status-badge">{{ ucfirst($koleksi->status) }}</span>
                                 </td>
                                 <td class="pe-4 text-center" onclick="event.stopPropagation()">
                                     <div class="d-flex justify-content-center gap-1">

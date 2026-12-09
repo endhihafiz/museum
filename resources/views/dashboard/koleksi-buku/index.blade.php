@@ -268,18 +268,18 @@
                                     <td>{{ $buku->penerbit }}</td>
                                     <td>{{ $buku->tahun_terbit }}</td>
                                     <td>
-                                        <span class="badge bg-info">{{ $buku->kategori?->nama ?? '-' }}</span>
+                                        <span class="badge badge-tema-netral">{{ $buku->kategori?->nama ?? '-' }}</span>
                                     </td>
                                     <td>
-                                        <span class="badge bg-secondary">{{ $buku->stok }}</span>
+                                        <span class="badge badge-tema-abu">{{ $buku->stok }}</span>
                                     </td>
                                     <td>
                                         @if ($buku->kondisi == 'Baik')
-                                            <span class="badge bg-success badge-kondisi">Baik</span>
+                                            <span class="badge badge-tema-positif badge-kondisi">Baik</span>
                                         @elseif($buku->kondisi == 'Cukup')
-                                            <span class="badge bg-warning badge-kondisi">Cukup</span>
+                                            <span class="badge badge-tema-peringatan badge-kondisi">Cukup</span>
                                         @else
-                                            <span class="badge bg-danger badge-kondisi">Rusak</span>
+                                            <span class="badge badge-tema-bahaya badge-kondisi">Rusak</span>
                                         @endif
                                     </td>
                                     <td class="pe-4" onclick="event.stopPropagation();">

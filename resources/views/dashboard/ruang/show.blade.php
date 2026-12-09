@@ -58,7 +58,7 @@
                     <div class="detail-label">Status</div>
                     <div class="detail-value">
                         @php $statusRuang = $ruang->statusSaatIni(); @endphp
-                        <span class="badge bg-{{ $statusRuang['warna'] }}{{ $statusRuang['warna'] === 'warning' ? ' text-dark' : '' }} status-badge">{{ $statusRuang['label'] }}</span>
+                        <span class="badge {{ $statusRuang['kelas'] }} status-badge">{{ $statusRuang['label'] }}</span>
                     </div>
                 </div>
             </div>
@@ -82,7 +82,7 @@
                                 <td>{{ $pr->peminjam?->nama ?? $pr->nama_peminjam ?? '-' }}</td>
                                 <td>{{ $pr->tanggal_pinjam?->format('d M Y') ?? '-' }}</td>
                                 <td>{{ $pr->tanggal_kembali?->format('d M Y') ?? '-' }}</td>
-                                <td><span class="badge bg-{{ $pr->status=='dikembalikan'?'success':'warning text-dark' }}">{{ ucfirst($pr->status) }}</span></td>
+                                <td><span class="badge {{ $pr->status=='dikembalikan' ? 'badge-tema-positif' : 'badge-tema-peringatan' }}">{{ ucfirst($pr->status) }}</span></td>
                             </tr>
                             @endforeach
                         </tbody>

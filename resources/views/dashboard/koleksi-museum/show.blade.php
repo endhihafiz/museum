@@ -81,8 +81,8 @@
                 <div class="detail-row">
                     <div class="detail-label">Status</div>
                     <div class="detail-value">
-                        @php $sc = match($koleksiMuseum->status){ 'dipamerkan'=>'success','dipinjam'=>'danger','disimpan'=>'secondary',default=>'secondary'}; @endphp
-                        <span class="badge bg-{{ $sc }}">{{ ucfirst($koleksiMuseum->status) }}</span>
+                        @php $sc = match($koleksiMuseum->status){ 'dipamerkan'=>'badge-tema-positif','dipinjam'=>'badge-tema-peringatan','disimpan'=>'badge-tema-abu',default=>'badge-tema-abu'}; @endphp
+                        <span class="badge {{ $sc }}">{{ ucfirst($koleksiMuseum->status) }}</span>
                     </div>
                 </div>
                 @if($koleksiMuseum->deskripsi)
@@ -112,7 +112,7 @@
                                 <td>{{ $p->peminjam?->nama ?? $p->peminjam ?? '-' }}</td>
                                 <td>{{ $p->tanggal_peminjaman?->format('d M Y') }}</td>
                                 <td>{{ $p->tanggal_kembali?->format('d M Y') ?? '-' }}</td>
-                                <td><span class="badge bg-{{ $p->status=='dikembalikan'?'success':'warning text-dark' }}">{{ ucfirst($p->status) }}</span></td>
+                                <td><span class="badge {{ $p->status=='dikembalikan' ? 'badge-tema-positif' : 'badge-tema-peringatan' }}">{{ ucfirst($p->status) }}</span></td>
                             </tr>
                             @endforeach
                         </tbody>

@@ -43,7 +43,7 @@
                             <tr>
                                 <td class="ps-4">{{ ($kategoris->currentPage()-1)*$kategoris->perPage()+$loop->iteration }}</td>
                                 <td><strong>{{ $kategori->nama }}</strong></td>
-                                <td><span class="badge bg-info">{{ $kategori->koleksi_bukus_count }}</span></td>
+                                <td><span class="badge badge-tema-netral">{{ $kategori->koleksi_bukus_count }}</span></td>
                                 <td class="pe-4 text-center">
                                     <div class="d-flex justify-content-center gap-1">
                                         <a href="{{ route('kategori-buku.edit', $kategori) }}" class="btn btn-sm btn-warning" title="Edit"><i class="fas fa-edit"></i></a>

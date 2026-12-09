@@ -1080,3 +1080,23 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
 }
 
 .date-hero-total-sub { font-size: .78rem; color: var(--museum-text-muted); }
+
+/* ===================================================
+   LENCANA TEMA (BADGE) — palet warna lencana terpusat.
+   Semua lencana di tabel/halaman memakai kelas ini,
+   jadi ganti warna cukup dari sini saja.
+   =================================================== */
+/* Netral/informatif: krem lembut, teks cokelat tua (kategori, nama, label) */
+.badge-tema-netral     { background-color: var(--museum-gold-pale); color: var(--museum-brown); }
+/* Cokelat pekat, teks krem keemasan (peran Admin, nomor urut, total) */
+.badge-tema-cokelat    { background-color: var(--museum-brown); color: var(--museum-gold-pale); }
+/* Positif: hijau tua membumi (Baik, Dikembalikan, Tersedia, Aktif) */
+.badge-tema-positif    { background-color: #2e7d4f; color: #fff; }
+/* Peringatan: amber hangat lembut, teks cokelat (Cukup, Dipinjam, Diubah) */
+.badge-tema-peringatan { background-color: #f2d57e; color: var(--museum-brown); }
+/* Bahaya: merah bata lembut (Rusak, Terlambat, Dihapus, Nonaktif) */
+.badge-tema-bahaya     { background-color: #a93e32; color: #fff; }
+/* Abu hangat kecokelatan (jumlah stok, Petugas, Disimpan, Nonaktif ruang) */
+.badge-tema-abu        { background-color: #e7ddcb; color: #6f5b45; }
+/* Putih di atas header berwarna (lencana pada header kategori statistik) */
+.badge-tema-putih      { background-color: #fff; color: var(--museum-brown); }

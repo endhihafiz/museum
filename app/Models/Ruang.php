@@ -49,21 +49,21 @@ class Ruang extends Model
      * withExists('peminjamanAktifHariIni as sedang_dipinjam') pada query;
      * tanpa itu, method ini menjalankan query exists() sendiri.
      *
-     * @return array{kode: string, label: string, warna: string}
+     * @return array{kode: string, label: string, kelas: string}
      */
     public function statusSaatIni(): array
     {
         if (! $this->aktif) {
-            return ['kode' => 'nonaktif', 'label' => 'Nonaktif', 'warna' => 'secondary'];
+            return ['kode' => 'nonaktif', 'label' => 'Nonaktif', 'kelas' => 'badge-tema-abu'];
         }
 
         $sedangDipinjam = $this->getAttribute('sedang_dipinjam_exists')
             ?? $this->peminjamanAktifHariIni()->exists();
 
         if ($sedangDipinjam) {
-            return ['kode' => 'dipinjam', 'label' => 'Sedang Dipinjam', 'warna' => 'warning'];
+            return ['kode' => 'dipinjam', 'label' => 'Sedang Dipinjam', 'kelas' => 'badge-tema-peringatan'];
         }
 
-        return ['kode' => 'tersedia', 'label' => 'Tersedia', 'warna' => 'success'];
+        return ['kode' => 'tersedia', 'label' => 'Tersedia', 'kelas' => 'badge-tema-positif'];
     }
 }

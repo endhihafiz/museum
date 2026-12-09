@@ -30,13 +30,13 @@
                                 <td>{{ $log->user?->name ?? '-' }}</td>
                                 <td>
                                     @if($log->aksi === 'dibuat')
-                                        <span class="badge bg-success">Dibuat</span>
+                                        <span class="badge badge-tema-positif">Dibuat</span>
                                     @elseif($log->aksi === 'diubah')
-                                        <span class="badge bg-warning text-dark">Diubah</span>
+                                        <span class="badge badge-tema-peringatan">Diubah</span>
                                     @elseif($log->aksi === 'dihapus')
-                                        <span class="badge bg-danger">Dihapus</span>
+                                        <span class="badge badge-tema-bahaya">Dihapus</span>
                                     @else
-                                        <span class="badge bg-secondary">{{ ucfirst($log->aksi) }}</span>
+                                        <span class="badge badge-tema-abu">{{ ucfirst($log->aksi) }}</span>
                                     @endif
                                 </td>
                                 <td class="pe-4">{{ $log->deskripsi }}</td>
