@@ -6,13 +6,12 @@
 @section('content')
 <div class="row justify-content-center">
     <div class="col-md-8">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <h2 class="fw-bold mb-2 page-title"><i class="fas fa-plus-circle page-title-icon"></i>Tambah Perawatan Koleksi</h2>
-                <p class="text-muted mb-0">Catat perawatan / konservasi yang dilakukan pada koleksi museum</p>
-            </div>
-            <a href="{{ route('perawatan-koleksi.index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left me-2"></i>Kembali</a>
-        </div>
+        <x-page-header layout="flex" icon="fa-plus-circle" title="Tambah Perawatan Koleksi">
+            Catat perawatan / konservasi yang dilakukan pada koleksi museum
+            <x-slot:actions>
+                <a href="{{ route('perawatan-koleksi.index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left me-2"></i>Kembali</a>
+            </x-slot:actions>
+        </x-page-header>
         <div class="card border-0 shadow-sm">
             <div class="card-body p-4">
                 <form action="{{ route('perawatan-koleksi.store') }}" method="POST">

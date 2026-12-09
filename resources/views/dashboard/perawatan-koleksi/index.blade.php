@@ -4,17 +4,14 @@
 @section('breadcrumb', 'Perawatan Koleksi')
 
 @section('content')
-    <div class="row mb-4 align-items-center">
-        <div class="col-md-6">
-            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-tools page-title-icon"></i>Perawatan Koleksi</h2>
-            <p class="text-muted mb-0">Kelola riwayat perawatan &amp; konservasi koleksi museum &mdash; total {{ $totalPerawatan }} catatan</p>
-        </div>
-        <div class="col-md-6 text-end">
+    <x-page-header icon="fa-tools" title="Perawatan Koleksi">
+        Kelola riwayat perawatan &amp; konservasi koleksi museum &mdash; total {{ $totalPerawatan }} catatan
+        <x-slot:actions>
             <a href="{{ route('perawatan-koleksi.create') }}" class="btn btn-success">
                 <i class="fas fa-plus me-2"></i>Tambah Perawatan
             </a>
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     <div class="card mb-4 border-0 shadow-sm">
         <div class="card-body">

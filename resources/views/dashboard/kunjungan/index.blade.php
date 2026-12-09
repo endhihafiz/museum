@@ -87,12 +87,9 @@
 
 @section('content')
     <!-- Header -->
-    <div class="row mb-4 align-items-center">
-        <div class="col-md-7">
-            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-history page-title-icon"></i>Riwayat Kunjungan</h2>
-            <p class="text-muted mb-0">Data histori kunjungan museum</p>
-        </div>
-        <div class="col-md-5">
+    <x-page-header icon="fa-history" title="Riwayat Kunjungan" title-col="col-md-7" actions-col="col-md-5">
+        Data histori kunjungan museum
+        <x-slot:actions>
             @auth
                 <div class="d-flex flex-wrap gap-2 justify-content-end">
                     <button class="btn btn-success" onclick="openModal()">
@@ -106,8 +103,8 @@
                     </a>
                 </div>
             @endauth
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     <!-- Summary Cards -->
     @if (($semuaPeriode ?? false) || (isset($startDate) && isset($endDate)))

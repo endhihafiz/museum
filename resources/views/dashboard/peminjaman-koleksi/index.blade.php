@@ -4,12 +4,9 @@
 @section('breadcrumb', 'Peminjaman Koleksi')
 
 @section('content')
-    <div class="row mb-4 align-items-center">
-        <div class="col-md-6">
-            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-box-open page-title-icon"></i>Peminjaman Koleksi</h2>
-            <p class="text-muted mb-0">Kelola data peminjaman koleksi museum</p>
-        </div>
-        <div class="col-md-6 text-end">
+    <x-page-header icon="fa-box-open" title="Peminjaman Koleksi">
+        Kelola data peminjaman koleksi museum
+        <x-slot:actions>
             @auth
                 <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#importModal">
                     <i class="fas fa-file-import me-2"></i>Import Excel
@@ -18,8 +15,8 @@
                     <i class="fas fa-plus me-2"></i>Tambah Peminjaman Baru
                 </a>
             @endauth
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     <!-- Toolbar & Filter Periode (satu panel) -->
     <div class="card mb-4 border-0 shadow-sm">

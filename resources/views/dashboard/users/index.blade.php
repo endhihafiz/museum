@@ -4,17 +4,14 @@
 @section('breadcrumb', 'Kelola Pengguna')
 
 @section('content')
-    <div class="row mb-4 align-items-center">
-        <div class="col-md-6">
-            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-user-cog page-title-icon"></i>Kelola Pengguna</h2>
-            <p class="text-muted mb-0">Kelola akun pengguna sistem &mdash; total {{ $totalUser }} pengguna</p>
-        </div>
-        <div class="col-md-6 text-end">
+    <x-page-header icon="fa-user-cog" title="Kelola Pengguna">
+        Kelola akun pengguna sistem &mdash; total {{ $totalUser }} pengguna
+        <x-slot:actions>
             <a href="{{ route('users.create') }}" class="btn btn-success">
                 <i class="fas fa-plus me-2"></i>Tambah Pengguna
             </a>
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     <div class="card border-0 shadow-sm">
         <div class="card-body p-0">

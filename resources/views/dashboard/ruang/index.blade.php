@@ -15,19 +15,16 @@
 
 @section('content')
     <!-- Header -->
-    <div class="row mb-4 align-items-center">
-        <div class="col-md-6">
-            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-door-open page-title-icon"></i>Data Ruang</h2>
-            <p class="text-muted mb-0">Kelola data ruang yang tersedia di museum</p>
-        </div>
-        <div class="col-md-6 text-end">
+    <x-page-header icon="fa-door-open" title="Data Ruang">
+        Kelola data ruang yang tersedia di museum
+        <x-slot:actions>
             @auth @if(auth()->user()->isAdmin())
                 <a href="{{ route('ruang.create') }}" class="btn btn-success">
                     <i class="fas fa-plus me-2"></i>Tambah Ruang
                 </a>
             @endif @endauth
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     <!-- Stat Card -->
     <div class="row mb-4">

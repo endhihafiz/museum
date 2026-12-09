@@ -20,12 +20,9 @@
 
 @section('content')
     <!-- Header -->
-    <div class="row mb-4 align-items-center">
-        <div class="col-md-6">
-            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-building page-title-icon"></i>Peminjaman Ruang</h2>
-            <p class="text-muted mb-0">Kelola data peminjaman ruang museum</p>
-        </div>
-        <div class="col-md-6 text-end">
+    <x-page-header icon="fa-building" title="Peminjaman Ruang">
+        Kelola data peminjaman ruang museum
+        <x-slot:actions>
             @auth
                 <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#importModal">
                     <i class="fas fa-file-import me-2"></i>Import Excel
@@ -34,8 +31,8 @@
                     <i class="fas fa-plus me-2"></i>Tambah Data Peminjaman
                 </a>
             @endauth
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     <!-- Stat Cards -->
     <div class="row mb-4 g-3">

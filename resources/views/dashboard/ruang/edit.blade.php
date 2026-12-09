@@ -6,15 +6,14 @@
 @section('content')
 <div class="row justify-content-center">
     <div class="col-md-7">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <h2 class="fw-bold mb-2 page-title"><i class="fas fa-edit page-title-icon"></i>Edit Ruang</h2>
-                <p class="text-muted mb-0">Perbarui data ruang</p>
-            </div>
-            <a href="{{ route('ruang.index') }}" class="btn btn-secondary">
-                <i class="fas fa-arrow-left me-2"></i>Kembali
-            </a>
-        </div>
+        <x-page-header layout="flex" icon="fa-edit" title="Edit Ruang">
+            Perbarui data ruang
+            <x-slot:actions>
+                <a href="{{ route('ruang.index') }}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Kembali
+                </a>
+            </x-slot:actions>
+        </x-page-header>
         <div class="card border-0 shadow-sm">
             <div class="card-body p-4">
                 <form action="{{ route('ruang.update', $ruang) }}" method="POST">

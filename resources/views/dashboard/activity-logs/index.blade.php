@@ -4,12 +4,9 @@
 @section('breadcrumb', 'Log Aktivitas')
 
 @section('content')
-    <div class="row mb-4 align-items-center">
-        <div class="col-md-6">
-            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-history page-title-icon"></i>Log Aktivitas</h2>
-            <p class="text-muted mb-0">Riwayat perubahan data (buat, ubah, hapus) &mdash; total {{ $totalLog }} aktivitas tercatat</p>
-        </div>
-    </div>
+    <x-page-header icon="fa-history" title="Log Aktivitas">
+        Riwayat perubahan data (buat, ubah, hapus) &mdash; total {{ $totalLog }} aktivitas tercatat
+    </x-page-header>
 
     <div class="card border-0 shadow-sm">
         <div class="card-body p-0">

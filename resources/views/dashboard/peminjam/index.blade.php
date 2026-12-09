@@ -41,19 +41,16 @@
 
 @section('content')
     <!-- Header -->
-    <div class="row mb-4 align-items-center">
-        <div class="col-md-6">
-            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-users page-title-icon"></i>Data Peminjam</h2>
-            <p class="text-muted mb-0">Kelola data peminjam museum yang terdaftar</p>
-        </div>
-        <div class="col-md-6 text-end">
+    <x-page-header icon="fa-users" title="Data Peminjam">
+        Kelola data peminjam museum yang terdaftar
+        <x-slot:actions>
             @auth
                     <a href="{{ route('peminjam.create') }}" class="btn btn-success">
                         <i class="fas fa-plus me-2"></i>Tambah Peminjam
                     </a>
             @endauth
-        </div>
-    </div>
+        </x-slot:actions>
+    </x-page-header>
 
     <!-- Stat Card -->
     <div class="row mb-4">

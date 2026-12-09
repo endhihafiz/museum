@@ -54,12 +54,9 @@
 
 @section('content')
     <!-- Header -->
-    <div class="row mb-4 align-items-center">
-        <div class="col-md-8">
-            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-chart-bar page-title-icon"></i>Statistik Institusi</h2>
-            <p class="text-muted mb-0">Analisa kunjungan institusi ke museum</p>
-        </div>
-    </div>
+    <x-page-header icon="fa-chart-bar" title="Statistik Institusi" title-col="col-md-8">
+        Analisa kunjungan institusi ke museum
+    </x-page-header>
 
     <!-- Toolbar & Filter Periode (satu panel) -->
     <div class="card mb-4 border-0 shadow-sm">
