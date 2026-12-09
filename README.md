@@ -75,7 +75,14 @@ resources/views/
 │   ├── detail-category-modal.blade.php
 │   ├── pengunjung-modal.blade.php
 │   ├── pengunjung-table-cell.blade.php (Reusable)
-│   └── quick-add-categories.blade.php
+│   ├── quick-add-categories.blade.php
+│   ├── page-header.blade.php (Header halaman bersama: ikon, judul, subjudul, tombol aksi)
+│   ├── filter-periode.blade.php (Panel filter periode & toolbar halaman peminjaman)
+│   ├── periode-chips.blade.php (Chip preset periode)
+│   ├── periode-badge.blade.php (Lencana keterangan periode aktif)
+│   ├── peminjaman-tabs.blade.php (Tab status peminjaman)
+│   ├── badge-terlambat.blade.php (Lencana "Terlambat N hari")
+│   └── stat-card.blade.php (Kartu statistik dashboard)
 └── dashboard/
     ├── index.blade.php
     ├── pengunjung-hari-ini.blade.php

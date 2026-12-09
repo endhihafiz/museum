@@ -62,80 +62,31 @@
 
     {{-- Stat Cards --}}
     <div class="row g-3 mb-4">
-        <div class="col-6 col-md-6">
-            <div class="stat-card stat-brown shadow-sm">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div class="stat-icon"><i class="fas fa-calendar-day"></i></div>
-                </div>
-                <div class="stat-label">Kunjungan Hari Ini</div>
-                <div class="stat-value">{{ $kunjunganHariIni ?? 0 }}</div>
-                <div class="stat-sub"><i class="fas fa-arrow-up me-1"></i>orang</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-6">
-            <div class="stat-card stat-gold shadow-sm">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div class="stat-icon"><i class="fas fa-users"></i></div>
-                </div>
-                <div class="stat-label">Total Kunjungan</div>
-                <div class="stat-value">{{ $totalKunjungan ?? 0 }}</div>
-                <div class="stat-sub">Semua waktu</div>
-            </div>
-        </div>
+        <x-stat-card col="col-6 col-md-6" color="brown" icon="fa-calendar-day" label="Kunjungan Hari Ini" :value="$kunjunganHariIni ?? 0">
+            <i class="fas fa-arrow-up me-1"></i>orang
+        </x-stat-card>
+        <x-stat-card col="col-6 col-md-6" color="gold" icon="fa-users" label="Total Kunjungan" :value="$totalKunjungan ?? 0">
+            Semua waktu
+        </x-stat-card>
     </div>
 
     {{-- Stat Cards Operasional (F11) --}}
     <div class="row g-3 mb-4">
-        <div class="col-6 col-md-4 col-lg">
-            <div class="stat-card stat-amber shadow-sm">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div class="stat-icon"><i class="fas fa-monument"></i></div>
-                </div>
-                <div class="stat-label">Total Koleksi Museum</div>
-                <div class="stat-value">{{ $totalKoleksiMuseum ?? 0 }}</div>
-                <div class="stat-sub">Koleksi terdaftar</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg">
-            <div class="stat-card stat-blue shadow-sm">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div class="stat-icon"><i class="fas fa-book"></i></div>
-                </div>
-                <div class="stat-label">Total Koleksi Buku</div>
-                <div class="stat-value">{{ $totalKoleksiBuku ?? 0 }}</div>
-                <div class="stat-sub">Judul buku terdaftar</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg">
-            <div class="stat-card stat-teal shadow-sm">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div class="stat-icon"><i class="fas fa-hand-holding"></i></div>
-                </div>
-                <div class="stat-label">Peminjaman Aktif</div>
-                <div class="stat-value">{{ $peminjamanAktif ?? 0 }}</div>
-                <div class="stat-sub">Ruang {{ $peminjamanAktifPerJenis['ruang'] ?? 0 }} &bull; Koleksi {{ $peminjamanAktifPerJenis['koleksi'] ?? 0 }} &bull; Buku {{ $peminjamanAktifPerJenis['buku'] ?? 0 }}</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg">
-            <div class="stat-card stat-rose shadow-sm">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div class="stat-icon"><i class="fas fa-exclamation-triangle"></i></div>
-                </div>
-                <div class="stat-label">Peminjaman Terlambat</div>
-                <div class="stat-value">{{ $peminjamanTerlambat ?? 0 }}</div>
-                <div class="stat-sub">Ruang {{ $peminjamanTerlambatPerJenis['ruang'] ?? 0 }} &bull; Koleksi {{ $peminjamanTerlambatPerJenis['koleksi'] ?? 0 }} &bull; Buku {{ $peminjamanTerlambatPerJenis['buku'] ?? 0 }}</div>
-            </div>
-        </div>
-        <div class="col-6 col-md-4 col-lg">
-            <div class="stat-card stat-purple shadow-sm">
-                <div class="d-flex justify-content-between align-items-start mb-2">
-                    <div class="stat-icon"><i class="fas fa-users"></i></div>
-                </div>
-                <div class="stat-label">Total Peminjam</div>
-                <div class="stat-value">{{ $totalPeminjam ?? 0 }}</div>
-                <div class="stat-sub">Peminjam terdaftar</div>
-            </div>
-        </div>
+        <x-stat-card col="col-6 col-md-4 col-lg" color="amber" icon="fa-monument" label="Total Koleksi Museum" :value="$totalKoleksiMuseum ?? 0">
+            Koleksi terdaftar
+        </x-stat-card>
+        <x-stat-card col="col-6 col-md-4 col-lg" color="blue" icon="fa-book" label="Total Koleksi Buku" :value="$totalKoleksiBuku ?? 0">
+            Judul buku terdaftar
+        </x-stat-card>
+        <x-stat-card col="col-6 col-md-4 col-lg" color="teal" icon="fa-hand-holding" label="Peminjaman Aktif" :value="$peminjamanAktif ?? 0">
+            Ruang {{ $peminjamanAktifPerJenis['ruang'] ?? 0 }} &bull; Koleksi {{ $peminjamanAktifPerJenis['koleksi'] ?? 0 }} &bull; Buku {{ $peminjamanAktifPerJenis['buku'] ?? 0 }}
+        </x-stat-card>
+        <x-stat-card col="col-6 col-md-4 col-lg" color="rose" icon="fa-exclamation-triangle" label="Peminjaman Terlambat" :value="$peminjamanTerlambat ?? 0">
+            Ruang {{ $peminjamanTerlambatPerJenis['ruang'] ?? 0 }} &bull; Koleksi {{ $peminjamanTerlambatPerJenis['koleksi'] ?? 0 }} &bull; Buku {{ $peminjamanTerlambatPerJenis['buku'] ?? 0 }}
+        </x-stat-card>
+        <x-stat-card col="col-6 col-md-4 col-lg" color="purple" icon="fa-users" label="Total Peminjam" :value="$totalPeminjam ?? 0">
+            Peminjam terdaftar
+        </x-stat-card>
     </div>
 
     <div class="row g-4">
