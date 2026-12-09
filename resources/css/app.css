@@ -419,6 +419,33 @@ textarea { cursor: text; }
 }
 
 /* ===================================================
+   PAGE TITLE — ikon judul halaman tampil dalam ubin
+   cokelat museum berikon emas, satu keluarga visual
+   dengan ubin logo sidebar (.sidebar-logo-icon) dan
+   medali keadaan kosong (.empty-state-icon): judul
+   halaman memakai versi kebalikannya (latar cokelat,
+   ikon emas) agar kontras kuat di atas latar terang.
+   Baris judul dibuat flex agar ubin selalu sejajar
+   tengah dengan teks judul di sebelahnya.
+   =================================================== */
+.page-title {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.page-title-icon {
+    width: 42px; height: 42px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--museum-brown), var(--museum-brown-mid));
+    color: var(--museum-gold-light);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.15rem;
+    box-shadow: 0 2px 8px rgba(61, 31, 14, .28);
+}
+
+/* ===================================================
    ALERTS / TOASTS
    =================================================== */
 .alert {
