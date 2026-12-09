@@ -8,7 +8,6 @@
     <title>@yield('title', 'Museum Kartini — Admin Panel')</title>
     <meta name="description" content="Sistem Informasi Manajemen Museum Kartini">
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
     <!-- Font Awesome dimuat lokal lewat bundle Vite (app.css) -->
 

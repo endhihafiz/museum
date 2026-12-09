@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login — Museum Kartini</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
-    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     {{-- Font Awesome dimuat lokal lewat bundle Vite (app.css) --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
