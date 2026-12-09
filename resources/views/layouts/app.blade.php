@@ -445,6 +445,7 @@
     </script>
 
     <script src="{{ asset('js/date-picker.js') }}"></script>
+    <script src="{{ asset('js/sidebar-scroll.js') }}"></script>
 
     @stack('scripts')
 
