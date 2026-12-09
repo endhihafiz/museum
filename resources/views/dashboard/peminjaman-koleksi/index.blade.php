@@ -76,9 +76,7 @@
                                         @if($peminjaman->tanggal_kembali_aktual)
                                             <div><small class="text-muted">Aktual: {{ $peminjaman->tanggal_kembali_aktual->format('d M Y') }}</small></div>
                                         @endif
-                                        @if($peminjaman->hariTerlambat() > 0)
-                                            <div><span class="badge bg-danger">Terlambat {{ $peminjaman->hariTerlambat() }} hari</span></div>
-                                        @endif
+                                        <x-badge-terlambat :hari="$peminjaman->hariTerlambat()" />
                                     </td>
                                     <td class="text-center pe-4" onclick="event.stopPropagation()">
                                         <div class="d-flex justify-content-center gap-2">

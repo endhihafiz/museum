@@ -90,9 +90,7 @@
                     <div class="detail-label">Tanggal Kembali Aktual</div>
                     <div class="detail-value">
                         {{ $peminjamanKoleksi->tanggal_kembali_aktual?->format('d F Y') ?? '-' }}
-                        @if($peminjamanKoleksi->hariTerlambat() > 0)
-                            <span class="badge bg-danger ms-2">Terlambat {{ $peminjamanKoleksi->hariTerlambat() }} hari</span>
-                        @endif
+                        <x-badge-terlambat :hari="$peminjamanKoleksi->hariTerlambat()" inline />
                     </div>
                 </div>
                 <div class="detail-row">
