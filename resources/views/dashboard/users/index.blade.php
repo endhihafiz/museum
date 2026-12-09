@@ -54,10 +54,7 @@
                                     <div class="d-flex justify-content-center gap-1">
                                         <a href="{{ route('users.edit', $user) }}" class="btn btn-sm btn-warning" title="Edit"><i class="fas fa-edit"></i></a>
                                         @if($user->id !== auth()->id())
-                                        <form action="{{ route('users.destroy', $user) }}" method="POST" onsubmit="return confirm('Hapus pengguna {{ $user->name }}? Tindakan ini tidak dapat dibatalkan.')">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger" title="Hapus"><i class="fas fa-trash"></i></button>
-                                        </form>
+                                        <button type="button" class="btn btn-sm btn-danger" title="Hapus" data-delete-trigger data-delete-action="{{ route('users.destroy', $user) }}" data-delete-name="pengguna {{ $user->name }}"><i class="fas fa-trash"></i></button>
                                         @endif
                                     </div>
                                 </td>

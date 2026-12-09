@@ -47,10 +47,7 @@
                                 <td class="pe-4 text-center">
                                     <div class="d-flex justify-content-center gap-1">
                                         <a href="{{ route('kategori-buku.edit', $kategori) }}" class="btn btn-sm btn-warning" title="Edit"><i class="fas fa-edit"></i></a>
-                                        <form action="{{ route('kategori-buku.destroy', $kategori) }}" method="POST" onsubmit="return confirm('Hapus kategori ini?')">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger" title="Hapus"><i class="fas fa-trash"></i></button>
-                                        </form>
+                                        <button type="button" class="btn btn-sm btn-danger" title="Hapus" data-delete-trigger data-delete-action="{{ route('kategori-buku.destroy', $kategori) }}" data-delete-name="kategori buku {{ $kategori->nama }}"><i class="fas fa-trash"></i></button>
                                     </div>
                                 </td>
                             </tr>

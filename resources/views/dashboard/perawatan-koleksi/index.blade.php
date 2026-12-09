@@ -68,10 +68,7 @@
                                     <div class="d-flex justify-content-center gap-1">
                                         <a href="{{ route('perawatan-koleksi.show', $perawatan) }}" class="btn btn-sm btn-info text-white" title="Detail"><i class="fas fa-eye"></i></a>
                                         <a href="{{ route('perawatan-koleksi.edit', $perawatan) }}" class="btn btn-sm btn-warning" title="Edit"><i class="fas fa-edit"></i></a>
-                                        <form action="{{ route('perawatan-koleksi.destroy', $perawatan) }}" method="POST" onsubmit="return confirm('Hapus catatan perawatan ini?')">
-                                            @csrf @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-danger" title="Hapus"><i class="fas fa-trash"></i></button>
-                                        </form>
+                                        <button type="button" class="btn btn-sm btn-danger" title="Hapus" data-delete-trigger data-delete-action="{{ route('perawatan-koleksi.destroy', $perawatan) }}" data-delete-name="catatan perawatan koleksi {{ $perawatan->koleksiMuseum?->nama_koleksi }}"><i class="fas fa-trash"></i></button>
                                     </div>
                                 </td>
                             </tr>
