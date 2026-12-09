@@ -8,7 +8,7 @@
     <div class="col-md-8">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="fw-bold mb-2"><i class="fas fa-user-edit text-info me-2"></i>Edit Pengguna</h2>
+                <h2 class="fw-bold mb-2 page-title"><i class="fas fa-user-edit page-title-icon"></i>Edit Pengguna</h2>
                 <p class="text-muted mb-0">Perbarui data akun {{ $user->name }}</p>
             </div>
             <a href="{{ route('users.index') }}" class="btn btn-secondary"><i class="fas fa-arrow-left me-2"></i>Kembali</a>

@@ -56,9 +56,7 @@
     <!-- Header -->
     <div class="row mb-4 align-items-center">
         <div class="col-md-8">
-            <h2 class="fw-bold mb-2">
-                Statistik Institusi
-            </h2>
+            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-chart-bar page-title-icon"></i>Statistik Institusi</h2>
             <p class="text-muted mb-0">Analisa kunjungan institusi ke museum</p>
         </div>
     </div>

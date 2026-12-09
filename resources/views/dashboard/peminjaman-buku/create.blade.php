@@ -8,7 +8,7 @@
     <div class="col-md-8">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="fw-bold mb-2"><i class="fas fa-plus-circle text-success me-2"></i>Tambah Peminjaman Buku</h2>
+                <h2 class="fw-bold mb-2 page-title"><i class="fas fa-plus-circle page-title-icon"></i>Tambah Peminjaman Buku</h2>
                 <p class="text-muted mb-0">Isi formulir untuk mencatat peminjaman buku</p>
             </div>
             <a href="{{ route('peminjaman-buku.index') }}" class="btn btn-secondary">

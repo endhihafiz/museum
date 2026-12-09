@@ -6,7 +6,7 @@
 @section('content')
     <div class="row mb-4 align-items-center">
         <div class="col-md-6">
-            <h2 class="fw-bold mb-2"><i class="fas fa-tools text-info me-2"></i>Perawatan Koleksi</h2>
+            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-tools page-title-icon"></i>Perawatan Koleksi</h2>
             <p class="text-muted mb-0">Kelola riwayat perawatan &amp; konservasi koleksi museum &mdash; total {{ $totalPerawatan }} catatan</p>
         </div>
         <div class="col-md-6 text-end">

@@ -100,7 +100,7 @@
     <!-- Header -->
     <div class="row mb-4 align-items-center">
         <div class="col-md-6">
-            <h2 class="fw-bold mb-2">Koleksi Buku</h2>
+            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-book page-title-icon"></i>Koleksi Buku</h2>
             <p class="text-muted mb-0">Kelola data koleksi buku museum</p>
         </div>
         <div class="col-md-6 text-end">

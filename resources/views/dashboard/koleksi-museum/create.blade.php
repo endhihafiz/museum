@@ -8,7 +8,7 @@
     <div class="col-md-8">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="fw-bold mb-2"><i class="fas fa-plus-circle text-warning me-2"></i>Tambah Koleksi Museum</h2>
+                <h2 class="fw-bold mb-2 page-title"><i class="fas fa-plus-circle page-title-icon"></i>Tambah Koleksi Museum</h2>
                 <p class="text-muted mb-0">Daftarkan koleksi benda museum baru</p>
             </div>
             <a href="{{ route('koleksi-museum.index') }}" class="btn btn-secondary">

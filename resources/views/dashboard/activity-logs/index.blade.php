@@ -6,7 +6,7 @@
 @section('content')
     <div class="row mb-4 align-items-center">
         <div class="col-md-6">
-            <h2 class="fw-bold mb-2"><i class="fas fa-history text-info me-2"></i>Log Aktivitas</h2>
+            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-history page-title-icon"></i>Log Aktivitas</h2>
             <p class="text-muted mb-0">Riwayat perubahan data (buat, ubah, hapus) &mdash; total {{ $totalLog }} aktivitas tercatat</p>
         </div>
     </div>

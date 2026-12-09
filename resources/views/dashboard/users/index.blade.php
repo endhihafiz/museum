@@ -6,7 +6,7 @@
 @section('content')
     <div class="row mb-4 align-items-center">
         <div class="col-md-6">
-            <h2 class="fw-bold mb-2"><i class="fas fa-user-cog text-info me-2"></i>Kelola Pengguna</h2>
+            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-user-cog page-title-icon"></i>Kelola Pengguna</h2>
             <p class="text-muted mb-0">Kelola akun pengguna sistem &mdash; total {{ $totalUser }} pengguna</p>
         </div>
         <div class="col-md-6 text-end">

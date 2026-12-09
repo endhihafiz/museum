@@ -15,9 +15,7 @@
     <!-- Header dengan Kartu Total Pengunjung -->
     <div class="row mb-4 align-items-center">
         <div class="col-lg-6">
-            <h2 class="fw-bold mb-2">
-                Kunjungan Hari Ini
-            </h2>
+            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-calendar-day page-title-icon"></i>Kunjungan Hari Ini</h2>
             <p class="text-muted mb-0">Data kunjungan yang berkunjung pada hari ini</p>
         </div>
         <div class="col-lg-6">

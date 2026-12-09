@@ -15,7 +15,7 @@
 @section('content')
     <div class="row mb-4 align-items-center">
         <div class="col-md-6">
-            <h2 class="fw-bold mb-2"><i class="fas fa-book-open text-success me-2"></i>Peminjaman Buku</h2>
+            <h2 class="fw-bold mb-2 page-title"><i class="fas fa-book-open page-title-icon"></i>Peminjaman Buku</h2>
             <p class="text-muted mb-0">Kelola data peminjaman buku perpustakaan museum</p>
         </div>
         <div class="col-md-6 text-end">

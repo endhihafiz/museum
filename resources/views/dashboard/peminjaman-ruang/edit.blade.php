@@ -8,7 +8,7 @@
     <div class="col-md-8">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="fw-bold mb-2"><i class="fas fa-edit text-warning me-2"></i>Edit Peminjaman Ruang</h2>
+                <h2 class="fw-bold mb-2 page-title"><i class="fas fa-edit page-title-icon"></i>Edit Peminjaman Ruang</h2>
                 <p class="text-muted mb-0">Perbarui data peminjaman ruang</p>
             </div>
             <a href="{{ route('peminjaman-ruang.index') }}" class="btn btn-secondary">

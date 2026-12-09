@@ -8,7 +8,7 @@
     <div class="col-md-7">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="fw-bold mb-2"><i class="fas fa-plus-circle text-info me-2"></i>Tambah Ruang</h2>
+                <h2 class="fw-bold mb-2 page-title"><i class="fas fa-plus-circle page-title-icon"></i>Tambah Ruang</h2>
                 <p class="text-muted mb-0">Daftarkan ruang baru yang tersedia di museum</p>
             </div>
             <a href="{{ route('ruang.index') }}" class="btn btn-secondary">

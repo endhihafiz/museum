@@ -8,7 +8,7 @@
     <div class="col-md-8">
         <div class="d-flex justify-content-between align-items-center mb-4">
             <div>
-                <h2 class="fw-bold mb-2"><i class="fas fa-user-plus text-primary me-2"></i>Tambah Peminjam</h2>
+                <h2 class="fw-bold mb-2 page-title"><i class="fas fa-user-plus page-title-icon"></i>Tambah Peminjam</h2>
                 <p class="text-muted mb-0">Isi formulir untuk mendaftarkan peminjam baru</p>
             </div>
             <a href="{{ route('peminjam.index') }}" class="btn btn-secondary">
