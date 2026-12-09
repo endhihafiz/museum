@@ -296,9 +296,7 @@ server {
 
 ### Backup Database
 
-```bash
-php artisan db:backup
-```
+Backup database dilakukan secara manual lewat phpMyAdmin (menu **Export**) — lihat bagian **Backup & Restore** di bawah.
 
 ### Clear Cache
 
@@ -321,18 +319,20 @@ npm run build
 
 ### Membuat Backup
 
-1. Login sebagai **admin**.
-2. Di sidebar, klik **Backup Database** (di blok menu admin, di bawah "Kelola Pengguna").
-3. File dump akan langsung diunduh dengan nama `backup-museum-<tanggal>-<waktu>.sql`.
+Aplikasi ini tidak menyediakan tombol backup bawaan. Backup database dilakukan secara manual lewat **phpMyAdmin**:
 
-Backup dibuat dengan `mysqldump` memakai konfigurasi database aplikasi (`.env`). Program `mysqldump` dicari otomatis: pertama dari folder MySQL/MariaDB bawaan **Laragon** (`C:\laragon\bin\mysql\*\bin`) atau **XAMPP** (`C:\xampp\mysql\bin`), lalu dari PATH — jadi pada Laragon tidak perlu pengaturan apa pun. Bila mysqldump ada di lokasi khusus, arahkan lewat `MYSQLDUMP_PATH` di `.env`. Bila mysqldump tetap tidak ditemukan sama sekali, backup otomatis dibuat dengan **cadangan bawaan PHP** lewat koneksi database aplikasi, sehingga tombol ini tetap bekerja. Simpan file `.sql` hasil backup di tempat aman di luar folder aplikasi.
+1. Buka phpMyAdmin dari panel Laragon (menu **Database** → phpMyAdmin, atau `http://localhost/phpmyadmin`).
+2. Pilih database aplikasi (sesuai `DB_DATABASE` di `.env`) dari daftar di sebelah kiri.
+3. Buka tab **Export**, pilih format **SQL**, lalu klik **Export** — file `.sql` akan terunduh.
+
+Lakukan backup secara rutin (misalnya setiap minggu dan selalu sebelum menjalankan `php artisan migrate`), dan simpan file `.sql` hasil backup di tempat aman di luar folder aplikasi.
 
 ### Restore Manual
 
 Restore dilakukan manual dari file `.sql` hasil backup, misalnya lewat terminal Laragon:
 
 ```bash
-mysql -u root -p nama_database < backup-museum-20240101-120000.sql
+mysql -u root -p nama_database < nama-file-backup.sql
 ```
 
 Atau lewat phpMyAdmin/Laragon: buka database tujuan, pilih menu **Import**, lalu unggah file `.sql` tersebut.
