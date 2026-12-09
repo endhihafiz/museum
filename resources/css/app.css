@@ -233,7 +233,10 @@ textarea { cursor: text; }
     color: var(--museum-gold-light);
 }
 
-.nav-link.active {
+/* Sengaja dibatasi ke .sidebar: aturan .nav-link.active global pernah
+   bocor ke tab peminjaman di area konten. Di luar sidebar, keadaan
+   aktif diatur masing-masing komponen (mis. .tab-peminjaman). */
+.sidebar .nav-link.active {
     background: linear-gradient(135deg, var(--museum-gold) 0%, var(--museum-gold-light) 100%);
     color: var(--museum-brown) !important;
     font-weight: 600;
@@ -967,9 +970,9 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
 .nav-tabs.tab-peminjaman .nav-link.active {
     background: linear-gradient(135deg, var(--museum-brown), var(--museum-brown-light));
     border: 1px solid var(--museum-brown);
-    /* !important diperlukan untuk mengalahkan aturan sidebar global
-       .nav-link.active { color: var(--museum-brown) !important; }
-       yang juga berlaku pada tautan tab ini. */
+    /* !important dipertahankan sebagai pengaman: aturan aktif sidebar
+       kini dibatasi ke .sidebar sehingga tidak lagi mencapai tab ini,
+       tetapi teks putih tidak boleh kalah oleh aturan .nav-link lain. */
     color: #fff !important;
     box-shadow: 0 4px 12px rgba(61, 31, 14, .25);
 }

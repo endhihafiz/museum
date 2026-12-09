@@ -13,6 +13,22 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- Gaya kritis sidebar (anti-FOUC): keadaan menu aktif harus sudah
+         benar sejak halaman pertama kali digambar, sebelum bundle Vite
+         selesai dimuat — jika tidak, teks cokelat !important dari menu
+         aktif sempat tampil di atas latar sidebar yang gelap tanpa pil
+         emasnya selama proses loading. Nilai di bawah meniru persis
+         aturan .sidebar .nav-link.active di resources/css/app.css. -->
+    <style>
+        .sidebar { background: #3d1f0e; }
+        .sidebar .nav-link { color: rgba(255,255,255,.7); }
+        .sidebar .nav-link.active {
+            background: linear-gradient(135deg, #c9973a 0%, #e8b84b 100%);
+            color: #3d1f0e;
+            font-weight: 600;
+        }
+    </style>
+
     <!-- Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
