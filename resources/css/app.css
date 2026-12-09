@@ -20,6 +20,25 @@
 /* === CSS VARIABLES === */
 :root {
     --museum-brown:      #3d1f0e;
+    /* Bootstrap variables diselaraskan ke palet museum: utilitas bg-/text-/
+       border- Bootstrap (dipakai ikon & lencana kecil di banyak halaman)
+       otomatis ikut keluarga cokelat-emas, bukan biru/cyan bawaan. */
+    --bs-primary:        #6b3a25;
+    --bs-primary-rgb:    107, 58, 37;
+    --bs-info:           #a07020;
+    --bs-info-rgb:       160, 112, 32;
+    --bs-success:        #2e7d4f;
+    --bs-success-rgb:    46, 125, 79;
+    --bs-warning:        #b45309;
+    --bs-warning-rgb:    180, 83, 9;
+    --bs-danger:         #a93e32;
+    --bs-danger-rgb:     169, 62, 50;
+    --bs-secondary:      #7a5c4a;
+    --bs-secondary-rgb:  122, 92, 74;
+    --bs-link-color:          #6b3a25;
+    --bs-link-color-rgb:      107, 58, 37;
+    --bs-link-hover-color:    #3d1f0e;
+    --bs-link-hover-color-rgb: 61, 31, 14;
     --museum-brown-mid:  #6b3a25;
     --museum-brown-light:#8b5035;
     --museum-gold:       #c9973a;
@@ -457,13 +476,13 @@ textarea { cursor: text; }
 }
 
 .alert-success {
-    background: #f0fdf4; color: #166534;
-    border-left-color: #22c55e;
+    background: #eef6f0; color: #256b41;
+    border-left-color: #2e7d4f;
 }
 
 .alert-danger {
-    background: #fef2f2; color: #991b1b;
-    border-left-color: #ef4444;
+    background: #faf0ee; color: #8c3226;
+    border-left-color: #a93e32;
 }
 
 .alert-warning {
@@ -472,8 +491,19 @@ textarea { cursor: text; }
 }
 
 .alert-info {
-    background: #eff6ff; color: #1e40af;
-    border-left-color: #3b82f6;
+    background: #faf3e0; color: var(--museum-brown);
+    border-left-color: var(--museum-gold);
+}
+
+/* Saklar & kotak centang: emas museum saat aktif (bawaan Bootstrap biru) */
+.form-check-input:checked {
+    background-color: var(--museum-gold);
+    border-color: var(--museum-gold);
+}
+
+.form-check-input:focus {
+    border-color: var(--museum-gold-light);
+    box-shadow: 0 0 0 .25rem rgba(201,151,58,.25);
 }
 
 /* ===================================================
@@ -547,12 +577,32 @@ textarea { cursor: text; }
 /* Museum color variants */
 .stat-gold    { background: linear-gradient(135deg, #a07020, var(--museum-gold)); }
 .stat-brown   { background: linear-gradient(135deg, var(--museum-brown), var(--museum-brown-light)); }
-.stat-teal    { background: linear-gradient(135deg, #0f766e, #14b8a6); }
-.stat-amber   { background: linear-gradient(135deg, #b45309, #d97706); }
-.stat-purple  { background: linear-gradient(135deg, #6d28d9, #8b5cf6); }
-.stat-rose    { background: linear-gradient(135deg, #be123c, #f43f5e); }
-.stat-blue    { background: linear-gradient(135deg, #1e40af, #3b82f6); }
-.stat-green   { background: linear-gradient(135deg, #166534, #22c55e); }
+.stat-amber   { background: linear-gradient(135deg, #7c4a03, #b45309); }
+.stat-green   { background: linear-gradient(135deg, #256b41, #2e7d4f); }
+.stat-bata    { background: linear-gradient(135deg, #8c3226, #a93e32); }
+.stat-krem    { background: linear-gradient(135deg, #f7efdb, #eee0bd); }
+.stat-krem .stat-icon  { background: rgba(61,31,14,.12); color: var(--museum-brown); }
+.stat-krem .stat-label { color: rgba(61,31,14,.6); }
+.stat-krem .stat-value { color: var(--museum-brown); }
+.stat-krem .stat-sub   { color: rgba(61,31,14,.65); }
+
+/* Kartu statistik yang bisa diklik (balutan tautan dari komponen x-stat-card) */
+a.stat-card-link { display: block; height: 100%; text-decoration: none; }
+a.stat-card-link .stat-card { cursor: pointer; }
+a.stat-card-link:hover .stat-icon,
+a.stat-card-link:focus-visible .stat-icon { background: rgba(255,255,255,.38); }
+.stat-krem a.stat-card-link:hover .stat-icon,
+a.stat-card-link:hover .stat-krem .stat-icon { background: rgba(61,31,14,.2); }
+
+/* Tautan segmen rincian di dalam kartu statistik agregat */
+.stat-card .stat-sub a {
+    color: inherit; font-weight: 600; text-decoration: none;
+    border-bottom: 1px dotted rgba(255,255,255,.55); padding-bottom: 1px;
+    transition: color .2s, border-color .2s;
+}
+.stat-card .stat-sub a:hover { color: #fff; border-bottom: 1px solid #fff; }
+.stat-krem .stat-sub a { border-bottom-color: rgba(61,31,14,.45); }
+.stat-krem .stat-sub a:hover { color: var(--museum-brown); border-bottom-color: var(--museum-brown); }
 
 /* ===================================================
    TABLES
@@ -665,14 +715,14 @@ input[type="date"] {
 }
 
 .btn-success {
-    background: linear-gradient(135deg, #166534, #16a34a);
-    border-color: #166534; color: white;
+    background: linear-gradient(135deg, #256b41, #2e7d4f);
+    border-color: #256b41; color: white;
 }
 
 .btn-success:hover {
-    background: linear-gradient(135deg, #15803d, #22c55e);
+    background: linear-gradient(135deg, #2e7d4f, #3d9966);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(22,101,52,.3);
+    box-shadow: 0 4px 12px rgba(37,107,65,.3);
 }
 
 .btn-warning {
@@ -688,14 +738,14 @@ input[type="date"] {
 }
 
 .btn-danger {
-    background: linear-gradient(135deg, #991b1b, #dc2626);
-    border-color: #991b1b; color: white;
+    background: linear-gradient(135deg, #8c3226, #a93e32);
+    border-color: #8c3226; color: white;
 }
 
 .btn-danger:hover {
-    background: linear-gradient(135deg, #dc2626, #ef4444);
+    background: linear-gradient(135deg, #a93e32, #bf5040);
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(153,27,27,.35);
+    box-shadow: 0 4px 12px rgba(140,50,38,.35);
 }
 
 .btn-secondary {
@@ -720,6 +770,30 @@ input[type="date"] {
     background: var(--museum-cream);
     border-color: var(--museum-gold);
     color: var(--museum-brown);
+}
+
+.btn-info {
+    background: linear-gradient(135deg, var(--museum-brown), var(--museum-brown-light));
+    border-color: var(--museum-brown); color: white;
+}
+
+.btn-info:hover {
+    background: linear-gradient(135deg, var(--museum-brown-light), #a0603d);
+    border-color: var(--museum-brown-light); color: white;
+    box-shadow: 0 4px 12px rgba(61,31,14,.3);
+    transform: translateY(-1px);
+}
+
+.btn-outline-primary {
+    border-color: var(--museum-gold);
+    color: var(--museum-brown-mid);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(135deg, var(--museum-brown), var(--museum-brown-light));
+    border-color: var(--museum-brown);
+    color: white;
 }
 
 .btn-sm { padding: .35rem .8rem; font-size: .8rem; }

@@ -72,19 +72,19 @@
 
     {{-- Stat Cards Operasional (F11) --}}
     <div class="row g-3 mb-4">
-        <x-stat-card col="col-6 col-md-4 col-lg" color="amber" icon="fa-monument" label="Total Koleksi Museum" :value="$totalKoleksiMuseum ?? 0">
+        <x-stat-card col="col-6 col-md-4 col-lg" color="amber" icon="fa-monument" label="Total Koleksi Museum" :value="$totalKoleksiMuseum ?? 0" :href="route('koleksi-museum.index')">
             Koleksi terdaftar
         </x-stat-card>
-        <x-stat-card col="col-6 col-md-4 col-lg" color="blue" icon="fa-book" label="Total Koleksi Buku" :value="$totalKoleksiBuku ?? 0">
+        <x-stat-card col="col-6 col-md-4 col-lg" color="brown" icon="fa-book" label="Total Koleksi Buku" :value="$totalKoleksiBuku ?? 0" :href="route('koleksi-buku.index')">
             Judul buku terdaftar
         </x-stat-card>
-        <x-stat-card col="col-6 col-md-4 col-lg" color="teal" icon="fa-hand-holding" label="Peminjaman Aktif" :value="$peminjamanAktif ?? 0">
-            Ruang {{ $peminjamanAktifPerJenis['ruang'] ?? 0 }} &bull; Koleksi {{ $peminjamanAktifPerJenis['koleksi'] ?? 0 }} &bull; Buku {{ $peminjamanAktifPerJenis['buku'] ?? 0 }}
+        <x-stat-card col="col-6 col-md-4 col-lg" color="green" icon="fa-hand-holding" label="Peminjaman Aktif" :value="$peminjamanAktif ?? 0">
+            <a href="{{ route('peminjaman-ruang.index', ['tab' => 'aktif']) }}">Ruang {{ $peminjamanAktifPerJenis['ruang'] ?? 0 }}</a> &bull; <a href="{{ route('peminjaman-koleksi.index', ['tab' => 'aktif']) }}">Koleksi {{ $peminjamanAktifPerJenis['koleksi'] ?? 0 }}</a> &bull; <a href="{{ route('peminjaman-buku.index', ['tab' => 'aktif']) }}">Buku {{ $peminjamanAktifPerJenis['buku'] ?? 0 }}</a>
         </x-stat-card>
-        <x-stat-card col="col-6 col-md-4 col-lg" color="rose" icon="fa-exclamation-triangle" label="Peminjaman Terlambat" :value="$peminjamanTerlambat ?? 0">
-            Ruang {{ $peminjamanTerlambatPerJenis['ruang'] ?? 0 }} &bull; Koleksi {{ $peminjamanTerlambatPerJenis['koleksi'] ?? 0 }} &bull; Buku {{ $peminjamanTerlambatPerJenis['buku'] ?? 0 }}
+        <x-stat-card col="col-6 col-md-4 col-lg" color="bata" icon="fa-exclamation-triangle" label="Peminjaman Terlambat" :value="$peminjamanTerlambat ?? 0">
+            <a href="{{ route('peminjaman-ruang.index', ['tab' => 'aktif']) }}">Ruang {{ $peminjamanTerlambatPerJenis['ruang'] ?? 0 }}</a> &bull; <a href="{{ route('peminjaman-koleksi.index', ['tab' => 'aktif']) }}">Koleksi {{ $peminjamanTerlambatPerJenis['koleksi'] ?? 0 }}</a> &bull; <a href="{{ route('peminjaman-buku.index', ['tab' => 'aktif']) }}">Buku {{ $peminjamanTerlambatPerJenis['buku'] ?? 0 }}</a>
         </x-stat-card>
-        <x-stat-card col="col-6 col-md-4 col-lg" color="purple" icon="fa-users" label="Total Peminjam" :value="$totalPeminjam ?? 0">
+        <x-stat-card col="col-6 col-md-4 col-lg" color="krem" icon="fa-users" label="Total Peminjam" :value="$totalPeminjam ?? 0" :href="route('peminjam.index')">
             Peminjam terdaftar
         </x-stat-card>
     </div>
@@ -277,7 +277,7 @@ function renderChart() {
     } else {
         const categories = [...new Set(rawCategoryData.map(d => d.kategori))];
         const dates      = [...new Set(rawCategoryData.map(d => d.tanggal))].sort();
-        const colors     = ['#c9973a','#3d1f0e','#0f766e','#d97706','#7c3aed','#be185d'];
+        const colors     = ['#c9973a','#3d1f0e','#2e7d4f','#b45309','#a93e32','#8a755a'];
 
         const datasets = categories.map((cat, i) => ({
             label: cat,
