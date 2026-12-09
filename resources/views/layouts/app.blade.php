@@ -358,6 +358,9 @@
 
     </div><!-- /.main-wrapper -->
 
+    {{-- Modal Konfirmasi Hapus bersama (satu untuk semua halaman) --}}
+    <x-delete-modal />
+
     <!-- ======================================================
          JAVASCRIPT
     ====================================================== -->
@@ -444,6 +447,7 @@
 
     <script src="{{ asset('js/date-picker.js') }}"></script>
     <script src="{{ asset('js/sidebar-scroll.js') }}"></script>
+    <script src="{{ asset('js/delete-confirm.js') }}"></script>
 
     @stack('scripts')
 
