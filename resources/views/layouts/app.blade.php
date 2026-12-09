@@ -10,8 +10,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Awesome dimuat lokal lewat bundle Vite (app.css) -->
 
     <!-- Gaya kritis sidebar (anti-FOUC): SELURUH warna gambar pertama
          sidebar ditentukan blok ini, supaya sidebar tidak pernah tampil
