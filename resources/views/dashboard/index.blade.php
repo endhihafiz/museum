@@ -247,7 +247,8 @@
 @endsection
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+{{-- Chart.js lokal via Vite (entry khusus dashboard) --}}
+@vite(['resources/js/dashboard-chart.js'])
 <script>
 let currentChart = null;
 let currentView  = 'total';
