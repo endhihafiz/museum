@@ -217,7 +217,7 @@
             box-shadow: 0 0 0 3px rgba(201,151,58,.15);
         }
 
-        .login-input.is-invalid { border-color: #dc2626; }
+        .login-input.is-invalid { border-color: #a93e32; }
 
         .login-btn {
             width: 100%;
@@ -253,13 +253,13 @@
 
         /* Error alert */
         .login-alert {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            border-left: 4px solid #dc2626;
+            background: #faf0ee;
+            border: 1px solid #eccfc9;
+            border-left: 4px solid #a93e32;
             border-radius: var(--radius-sm);
             padding: .75rem 1rem;
             font-size: .85rem;
-            color: #991b1b;
+            color: #8c3226;
             margin-bottom: 1.25rem;
             display: flex; align-items: flex-start; gap: .5rem;
         }

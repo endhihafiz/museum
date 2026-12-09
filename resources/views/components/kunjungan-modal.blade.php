@@ -22,7 +22,7 @@
                 <div class="form-group-modal">
                     <label class="form-label-modal">Tanggal</label>
                     <input type="text" id="tanggalDisplay" class="form-input-modal" readonly
-                        style="background-color: #f3f4f6; cursor: not-allowed; display: block;">
+                        style="background-color: #f0e6d3; cursor: not-allowed; display: block;">
                     <input type="date" id="tanggalInput" class="form-input-modal" style="display: none;"
                         value="{{ date('Y-m-d') }}" max="{{ date('Y-m-d') }}" required>
                 </div>
@@ -58,10 +58,10 @@
                     </div>
                 </div>
 
-                <hr style="margin: 25px 0; border-top: 2px dashed #e5e7eb;">
+                <hr style="margin: 25px 0; border-top: 2px dashed #ddd0b8;">
 
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 style="color: #1e293b; font-weight: 600; margin: 0;">
+                    <h5 style="color: #2c1810; font-weight: 600; margin: 0;">
                         <i class="fas fa-building text-primary me-2"></i>Detail Institusi
                     </h5>
                     <button type="button" class="btn btn-sm btn-outline-primary" onclick="addInstitusiRow()">
@@ -187,14 +187,14 @@
 
     .modal-header {
         padding: 25px 30px;
-        border-bottom: 2px solid #e5e7eb;
+        border-bottom: 2px solid #ddd0b8;
         display: flex;
         justify-content: space-between;
         align-items: center;
     }
 
     .modal-header h3 {
-        color: #1e293b;
+        color: #2c1810;
         font-size: 24px;
         margin: 0;
     }
@@ -204,8 +204,8 @@
         height: 36px;
         border-radius: 50%;
         border: none;
-        background: #fee2e2;
-        color: #991b1b;
+        background: #f7e3de;
+        color: #8c3226;
         cursor: pointer;
         display: flex;
         align-items: center;
@@ -214,7 +214,7 @@
     }
 
     .modal-close:hover {
-        background: #ef4444;
+        background: #a93e32;
         color: white;
     }
 
@@ -228,7 +228,7 @@
 
     .form-label-modal {
         display: block;
-        color: #475569;
+        color: #7a5c4a;
         font-weight: 600;
         margin-bottom: 8px;
         font-size: 14px;
@@ -237,7 +237,7 @@
     .form-input-modal {
         width: 100%;
         padding: 12px 16px;
-        border: 2px solid #e5e7eb;
+        border: 2px solid #ddd0b8;
         border-radius: 10px;
         font-size: 16px;
         transition: all 0.3s ease;
@@ -245,8 +245,8 @@
 
     .form-input-modal:focus {
         outline: none;
-        border-color: #3b82f6;
-        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        border-color: #c9973a;
+        box-shadow: 0 0 0 3px rgba(201, 151, 58, 0.15);
     }
 
     .form-grid {
@@ -257,7 +257,7 @@
 
     .modal-footer {
         padding: 20px 30px;
-        border-top: 2px solid #e5e7eb;
+        border-top: 2px solid #ddd0b8;
         display: flex;
         gap: 15px;
         justify-content: flex-end;
@@ -274,28 +274,28 @@
     }
 
     .btn-cancel {
-        background: #f1f5f9;
-        color: #64748b;
+        background: #f0e6d3;
+        color: #7a5c4a;
     }
 
     .btn-cancel:hover {
-        background: #e2e8f0;
+        background: #ddd0b8;
     }
 
     .btn-submit {
-        background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        background: linear-gradient(135deg, #3d1f0e 0%, #6b3a25 100%);
         color: white;
-        box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        box-shadow: 0 4px 15px rgba(61, 31, 14, 0.3);
     }
 
     .btn-submit:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        box-shadow: 0 6px 20px rgba(61, 31, 14, 0.4);
     }
 
     .import-info {
-        background: #eff6ff;
-        border: 2px solid #bfdbfe;
+        background: #faf3e0;
+        border: 2px solid #ddd0b8;
         border-radius: 10px;
         padding: 20px;
         margin-bottom: 20px;
@@ -304,18 +304,18 @@
     }
 
     .import-info i {
-        color: #3b82f6;
+        color: #a07020;
         font-size: 24px;
     }
 
     .import-info strong {
-        color: #1e40af;
+        color: #3d1f0e;
         display: block;
         margin-bottom: 8px;
     }
 
     .import-info p {
-        color: #475569;
+        color: #7a5c4a;
         margin: 5px 0;
         font-size: 14px;
     }
@@ -324,7 +324,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: #3b82f6;
+        color: #a07020;
         text-decoration: none;
         font-weight: 600;
         margin-top: 10px;
@@ -332,7 +332,7 @@
     }
 
     .link-download:hover {
-        color: #2563eb;
+        color: #3d1f0e;
     }
 
     @media (max-width: 768px) {
@@ -457,7 +457,7 @@
         const rowId = 'inst-row-' + Date.now();
         
         const html = `
-            <div class="row mb-3 align-items-end" id="${rowId}" style="background: #f8fafc; padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+            <div class="row mb-3 align-items-end" id="${rowId}" style="background: #faf6ef; padding: 10px; border-radius: 8px; border: 1px solid #ddd0b8;">
                 <div class="col-md-4">
                     <label class="form-label-modal" style="font-size: 13px;">Kategori</label>
                     <select name="detail_kategori[]" class="form-input-modal" style="padding: 8px; font-size: 14px;" required>
