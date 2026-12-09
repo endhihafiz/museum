@@ -326,17 +326,37 @@ textarea { cursor: text; }
     box-shadow: var(--shadow-sm);
 }
 
-.top-navbar .breadcrumb { margin: 0; }
+.top-navbar .breadcrumb { margin: 0; align-items: center; line-height: 1; }
+
+/* Item breadcrumb dibuat flex agar ikon, teks, dan pemisah duduk tepat
+   di tengah vertikal pada satu garis lurus. Sebelumnya kontennya inline
+   mengikuti baseline teks (line-height warisan 1,5) sementara ikon
+   Font Awesome adalah inline-block ber-line-height 1, dan pemisah "/"
+   Bootstrap dirender sebagai float — hasilnya baris judul topbar
+   terlihat agak menceng / tidak segaris. */
+.breadcrumb-item { display: flex; align-items: center; }
 
 .breadcrumb-item a {
     color: var(--museum-brown-mid);
     text-decoration: none; font-size: .875rem;
     transition: color .2s;
+    display: inline-flex; align-items: center; line-height: 1;
 }
 
 .breadcrumb-item a:hover { color: var(--museum-gold); }
-.breadcrumb-item.active { color: var(--museum-text); font-size: .875rem; font-weight: 500; }
-.breadcrumb-item + .breadcrumb-item::before { color: var(--museum-border); }
+.breadcrumb-item.active { color: var(--museum-text); font-size: .875rem; font-weight: 500; line-height: 1; }
+
+/* Pemisah breadcrumb: chevron kanan kecil Font Awesome menggantikan "/"
+   bawaan Bootstrap, warnanya tetap nada pudar yang sama seperti sebelumnya */
+.breadcrumb-item + .breadcrumb-item::before {
+    float: none;
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f054";
+    font-size: .58rem;
+    line-height: 1;
+    color: var(--museum-border);
+}
 
 /* Navbar Divider */
 .navbar-divider {
