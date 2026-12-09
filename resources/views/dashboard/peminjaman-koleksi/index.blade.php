@@ -86,7 +86,7 @@
                                                     <i class="fas fa-edit"></i>
                                                 </a>
                                                 <button type="button" class="btn btn-sm btn-danger"
-                                                    onclick="openDeleteModal('{{ route('peminjaman-koleksi.destroy', $peminjaman) }}')"
+                                                    data-delete-trigger data-delete-action="{{ route('peminjaman-koleksi.destroy', $peminjaman) }}" data-delete-name="data peminjaman koleksi atas nama {{ $peminjaman->peminjam?->nama }}"
                                                     title="Hapus">
                                                     <i class="fas fa-trash"></i>
                                                 </button>
@@ -156,27 +156,6 @@
         </div>
     </div>
 
-    <!-- Delete Modal -->
-    <div class="modal fade" id="deleteModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Konfirmasi Hapus</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Apakah Anda yakin ingin menghapus data peminjaman ini?</p>
-                </div>
-                <div class="modal-footer">
-                    <form id="deleteForm" method="POST">
-                        @csrf @method('DELETE')
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-danger">Hapus</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
 @push('scripts')
@@ -187,10 +166,6 @@
         document.querySelectorAll("#dataTable tbody tr").forEach(r => {
             r.style.display = r.textContent.toLowerCase().includes(s) ? "" : "none";
         });
-    }
-    function openDeleteModal(action) {
-        document.getElementById('deleteForm').action = action;
-        new bootstrap.Modal(document.getElementById('deleteModal')).show();
     }
 </script>
 @endpush

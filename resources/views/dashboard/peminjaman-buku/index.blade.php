@@ -147,7 +147,7 @@
                                                 <i class="fas fa-edit"></i>
                                             </a>
                                             <button type="button" class="btn btn-sm btn-danger"
-                                                onclick="openDeleteModal('{{ route('peminjaman-buku.destroy', $peminjaman) }}', '{{ $peminjaman->peminjam?->nama }}')"
+                                                data-delete-trigger data-delete-action="{{ route('peminjaman-buku.destroy', $peminjaman) }}" data-delete-name="data peminjaman buku atas nama {{ $peminjaman->peminjam?->nama }}"
                                                 title="Hapus">
                                                 <i class="fas fa-trash"></i>
                                             </button>
@@ -185,27 +185,6 @@
     </div>
 
     <!-- Modal Hapus -->
-    <div class="modal fade" id="deleteModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header border-0 bg-danger bg-opacity-10">
-                    <h5 class="modal-title fw-bold"><i class="fas fa-exclamation-triangle text-danger me-2"></i>Konfirmasi Hapus</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <form id="deleteForm" method="POST">
-                    @csrf @method('DELETE')
-                    <div class="modal-body">
-                        <p>Hapus data peminjaman buku dari <strong id="deleteItemName"></strong>?</p>
-                        <p class="text-muted small">Data yang dihapus tidak dapat dikembalikan.</p>
-                    </div>
-                    <div class="modal-footer border-0">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-danger"><i class="fas fa-trash me-1"></i>Hapus</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
 @endsection
 
 @push('scripts')
@@ -220,11 +199,6 @@
     function changePerPage(val) {
         const p = new URLSearchParams(window.location.search);
         p.set('per_page', val); window.location.search = p.toString();
-    }
-    function openDeleteModal(url, name) {
-        document.getElementById('deleteForm').action = url;
-        document.getElementById('deleteItemName').textContent = name;
-        new bootstrap.Modal(document.getElementById('deleteModal')).show();
     }
 </script>
 @endpush

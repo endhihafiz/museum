@@ -116,7 +116,7 @@
                         <i class="fas fa-edit me-2"></i>Edit Data
                     </a>
                     <button type="button" class="btn btn-danger"
-                        onclick="openDeleteModal('{{ route('peminjaman-koleksi.destroy', $peminjamanKoleksi) }}', '{{ $peminjamanKoleksi->peminjam?->nama }}')">
+                        data-delete-trigger data-delete-action="{{ route('peminjaman-koleksi.destroy', $peminjamanKoleksi) }}" data-delete-name="data peminjaman koleksi atas nama {{ $peminjamanKoleksi->peminjam?->nama }}">
                         <i class="fas fa-trash me-2"></i>Hapus Data
                     </button>
                 </div>
@@ -159,36 +159,5 @@
         </div>
     </div>
 
-    <div class="modal fade" id="deleteModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Konfirmasi Hapus</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Apakah Anda yakin ingin menghapus data peminjaman koleksi milik: <strong id="deleteItemName"></strong>?</p>
-                    <p class="text-danger small">Aksi ini tidak dapat dibatalkan!</p>
-                </div>
-                <div class="modal-footer">
-                    <form id="deleteForm" method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-danger">Hapus</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
-@push('scripts')
-<script>
-    function openDeleteModal(action, name) {
-        document.getElementById('deleteForm').action = action;
-        document.getElementById('deleteItemName').textContent = name;
-        new bootstrap.Modal(document.getElementById('deleteModal')).show();
-    }
-</script>
-@endpush
