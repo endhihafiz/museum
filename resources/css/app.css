@@ -1437,3 +1437,117 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
 .sidebar.collapsed .nav-group-items {
     max-height: none; margin: .15rem .75rem 0; padding-left: 0; border-left: 0;
 }
+
+/* ===================================================
+   POLISH LANJUTAN (2026-12-18) — grafik, kartu, tabel
+   Halus saja: simple tapi bagus, satu aksen emerald.
+   =================================================== */
+
+/* Kartu KPI: angkat halus saat hover, ikon membesar sedikit */
+.stat-card, .summary-card {
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    height: 100%;
+}
+.stat-card:hover, .summary-card:hover {
+    transform: translateY(-4px);
+    border-color: #cdeadd;
+}
+.stat-card .stat-icon { transition: transform .25s ease, background .25s ease; }
+.stat-card:hover .stat-icon { transform: scale(1.08) rotate(-4deg); }
+.stat-card .stat-label {
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+}
+.stat-card .stat-sub { font-size: .82rem; }
+
+/* Kartu umum: bayangan lembut berlapis */
+.card {
+    box-shadow: 0 1px 2px rgba(18,60,44,.04), 0 10px 30px rgba(18,60,44,.05);
+    transition: box-shadow .25s ease;
+}
+.card-header { background: #fff; }
+.section-title { font-family: 'Inter', sans-serif; color: var(--museum-text); }
+.section-title::after { background: linear-gradient(90deg, #cdeadd, transparent); }
+.section-title i, .text-museum-gold { color: #0e9f6e !important; }
+
+/* Grafik: wadah lega, tombol Total/Kategori jadi pil tersegmentasi */
+.chart-container { min-height: 300px; padding: 1.25rem 1.4rem 1rem; }
+.btn-group .btn { box-shadow: none !important; }
+.btn-group .btn + .btn { margin-left: .35rem; }
+
+/* Tabel modul: kepala lengket saat gulir, baris lega, angka tabular */
+.table-responsive { border-radius: 18px; }
+.table { font-variant-numeric: tabular-nums; margin-bottom: 0; }
+.table thead th {
+    position: sticky; top: 0; z-index: 2;
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .07em; text-transform: uppercase;
+    white-space: nowrap;
+}
+.table thead th:first-child { border-top-left-radius: 14px; }
+.table thead th:last-child { border-top-right-radius: 14px; }
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody td { vertical-align: middle; color: #2c3a33; }
+.table-hover tbody tr:hover td { color: var(--museum-text); }
+
+/* Toolbar pencarian/filter: input lebih lega, fokus emerald lembut */
+.form-control::placeholder { color: #9db3a8; }
+.form-label { font-weight: 600; font-size: .85rem; color: #46554d; }
+
+/* Tombol aksi kecil di tabel: bulat, hover terangkat */
+.btn-sm { padding: .38rem .9rem; font-size: .82rem; }
+.table .btn { transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.table .btn:hover { transform: translateY(-1px); }
+
+/* Badge status: titik kecil penanda makna */
+.badge-tema-positif::before, .badge-tema-peringatan::before,
+.badge-tema-bahaya::before, .badge-tema-abu::before {
+    content: ''; display: inline-block;
+    width: 6px; height: 6px; border-radius: 50%;
+    margin-right: .45em; vertical-align: 1px;
+    background: currentColor; opacity: .75;
+}
+
+/* Modal & dropdown: muncul halus */
+.modal.fade .modal-dialog { transform: translateY(14px) scale(.98); transition: transform .25s ease; }
+.modal.show .modal-dialog { transform: none; }
+.dropdown-menu { padding: .45rem; animation: dropdownIn .18s ease; }
+@keyframes dropdownIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* Pagination: pil berjarak */
+.pagination { gap: .35rem; }
+.page-link { min-width: 38px; text-align: center; font-weight: 600; }
+
+/* Keadaan kosong lebih ramah */
+.empty-state { padding: 3.5rem 1rem; }
+.empty-state-icon { width: 72px; height: 72px; font-size: 1.7rem; }
+
+/* Aksi cepat dashboard */
+.quick-action { border-radius: 18px; }
+.quick-action:hover {
+    border-color: #b9d8c8; background: #f0faf5;
+    box-shadow: 0 10px 24px rgba(18,60,44,.08); color: var(--museum-text);
+}
+.quick-action-icon { border-radius: 14px; background: var(--museum-gold-pale) !important; }
+.quick-action-icon i { color: #0e7a55 !important; }
+.quick-action-title { font-weight: 700; }
+
+/* Hero dashboard: cincin dekoratif kedua */
+.dash-hero::before {
+    content: ''; position: absolute; right: 150px; bottom: -120px;
+    width: 220px; height: 220px; border-radius: 50%;
+    border: 36px solid rgba(255,255,255,.07);
+}
+
+/* Responsif: KPI & hero mengecil rapi di HP */
+@media (max-width: 576px) {
+    .dash-hero { padding: 1.4rem 1.25rem; border-radius: 22px; }
+    .dash-hero h2 { font-size: 1.3rem; }
+    .stat-card { padding: 1.1rem; border-radius: 20px; }
+    .stat-card .stat-value { font-size: 1.9rem; }
+    .chart-container { min-height: 240px; padding: 1rem .75rem .5rem; }
+    .card-header { padding: 1rem 1.1rem; }
+}

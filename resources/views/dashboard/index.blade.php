@@ -247,15 +247,20 @@ const chartDefaults = {
     plugins: {
         legend: { display: false },
         tooltip: {
-            backgroundColor: '#fff',
-            titleColor: 'var(--museum-brown)',
-            bodyColor: '#666',
-            borderColor: 'rgba(14,159,110,.3)',
-            borderWidth: 1,
+            backgroundColor: '#0c2b21',
+            titleColor: '#a7f3d0',
+            titleFont: { size: 11, weight: '600' },
+            bodyColor: '#fff',
+            bodyFont: { size: 13, weight: '700' },
+            borderWidth: 0,
+            cornerRadius: 12,
             padding: 12,
             displayColors: false,
+            callbacks: { label: (item) => item.parsed.y + ' pengunjung' },
         }
     },
+    interaction: { mode: 'index', intersect: false },
+    animation: { duration: 700, easing: 'easeOutQuart' },
     scales: {
         x: {
             grid: { display: false },
@@ -288,6 +293,11 @@ function renderChart() {
         const labels = rawChartData.map(d => d.tanggal);
         const values = rawChartData.map(d => d.total);
 
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.clientHeight || 300);
+        grad.addColorStop(0, 'rgba(18,185,129,.38)');
+        grad.addColorStop(1, 'rgba(18,185,129,.02)');
+
         currentChart = new Chart(canvas, {
             type: 'line',
             data: {
@@ -295,13 +305,15 @@ function renderChart() {
                 datasets: [{
                     data: values,
                     borderColor: museumGold,
-                    backgroundColor: 'rgba(14,159,110,.10)',
-                    borderWidth: 2.5,
+                    backgroundColor: grad,
+                    borderWidth: 3,
                     fill: true,
-                    tension: .4,
-                    pointBackgroundColor: museumGold,
-                    pointRadius: 4,
+                    tension: .45,
+                    pointRadius: 0,
                     pointHoverRadius: 6,
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: museumGold,
+                    pointHoverBorderWidth: 3,
                 }]
             },
             options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { display: false } } }
@@ -309,7 +321,7 @@ function renderChart() {
     } else {
         const categories = [...new Set(rawCategoryData.map(d => d.kategori))];
         const dates      = [...new Set(rawCategoryData.map(d => d.tanggal))].sort();
-        const colors     = ['#0e9f6e','#0c2b21','#34d399','#f59e0b','#ef4444','#3b82f6'];
+        const colors     = ['#0e9f6e','#0c2b21','#34d399','#f59e0b','#38bdf8','#a78bfa'];
 
         const datasets = categories.map((cat, i) => ({
             label: cat,
@@ -319,7 +331,7 @@ function renderChart() {
             }),
             borderColor: colors[i % colors.length],
             backgroundColor: colors[i % colors.length] + '20',
-            borderWidth: 2, fill: false, tension: .35, pointRadius: 3,
+            borderWidth: 2.5, fill: false, tension: .4, pointRadius: 0, pointHoverRadius: 5, pointHoverBackgroundColor: '#fff', pointHoverBorderWidth: 2.5,
         }));
 
         currentChart = new Chart(canvas, {
