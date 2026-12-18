@@ -1552,9 +1552,10 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
     .card-header { padding: 1rem 1.1rem; }
 }
 
-/* Kartu KPI: dasar putih semua, hover jadi emerald penuh.
-   Peminjaman Aktif (stat-green) tidak lagi hijau sendiri;
-   pola hover yang sama untuk semua kartu agar konsisten. */
+/* Kartu KPI: dasar putih semua, hover emerald sangat muda.
+   Hover emerald penuh terasa terlalu kontras, jadi diganti
+   gradasi halus: teks tetap gelap, aksen ikon emerald,
+   kartu terangkat dengan bayangan lembut. */
 .stat-card {
     transition: transform .25s ease, box-shadow .25s ease,
         border-color .25s ease, background .3s ease, color .3s ease;
@@ -1574,21 +1575,23 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
 
 .stat-card:hover,
 a.stat-card-link:focus-visible .stat-card {
-    background: linear-gradient(135deg, #0c7a55, #12b981) !important;
-    border-color: transparent;
+    background: linear-gradient(135deg, #f2fbf6, #e2f5ea) !important;
+    border-color: #b9e2cc;
+    box-shadow: 0 14px 34px rgba(14,122,85,.13) !important;
 }
 .stat-card:hover .stat-icon,
 a.stat-card-link:focus-visible .stat-card .stat-icon {
-    background: rgba(255,255,255,.2) !important; color: #fff !important;
+    background: #c9f0dd !important; color: #0b6e4c !important;
 }
-.stat-card:hover .stat-label, .stat-card:hover .stat-sub,
-a.stat-card-link:focus-visible .stat-card .stat-label,
-a.stat-card-link:focus-visible .stat-card .stat-sub { color: rgba(255,255,255,.8); }
+.stat-card:hover .stat-label,
+a.stat-card-link:focus-visible .stat-card .stat-label { color: #0b6e4c; }
 .stat-card:hover .stat-value,
-a.stat-card-link:focus-visible .stat-card .stat-value { color: #fff; }
+a.stat-card-link:focus-visible .stat-card .stat-value { color: var(--museum-text); }
+.stat-card:hover .stat-sub,
+a.stat-card-link:focus-visible .stat-card .stat-sub { color: var(--museum-text-muted); }
 .stat-card:hover .stat-sub a,
 a.stat-card-link:focus-visible .stat-card .stat-sub a {
-    color: #fff; border-bottom-color: rgba(255,255,255,.55);
+    color: #0e7a55; border-bottom-color: rgba(14,122,85,.55);
 }
 .stat-card:hover::after,
-a.stat-card-link:focus-visible .stat-card::after { background: rgba(255,255,255,.08); }
+a.stat-card-link:focus-visible .stat-card::after { background: rgba(14,159,110,.10); }
