@@ -111,6 +111,9 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
         Route::get('/template', [PeminjamanRuangController::class, 'downloadTemplate'])->name('template');
         Route::get('/export', [PeminjamanRuangController::class, 'export'])->name('export');
         Route::post('/import', [PeminjamanRuangController::class, 'import'])->name('import');
+        // Kembalikan satu klik dari daftar (otorisasi sama seperti edit:
+        // grup auth + role:admin,petugas di atas)
+        Route::patch('/{peminjamanRuang}/kembalikan', [PeminjamanRuangController::class, 'kembalikan'])->name('kembalikan');
     });
     Route::resource('peminjaman-ruang', PeminjamanRuangController::class);
 
@@ -120,12 +123,14 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
         Route::get('/template', [PeminjamanKoleksiController::class, 'downloadTemplate'])->name('template');
         Route::get('/export', [PeminjamanKoleksiController::class, 'export'])->name('export');
         Route::post('/import', [PeminjamanKoleksiController::class, 'import'])->name('import');
+        Route::patch('/{peminjamanKoleksi}/kembalikan', [PeminjamanKoleksiController::class, 'kembalikan'])->name('kembalikan');
     });
     Route::resource('peminjaman-koleksi', PeminjamanKoleksiController::class);
 
     // Peminjaman Buku Routes
     Route::prefix('peminjaman-buku')->name('peminjaman-buku.')->group(function () {
         Route::get('/export', [PeminjamanBukuController::class, 'export'])->name('export');
+        Route::patch('/{peminjamanBuku}/kembalikan', [PeminjamanBukuController::class, 'kembalikan'])->name('kembalikan');
     });
     Route::resource('peminjaman-buku', PeminjamanBukuController::class);
 

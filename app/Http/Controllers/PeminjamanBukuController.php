@@ -280,6 +280,43 @@ class PeminjamanBukuController extends Controller
         }
     }
 
+    /**
+     * Kembalikan satu klik dari daftar: status menjadi 'dikembalikan',
+     * tanggal kembali aktual diisi hari ini, dan stok buku bertambah 1
+     * seperti transisi aktif -> dikembalikan pada update(). Idempoten:
+     * yang sudah dikembalikan tidak menambah stok lagi.
+     */
+    public function kembalikan(PeminjamanBuku $peminjamanBuku)
+    {
+        $berhasil = DB::transaction(function () use ($peminjamanBuku) {
+            $terkunci = PeminjamanBuku::lockForUpdate()->findOrFail($peminjamanBuku->id);
+
+            if ($terkunci->status === 'dikembalikan') {
+                return false;
+            }
+
+            if ($terkunci->status === 'dipinjam') {
+                $this->tambahStokBuku((int) $terkunci->koleksi_buku_id);
+            }
+
+            $terkunci->update([
+                'status'                 => 'dikembalikan',
+                'tanggal_kembali_aktual' => Carbon::today(),
+            ]);
+            $peminjamanBuku->refresh();
+
+            return true;
+        });
+
+        if (! $berhasil) {
+            return redirect()->back()->with('error', 'Peminjaman buku ini sudah dikembalikan.');
+        }
+
+        LogAktivitas::catat('diubah', $peminjamanBuku, LogAktivitas::deskripsi('diubah', 'peminjaman buku', $peminjamanBuku));
+
+        return redirect()->back()->with('success', 'Peminjaman buku berhasil dikembalikan.');
+    }
+
     public function destroy(PeminjamanBuku $peminjamanBuku)
     {
         try {

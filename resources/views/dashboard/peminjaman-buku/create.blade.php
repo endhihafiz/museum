@@ -18,6 +18,9 @@
             <div class="card-body p-4">
                 <form action="{{ route('peminjaman-buku.store') }}" method="POST">
                     @csrf
+                    {{-- Peminjaman baru selalu berstatus Dipinjam; status
+                         diubah lewat Edit / tombol Kembalikan di daftar. --}}
+                    <input type="hidden" name="status" value="dipinjam">
                     <div class="row">
                         <div class="col-md-6 mb-4">
                             <label for="peminjam_id" class="form-label fw-bold">
@@ -51,7 +54,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="col-md-4 mb-4">
+                        <div class="col-md-6 mb-4">
                             <label for="tanggal_pinjam" class="form-label fw-bold">
                                 <i class="fas fa-calendar-check text-info me-1"></i>Tanggal Pinjam <span class="text-danger">*</span>
                             </label>
@@ -60,25 +63,20 @@
                                 value="{{ old('tanggal_pinjam', date('Y-m-d')) }}" required>
                             @error('tanggal_pinjam') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
-                        <div class="col-md-4 mb-4">
+                        <div class="col-md-6 mb-4">
                             <label for="tanggal_kembali" class="form-label fw-bold">
                                 <i class="fas fa-calendar-times text-warning me-1"></i>Tanggal Kembali (Jatuh Tempo)
                             </label>
                             <input type="date" class="form-control @error('tanggal_kembali') is-invalid @enderror"
                                 id="tanggal_kembali" name="tanggal_kembali"
                                 value="{{ old('tanggal_kembali') }}">
+                            <div class="d-flex flex-wrap gap-1 mt-2" aria-label="Isi cepat tanggal kembali">
+                                @foreach([7, 14, 30] as $hari)
+                                    <button type="button" class="btn btn-sm rounded-pill" style="border:1px solid #0e7a55;color:#0e7a55"
+                                        data-tambah-hari="{{ $hari }}" title="Tanggal kembali {{ $hari }} hari dari tanggal peminjaman">+{{ $hari }} hari</button>
+                                @endforeach
+                            </div>
                             @error('tanggal_kembali') <div class="invalid-feedback">{{ $message }}</div> @enderror
-                        </div>
-                        <div class="col-md-4 mb-4">
-                            <label for="status" class="form-label fw-bold">
-                                <i class="fas fa-info-circle text-danger me-1"></i>Status <span class="text-danger">*</span>
-                            </label>
-                            <select class="form-select @error('status') is-invalid @enderror"
-                                id="status" name="status" required>
-                                <option value="dipinjam"     {{ old('status','dipinjam')=='dipinjam'?'selected':'' }}>Dipinjam</option>
-                                <option value="dikembalikan" {{ old('status')=='dikembalikan'?'selected':'' }}>Dikembalikan</option>
-                            </select>
-                            @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
                         </div>
                     </div>
                     <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
@@ -95,3 +93,26 @@
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+    // Tombol cepat +7/+14/+30 hari: tanggal kembali = tanggal peminjaman
+    // (atau hari ini bila kosong) ditambah jumlah hari tersebut.
+    document.querySelectorAll('[data-tambah-hari]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const pinjam = document.getElementById('tanggal_pinjam');
+            const kembali = document.getElementById('tanggal_kembali');
+            let dasar = new Date();
+            if (pinjam && pinjam.value) {
+                const bagian = pinjam.value.split('-').map(Number);
+                const parsed = new Date(bagian[0], bagian[1] - 1, bagian[2]);
+                if (!isNaN(parsed)) dasar = parsed;
+            }
+            dasar.setDate(dasar.getDate() + parseInt(btn.dataset.tambahHari, 10));
+            const pad = n => String(n).padStart(2, '0');
+            kembali.value = dasar.getFullYear() + '-' + pad(dasar.getMonth() + 1) + '-' + pad(dasar.getDate());
+            kembali.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+    });
+</script>
+@endpush

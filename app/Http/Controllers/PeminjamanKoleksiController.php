@@ -11,6 +11,7 @@ use App\Exports\PeminjamanKoleksiExport;
 use App\Imports\PeminjamanKoleksiImport;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 
 class PeminjamanKoleksiController extends Controller
@@ -268,6 +269,43 @@ class PeminjamanKoleksiController extends Controller
 
         return redirect()->route('peminjaman-koleksi.index')
             ->with('success', 'Data peminjaman koleksi berhasil diperbarui.');
+    }
+
+    /**
+     * Kembalikan satu klik dari daftar: status menjadi 'dikembalikan' dan
+     * tanggal kembali aktual diisi hari ini, lalu status koleksi di data
+     * master disinkronkan seperti pada update() — koleksi kembali ke
+     * status_sebelum_dipinjam (mis. 'dipamerkan') lewat
+     * KoleksiMuseum::sinkronkanStatusPeminjaman(), karena tidak ada
+     * observer/booted yang menjalankannya otomatis. Idempoten.
+     */
+    public function kembalikan(PeminjamanKoleksi $peminjamanKoleksi)
+    {
+        $berhasil = DB::transaction(function () use ($peminjamanKoleksi) {
+            $terkunci = PeminjamanKoleksi::lockForUpdate()->findOrFail($peminjamanKoleksi->id);
+
+            if ($terkunci->status === 'dikembalikan') {
+                return false;
+            }
+
+            $terkunci->update([
+                'status'                 => 'dikembalikan',
+                'tanggal_kembali_aktual' => Carbon::today(),
+            ]);
+            $peminjamanKoleksi->refresh();
+
+            $terkunci->koleksiMuseum?->sinkronkanStatusPeminjaman();
+
+            return true;
+        });
+
+        if (! $berhasil) {
+            return redirect()->back()->with('error', 'Peminjaman koleksi ini sudah dikembalikan.');
+        }
+
+        LogAktivitas::catat('diubah', $peminjamanKoleksi, LogAktivitas::deskripsi('diubah', 'peminjaman koleksi', $peminjamanKoleksi));
+
+        return redirect()->back()->with('success', 'Peminjaman koleksi berhasil dikembalikan.');
     }
 
     /**

@@ -8,6 +8,7 @@ use App\Models\Peminjam;
 use App\Models\Ruang;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Exports\PeminjamanRuangExport;
@@ -297,6 +298,38 @@ class PeminjamanRuangController extends Controller
             return redirect()->back()
                 ->with('error', 'Gagal memperbarui: ' . $e->getMessage())->withInput();
         }
+    }
+
+    /**
+     * Kembalikan satu klik dari daftar: status menjadi 'dikembalikan' dan
+     * tanggal kembali aktual diisi hari ini. Idempoten: yang sudah
+     * dikembalikan tidak diubah lagi (tanggal aktual lama dipertahankan).
+     */
+    public function kembalikan(PeminjamanRuang $peminjamanRuang)
+    {
+        $berhasil = DB::transaction(function () use ($peminjamanRuang) {
+            $terkunci = PeminjamanRuang::lockForUpdate()->findOrFail($peminjamanRuang->id);
+
+            if ($terkunci->status === 'dikembalikan') {
+                return false;
+            }
+
+            $terkunci->update([
+                'status'                  => 'dikembalikan',
+                'tanggal_kembali_aktual'  => Carbon::today(),
+            ]);
+            $peminjamanRuang->refresh();
+
+            return true;
+        });
+
+        if (! $berhasil) {
+            return redirect()->back()->with('error', 'Peminjaman ruang ini sudah dikembalikan.');
+        }
+
+        LogAktivitas::catat('diubah', $peminjamanRuang, LogAktivitas::deskripsi('diubah', 'peminjaman ruang', $peminjamanRuang));
+
+        return redirect()->back()->with('success', 'Peminjaman ruang berhasil dikembalikan.');
     }
 
     /**
