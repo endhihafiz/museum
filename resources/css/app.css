@@ -1595,3 +1595,64 @@ a.stat-card-link:focus-visible .stat-card .stat-sub a {
 }
 .stat-card:hover::after,
 a.stat-card-link:focus-visible .stat-card::after { background: rgba(14,159,110,.10); }
+
+/* Kunjungan Hari Ini: tombol tambah kategori pill emerald lembut seragam */
+.quick-add-pill {
+    background: #ecfdf5; border: 1px solid #b9e2cc; color: #065f46;
+    font-weight: 600; padding: .55rem 1.1rem;
+    display: inline-flex; align-items: center; gap: .45rem;
+    transition: background .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.quick-add-pill:hover, .quick-add-pill:focus-visible {
+    background: #d1fae5; border-color: #0e9f6e; color: #065f46;
+    transform: translateY(-1px); box-shadow: 0 6px 14px rgba(14,122,85,.14);
+}
+.quick-add-pill .fa-plus { font-size: .8em; opacity: .75; }
+
+/* Tabel kunjungan: angka nol redup, total menonjol emerald */
+.kunjungan-nol { opacity: .35; font-variant-numeric: tabular-nums; }
+.kunjungan-total {
+    background-color: #0e7a55; color: #fff; font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Toolbar Excel seragam: tombol dropdown kecil terang outline emerald,
+   berdampingan dengan tombol utama Tambah (temuan UX 5) */
+.excel-menu { vertical-align: middle; }
+.excel-menu-btn {
+    background: #fff;
+    border: 1px solid #b9d8c8;
+    color: #0e7a55;
+    padding: .5rem 1.05rem;
+    font-size: .9rem;
+    font-weight: 600;
+}
+.excel-menu-btn:hover, .excel-menu-btn:focus-visible, .excel-menu-btn.show {
+    background: #f0faf5;
+    border-color: #0e9f6e;
+    color: #0b6e4c;
+}
+.excel-menu .dropdown-item i { width: 1.1rem; text-align: center; color: #0e7a55; }
+
+/* Aksi tabel berlabel teks kecil di samping ikon, urutan & warna konsisten:
+   Lihat outline emerald/abu, Edit emerald lembut, Hapus merah lembut,
+   Kembalikan emerald solid sebagai aksi utama baris (temuan UX 7) */
+.btn-aksi {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .32rem .72rem;
+    font-size: .78rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    border: 1px solid transparent;
+}
+.btn-aksi-lihat { background: #fff; border-color: #b9d8c8; color: #0e7a55; }
+.btn-aksi-lihat:hover { background: #f0faf5; border-color: #0e9f6e; color: #0b6e4c; }
+.btn-aksi-edit { background: #d1fae5; color: #065f46; }
+.btn-aksi-edit:hover { background: #a7f3d0; color: #064e3b; }
+.btn-aksi-hapus { background: #fee2e2; color: #991b1b; }
+.btn-aksi-hapus:hover { background: #fecaca; color: #7f1d1d; }
+.btn-aksi-kembalikan { background: #0e7a55; color: #fff; }
+.btn-aksi-kembalikan:hover { background: #0b6e4c; color: #fff; }

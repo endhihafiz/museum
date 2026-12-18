@@ -26,7 +26,6 @@
         border-radius: 50%;
     }
     .summary-value { font-size: 1.75rem; font-weight: 700; margin: 0.35rem 0; }
-    .action-btn { padding: 0.35rem 0.75rem; font-size: 0.85rem; margin: 0 0.25rem; }
     .pagination { margin: 0; flex-wrap: wrap; gap: 0.5rem; }
     .pagination .page-link {
         border: 1px solid #ddd0b8; border-radius: 6px;
@@ -44,6 +43,8 @@
     <x-page-header icon="fa-users" title="Data Peminjam">
         Kelola data peminjam museum yang terdaftar
         <x-slot:actions>
+            <x-excel-menu class="me-2"
+                :export-url="route('peminjam.export', request()->only(['search']))" />
             @auth
                     <a href="{{ route('peminjam.create') }}" class="btn btn-success">
                         <i class="fas fa-plus me-2"></i>Tambah Peminjam
@@ -86,11 +87,6 @@
                         <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50 per halaman</option>
                     </select>
                 </div>
-                <div class="col-md-3">
-                    <a href="{{ route('peminjam.export', request()->only(['search'])) }}" class="btn btn-success w-100">
-                        <i class="fas fa-file-excel me-1"></i>Export Excel
-                    </a>
-                </div>
             </div>
         </div>
     </div>
@@ -109,7 +105,7 @@
                                 <th style="width:13%">No HP</th>
                                 <th style="width:16%">Instansi</th>
                                 <th style="width:21%">Alamat</th>
-                                <th class="pe-4 text-center" style="width:11%">Aksi</th>
+                                <th class="pe-4 text-center" style="width:11%;min-width:190px">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -133,13 +129,13 @@
                                         <div class="d-flex justify-content-center gap-1">
                                             @auth
                                                     <a href="{{ route('peminjam.edit', $peminjam) }}"
-                                                        class="btn btn-sm btn-warning action-btn" title="Edit">
-                                                        <i class="fas fa-edit"></i>
+                                                        class="btn btn-aksi btn-aksi-edit" title="Edit">
+                                                        <i class="fas fa-edit"></i> Edit
                                                     </a>
-                                                    <button type="button" class="btn btn-sm btn-danger action-btn"
+                                                    <button type="button" class="btn btn-aksi btn-aksi-hapus"
                                                         data-delete-trigger data-delete-action="{{ route('peminjam.destroy', $peminjam) }}" data-delete-name="data peminjam {{ $peminjam->nama }}"
                                                         title="Hapus">
-                                                        <i class="fas fa-trash"></i>
+                                                        <i class="fas fa-trash"></i> Hapus
                                                     </button>
                                             @endauth
                                         </div>

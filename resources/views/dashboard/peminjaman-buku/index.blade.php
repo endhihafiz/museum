@@ -17,6 +17,8 @@
         Kelola data peminjaman buku perpustakaan museum
         <x-slot:actions>
             @auth
+                <x-excel-menu class="me-2"
+                    :export-url="route('peminjaman-buku.export', array_merge(request()->only(['start_date', 'end_date', 'search']), ['tab' => $tab]))" />
                 <a href="{{ route('peminjaman-buku.create') }}" class="btn btn-success">
                     <i class="fas fa-plus me-2"></i>Tambah Peminjaman
                 </a>
@@ -76,7 +78,7 @@
     @php
         $queryTambahan = array_filter(['tab' => $tab !== 'semua' ? $tab : null, 'per_page' => request('per_page')], fn($v) => $v !== null && $v !== '');
     @endphp
-    <x-filter-periode route="peminjaman-buku" :tab="$tab" :query="$queryTambahan" :export-only="['start_date', 'end_date', 'search']" search-placeholder="Cari peminjam, judul buku..." search-max="300px">
+    <x-filter-periode route="peminjaman-buku" :tab="$tab" :query="$queryTambahan" search-placeholder="Cari peminjam, judul buku..." search-max="300px">
         <x-slot:form-extra>
             @if($tab !== 'semua') <input type="hidden" name="tab" value="{{ $tab }}"> @endif
             @if(request('per_page')) <input type="hidden" name="per_page" value="{{ request('per_page') }}"> @endif
@@ -107,7 +109,7 @@
                                 <th style="width:13%">Tgl Pinjam</th>
                                 <th style="width:13%">Tgl Kembali</th>
                                 <th style="width:10%">Status</th>
-                                <th class="pe-4 text-center" style="width:12%">Aksi</th>
+                                <th class="pe-4 text-center" style="width:20%;min-width:300px">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -140,16 +142,23 @@
                                     </span>
                                 </td>
                                 <td class="pe-4 text-center" onclick="event.stopPropagation()">
-                                    <div class="d-flex justify-content-center gap-1">
+                                    <div class="d-flex justify-content-center gap-1 flex-wrap">
                                         @auth
+                                            @if($peminjaman->status !== 'dikembalikan')
+                                                    <button type="button" class="btn btn-aksi btn-aksi-kembalikan"
+                                                        data-kembalikan-trigger data-kembalikan-action="{{ route('peminjaman-buku.kembalikan', $peminjaman) }}" data-kembalikan-name="peminjaman buku {{ $peminjaman->koleksiBuku?->judul }} atas nama {{ $peminjaman->peminjam?->nama }}"
+                                                        title="Kembalikan">
+                                                        <i class="fas fa-rotate-left"></i> Kembalikan
+                                                    </button>
+                                            @endif
                                             <a href="{{ route('peminjaman-buku.edit', $peminjaman) }}"
-                                                class="btn btn-sm btn-warning" title="Edit">
-                                                <i class="fas fa-edit"></i>
+                                                class="btn btn-aksi btn-aksi-edit" title="Edit">
+                                                <i class="fas fa-edit"></i> Edit
                                             </a>
-                                            <button type="button" class="btn btn-sm btn-danger"
+                                            <button type="button" class="btn btn-aksi btn-aksi-hapus"
                                                 data-delete-trigger data-delete-action="{{ route('peminjaman-buku.destroy', $peminjaman) }}" data-delete-name="data peminjaman buku atas nama {{ $peminjaman->peminjam?->nama }}"
                                                 title="Hapus">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="fas fa-trash"></i> Hapus
                                             </button>
                                         @endauth
                                     </div>
@@ -185,6 +194,36 @@
     </div>
 
     <!-- Modal Hapus -->
+
+    <!-- Modal Konfirmasi Kembalikan (satu klik dari baris tabel) -->
+    <div class="modal fade" id="kembalikanModal" tabindex="-1" aria-labelledby="kembalikanModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0" style="background:#e6f6ef">
+                    <h5 class="modal-title fw-bold" id="kembalikanModalLabel" style="color:#0e7a55">
+                        <i class="fas fa-rotate-left me-2"></i>Konfirmasi Pengembalian
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form id="kembalikanForm" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <div class="modal-body">
+                        <p class="mb-2">Tandai <strong id="kembalikanItemName"></strong> sebagai <strong>dikembalikan</strong>?</p>
+                        <p class="text-muted small mb-0">Tanggal kembali aktual akan diisi hari ini ({{ now()->format('d/m/Y') }}).</p>
+                    </div>
+                    <div class="modal-footer border-0">
+                        <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">
+                            <i class="fas fa-times me-1"></i>Batal
+                        </button>
+                        <button type="submit" class="btn rounded-pill text-white" style="background:#0e7a55">
+                            <i class="fas fa-check me-1"></i>Ya, Kembalikan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @push('scripts')
@@ -200,5 +239,14 @@
         const p = new URLSearchParams(window.location.search);
         p.set('per_page', val); window.location.search = p.toString();
     }
+
+    // Tombol Kembalikan satu klik: isi action + nama item ke modal konfirmasi
+    document.querySelectorAll('[data-kembalikan-trigger]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            document.getElementById('kembalikanForm').action = btn.dataset.kembalikanAction;
+            document.getElementById('kembalikanItemName').textContent = btn.dataset.kembalikanName;
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('kembalikanModal')).show();
+        });
+    });
 </script>
 @endpush

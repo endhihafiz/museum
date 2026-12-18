@@ -20,6 +20,8 @@
     <x-page-header icon="fa-monument" title="Koleksi Museum">
         Kelola data koleksi benda museum
         <x-slot:actions>
+            <x-excel-menu class="me-2"
+                :export-url="route('koleksi-museum.export', request()->only(['search', 'kategori_id', 'status']))" />
             @auth @if(auth()->user()->isAdmin())
                 <a href="{{ route('koleksi-museum.create') }}" class="btn btn-success">
                     <i class="fas fa-plus me-2"></i>Tambah Koleksi
@@ -110,11 +112,6 @@
                         <option value="50" {{ request('per_page')==50?'selected':'' }}>50/halaman</option>
                     </select>
                 </div>
-                <div class="col-md-2">
-                    <a href="{{ route('koleksi-museum.export', request()->only(['search', 'kategori_id', 'status'])) }}" class="btn btn-success w-100">
-                        <i class="fas fa-file-excel me-1"></i>Export Excel
-                    </a>
-                </div>
                 @if(request('status') || request('kategori_id'))
                 <div class="col-md-2">
                     <a href="{{ route('koleksi-museum.index') }}" class="btn btn-outline-secondary w-100">
@@ -142,7 +139,7 @@
                                 <th style="width:6%">Tahun</th>
                                 <th style="width:21%">Deskripsi</th>
                                 <th style="width:8%">Status</th>
-                                <th class="pe-4 text-center" style="width:8%">Aksi</th>
+                                <th class="pe-4 text-center" style="width:8%;min-width:190px">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -176,13 +173,13 @@
                                     <div class="d-flex justify-content-center gap-1">
                                         @auth @if(auth()->user()->isAdmin())
                                             <a href="{{ route('koleksi-museum.edit', $koleksi) }}"
-                                                class="btn btn-sm btn-warning" title="Edit">
-                                                <i class="fas fa-edit"></i>
+                                                class="btn btn-aksi btn-aksi-edit" title="Edit">
+                                                <i class="fas fa-edit"></i> Edit
                                             </a>
-                                            <button type="button" class="btn btn-sm btn-danger"
+                                            <button type="button" class="btn btn-aksi btn-aksi-hapus"
                                                 data-delete-trigger data-delete-action="{{ route('koleksi-museum.destroy', $koleksi) }}" data-delete-name="koleksi {{ $koleksi->nama_koleksi }}"
                                                 title="Hapus">
-                                                <i class="fas fa-trash"></i>
+                                                <i class="fas fa-trash"></i> Hapus
                                             </button>
                                         @endif @endauth
                                     </div>

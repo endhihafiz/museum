@@ -39,11 +39,6 @@
             background-color: #f8f9fa;
         }
 
-        .action-btn {
-            padding: 0.35rem 0.75rem;
-            font-size: 0.85rem;
-            margin: 0 0.25rem;
-        }
 
         .badge-kondisi {
             padding: 0.35rem 0.75rem;
@@ -103,9 +98,9 @@
         <x-slot:actions>
             @auth
                 @if (auth()->user()->isAdmin())
-                    <button class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#importModal">
-                        <i class="fas fa-file-import me-2"></i>Import Excel
-                    </button>
+                    <x-excel-menu class="me-2" import-target="#importModal"
+                        :export-url="route('koleksi-buku.export', request()->only(['kategori_id', 'kondisi']))"
+                        :template-url="route('koleksi-buku.template')" />
                     <a href="{{ route('koleksi-buku.create') }}" class="btn btn-success">
                         <i class="fas fa-plus me-2"></i>Tambah Buku Baru
                     </a>
@@ -217,13 +212,6 @@
                                     <i class="fas fa-times me-1"></i>Reset
                                 </a>
                             @endif
-                            @auth
-                                @if (auth()->user()->isAdmin())
-                                    <a href="{{ route('koleksi-buku.export', request()->only(['kategori_id', 'kondisi'])) }}" class="btn btn-success">
-                                        <i class="fas fa-file-excel me-1"></i>Export
-                                    </a>
-                                @endif
-                            @endauth
                         </div>
 
                     </div>
@@ -248,7 +236,7 @@
                                 <th style="width: 10%">Kategori</th>
                                 <th style="width: 8%">Stok</th>
                                 <th style="width: 8%">Kondisi</th>
-                                <th class="pe-4" style="width: 10%; text-align: center;">Aksi</th>
+                                <th class="pe-4" style="width: 10%; text-align: center;;min-width:190px">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -287,13 +275,13 @@
                                             @auth
                                                 @if (auth()->user()->isAdmin())
                                                     <a href="{{ route('koleksi-buku.edit', $buku) }}"
-                                                        class="btn btn-sm btn-warning action-btn" title="Edit">
-                                                        <i class="fas fa-edit"></i>
+                                                        class="btn btn-aksi btn-aksi-edit" title="Edit">
+                                                        <i class="fas fa-edit"></i> Edit
                                                     </a>
-                                                    <button type="button" class="btn btn-sm btn-danger action-btn"
+                                                    <button type="button" class="btn btn-aksi btn-aksi-hapus"
                                                         data-delete-trigger data-delete-action="{{ route('koleksi-buku.destroy', $buku) }}" data-delete-name="buku {{ $buku->judul }}"
                                                         title="Hapus">
-                                                        <i class="fas fa-trash"></i>
+                                                        <i class="fas fa-trash"></i> Hapus
                                                     </button>
                                                 @endif
                                             @endauth
@@ -377,7 +365,7 @@
 
                                 <div class="text-center">
                                     <a href="{{ route('koleksi-buku.template') }}" class="btn btn-sm btn-outline-primary">
-                                        <i class="fas fa-download me-1"></i>Download Template
+                                        <i class="fas fa-download me-1"></i>Unduh Template
                                     </a>
                                 </div>
                             </div>

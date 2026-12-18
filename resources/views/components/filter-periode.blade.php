@@ -1,26 +1,25 @@
 {{--
     Panel filter periode + toolbar (satu panel) untuk halaman Peminjaman:
     baris chip periode, formulir rentang tanggal Dari/Sampai, kotak pencarian,
-    pemilih jumlah per halaman, dan tombol Export Excel.
+    dan pemilih jumlah per halaman. Ekspor Excel ada di menu <x-excel-menu>
+    pada header halaman (seragam dengan halaman daftar lain).
 
     Prop:
       route            : awalan nama route modul, mis. "peminjaman-ruang"
       tab              : tab aktif halaman peminjaman (aktif/riwayat/semua)
       query            : parameter query tambahan yang dipertahankan chip periode
-      export-only      : daftar parameter request yang diteruskan ke route export
       search-placeholder : teks placeholder kotak pencarian
       search-max       : lebar maksimum kotak pencarian (default 320px)
 
     Slot:
       form-extra    : input tersembunyi tambahan di dalam formulir rentang tanggal
       toolbar-extra : kontrol tambahan di toolbar (mis. pemilih per halaman),
-                      tampil di antara kotak pencarian dan tombol Export
+                      tampil di samping kotak pencarian
 --}}
 @props([
     'route',
     'tab',
     'query' => [],
-    'exportOnly' => ['start_date', 'end_date'],
     'searchPlaceholder' => '',
     'searchMax' => '320px',
 ])
@@ -68,9 +67,6 @@
                 @isset($toolbarExtra)
                     {{ $toolbarExtra }}
                 @endisset
-                <a href="{{ route($route . '.export', array_merge(request()->only($exportOnly), ['tab' => $tab])) }}" class="btn btn-success">
-                    <i class="fas fa-file-excel me-1"></i>Export Excel
-                </a>
             </div>
         </div>
     </div>

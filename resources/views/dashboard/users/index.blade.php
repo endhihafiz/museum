@@ -26,7 +26,7 @@
                                 <th style="width:12%">Role</th>
                                 <th style="width:12%">Status</th>
                                 <th style="width:13%">Dibuat</th>
-                                <th class="pe-4 text-center" style="width:10%">Aksi</th>
+                                <th class="pe-4 text-center" style="width:10%;min-width:190px">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -52,9 +52,9 @@
                                 <td>{{ $user->created_at?->format('d M Y') }}</td>
                                 <td class="pe-4 text-center">
                                     <div class="d-flex justify-content-center gap-1">
-                                        <a href="{{ route('users.edit', $user) }}" class="btn btn-sm btn-warning" title="Edit"><i class="fas fa-edit"></i></a>
+                                        <a href="{{ route('users.edit', $user) }}" class="btn btn-aksi btn-aksi-edit" title="Edit"><i class="fas fa-edit"></i> Edit</a>
                                         @if($user->id !== auth()->id())
-                                        <button type="button" class="btn btn-sm btn-danger" title="Hapus" data-delete-trigger data-delete-action="{{ route('users.destroy', $user) }}" data-delete-name="pengguna {{ $user->name }}"><i class="fas fa-trash"></i></button>
+                                        <button type="button" class="btn btn-aksi btn-aksi-hapus" title="Hapus" data-delete-trigger data-delete-action="{{ route('users.destroy', $user) }}" data-delete-name="pengguna {{ $user->name }}"><i class="fas fa-trash"></i> Hapus</button>
                                         @endif
                                     </div>
                                 </td>

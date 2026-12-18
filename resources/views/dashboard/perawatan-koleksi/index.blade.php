@@ -7,6 +7,8 @@
     <x-page-header icon="fa-tools" title="Perawatan Koleksi">
         Kelola riwayat perawatan &amp; konservasi koleksi museum &mdash; total {{ $totalPerawatan }} catatan
         <x-slot:actions>
+            <x-excel-menu class="me-2"
+                :export-url="route('perawatan-koleksi.export', request()->only(['koleksi_museum_id', 'search']))" />
             <a href="{{ route('perawatan-koleksi.create') }}" class="btn btn-success">
                 <i class="fas fa-plus me-2"></i>Tambah Perawatan
             </a>
@@ -29,9 +31,6 @@
                     @endforeach
                 </select>
                 <button type="submit" class="btn btn-outline-secondary">Filter</button>
-                <a href="{{ route('perawatan-koleksi.export', request()->only(['koleksi_museum_id', 'search'])) }}" class="btn btn-success">
-                    <i class="fas fa-file-excel me-1"></i>Export Excel
-                </a>
             </form>
         </div>
     </div>
@@ -48,7 +47,7 @@
                                 <th style="width:26%">Koleksi</th>
                                 <th style="width:20%">Jenis Perawatan</th>
                                 <th style="width:18%">Petugas</th>
-                                <th class="pe-4 text-center" style="width:17%">Aksi</th>
+                                <th class="pe-4 text-center" style="width:17%;min-width:280px">Aksi</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -66,9 +65,9 @@
                                 <td>{{ $perawatan->petugas }}</td>
                                 <td class="pe-4 text-center">
                                     <div class="d-flex justify-content-center gap-1">
-                                        <a href="{{ route('perawatan-koleksi.show', $perawatan) }}" class="btn btn-sm btn-info text-white" title="Detail"><i class="fas fa-eye"></i></a>
-                                        <a href="{{ route('perawatan-koleksi.edit', $perawatan) }}" class="btn btn-sm btn-warning" title="Edit"><i class="fas fa-edit"></i></a>
-                                        <button type="button" class="btn btn-sm btn-danger" title="Hapus" data-delete-trigger data-delete-action="{{ route('perawatan-koleksi.destroy', $perawatan) }}" data-delete-name="catatan perawatan koleksi {{ $perawatan->koleksiMuseum?->nama_koleksi }}"><i class="fas fa-trash"></i></button>
+                                        <a href="{{ route('perawatan-koleksi.show', $perawatan) }}" class="btn btn-aksi btn-aksi-lihat" title="Lihat"><i class="fas fa-eye"></i> Lihat</a>
+                                        <a href="{{ route('perawatan-koleksi.edit', $perawatan) }}" class="btn btn-aksi btn-aksi-edit" title="Edit"><i class="fas fa-edit"></i> Edit</a>
+                                        <button type="button" class="btn btn-aksi btn-aksi-hapus" title="Hapus" data-delete-trigger data-delete-action="{{ route('perawatan-koleksi.destroy', $perawatan) }}" data-delete-name="catatan perawatan koleksi {{ $perawatan->koleksiMuseum?->nama_koleksi }}"><i class="fas fa-trash"></i> Hapus</button>
                                     </div>
                                 </td>
                             </tr>
