@@ -46,7 +46,7 @@
                     <div class="card-body">
                         @php
                             $categories = [
-                                ['key' => 'paud', 'label' => 'PA, RA, KB /Paud', 'color' => 'primary', 'icon' => 'child'],
+                                ['key' => 'paud', 'label' => 'PAUD/RA/KB', 'color' => 'primary', 'icon' => 'child'],
                                 ['key' => 'sd', 'label' => 'SD', 'color' => 'success', 'icon' => 'graduation-cap'],
                                 ['key' => 'smp', 'label' => 'SMP', 'color' => 'info', 'icon' => 'book'],
                                 ['key' => 'sma', 'label' => 'SMA', 'color' => 'warning', 'icon' => 'book-open'],
@@ -73,7 +73,7 @@
                 <table class="table table-hover align-middle mb-0" id="dataTable">
                     <thead class="table-light">
                         <tr>
-                            <th class="text-center fw-bold" style="width: 16%">PA, RA, KB /Paud</th>
+                            <th class="text-center fw-bold" style="width: 16%">PAUD/RA/KB</th>
                             <th class="text-center fw-bold" style="width: 9%">SD</th>
                             <th class="text-center fw-bold" style="width: 9%">SMP</th>
                             <th class="text-center fw-bold" style="width: 9%">SMA</th>
@@ -83,7 +83,7 @@
                             <th class="text-center fw-bold" style="width: 9%">Gratis</th>
                             <th class="text-center fw-bold" style="width: 8%">Total</th>
                             @auth
-                                <th class="text-center fw-bold" style="width: 11%">Aksi</th>
+                                <th class="text-center fw-bold" style="width: 11%;min-width:140px">Aksi</th>
                             @endauth
                         </tr>
                     </thead>
@@ -100,12 +100,12 @@
                                         type="gratis" />
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge badge-tema-cokelat rounded-pill fs-6 px-3 py-2"
+                                    <span class="badge badge-tema-cokelat kunjungan-total rounded-pill fs-6 px-3 py-2 fw-bold"
                                         id="data-total">{{ $data->total }}</span>
                                 </td>
                                 @auth
                                     <td class="text-center">
-                                        <button class="btn btn-sm btn-outline-warning" type="button" data-bs-toggle="tooltip"
+                                        <button class="btn btn-aksi btn-aksi-lihat" type="button" data-bs-toggle="tooltip"
                                             data-bs-placement="left" title="Untuk mengedit, klik angka pada tabel">
                                             <i class="fas fa-info-circle me-1"></i>Cara Edit
                                         </button>
@@ -131,13 +131,13 @@
         </div>
     </div>
 
-    <!-- Modal Input Institusi -->
+    <!-- Modal Input Rombongan -->
     <div class="modal fade" id="institusiModal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header border-0" id="institusiModalHeader">
                     <h5 class="modal-title fw-bold" id="institusiModalTitle">
-                        <i class="fas fa-school me-2"></i><span id="institusiModalLabel">Input Institusi</span>
+                        <i class="fas fa-school me-2"></i><span id="institusiModalLabel">Input Rombongan</span>
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
@@ -146,12 +146,12 @@
 
                     <div class="mb-3">
                         <label class="form-label fw-bold">
-                            <i class="fas fa-building text-primary me-1"></i><span id="institusiFormLabel">Nama
-                                Institusi</span> *
+                            <i class="fas fa-building text-primary me-1"></i><span id="institusiFormLabel">Nama Sekolah /
+                                Rombongan</span> *
                         </label>
                         <input type="text" class="form-control" id="institusi-nama"
-                            placeholder="Nama Institusi" required>
-                        <div class="form-text" id="institusiFormText">Nama lengkap sekolah/institusi/organisasi</div>
+                            placeholder="Nama Sekolah / Rombongan" required>
+                        <div class="form-text" id="institusiFormText">Nama lengkap sekolah/rombongan/organisasi</div>
                     </div>
 
                     <div class="mb-3">
@@ -187,11 +187,11 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label class="form-label fw-bold">
-                            <i class="fas fa-building text-info me-1"></i>Institusi *
+                            <i class="fas fa-building text-info me-1"></i>Nama Sekolah / Rombongan *
                         </label>
                         <input type="text" class="form-control" id="gratis-institusi"
                             placeholder="Contoh: Kepolisian, Kabupaten, Sekolah XYZ" required>
-                        <small class="text-muted">Nama institusi/lembaga kunjungan</small>
+                        <small class="text-muted">Nama sekolah/rombongan/lembaga kunjungan</small>
                     </div>
                     <div class="mb-3">
                         <label class="form-label fw-bold"><i class="fas fa-users text-success me-1"></i>Jumlah *</label>

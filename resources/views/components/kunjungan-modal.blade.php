@@ -29,7 +29,7 @@
 
                 <div class="form-grid">
                     <div class="form-group-modal">
-                        <label class="form-label-modal">PAUD</label>
+                        <label class="form-label-modal">PAUD/RA/KB</label>
                         <input type="number" name="paud" id="paud" class="form-input-modal" min="0" value="0">
                     </div>
                     <div class="form-group-modal">
@@ -62,7 +62,7 @@
 
                 <div class="d-flex justify-content-between align-items-center mb-3">
                     <h5 style="color: #2c1810; font-weight: 600; margin: 0;">
-                        <i class="fas fa-building text-primary me-2"></i>Detail Institusi
+                        <i class="fas fa-building text-primary me-2"></i>Detail Rombongan
                     </h5>
                     <button type="button" class="btn btn-sm btn-outline-primary" onclick="addInstitusiRow()">
                         <i class="fas fa-plus me-1"></i>Tambah
@@ -436,7 +436,7 @@
 
         // Clear dynamic rows, load existing details if any (using ajax or page refresh usually handled elsewhere)
         document.getElementById('institusi-container').innerHTML = '';
-        document.getElementById('institusi-container').innerHTML = '<div class="alert alert-info py-2 small mb-0"><i class="fas fa-info-circle me-1"></i>Untuk mengedit detail institusi, klik angka pada tabel.</div>';
+        document.getElementById('institusi-container').innerHTML = '<div class="alert alert-info py-2 small mb-0"><i class="fas fa-info-circle me-1"></i>Untuk mengedit detail rombongan, klik angka pada tabel.</div>';
         
         // Hide add detail button in edit mode to avoid complexity for now
         const addBtn = document.querySelector('button[onclick="addInstitusiRow()"]');
@@ -461,7 +461,7 @@
                 <div class="col-md-4">
                     <label class="form-label-modal" style="font-size: 13px;">Kategori</label>
                     <select name="detail_kategori[]" class="form-input-modal" style="padding: 8px; font-size: 14px;" required>
-                        <option value="paud">PAUD</option>
+                        <option value="paud">PAUD/RA/KB</option>
                         <option value="sd">SD</option>
                         <option value="smp">SMP</option>
                         <option value="sma">SMA</option>
@@ -471,8 +471,8 @@
                     </select>
                 </div>
                 <div class="col-md-5">
-                    <label class="form-label-modal" style="font-size: 13px;">Nama Institusi</label>
-                    <input type="text" name="detail_institusi[]" class="form-input-modal" style="padding: 8px; font-size: 14px;" placeholder="Nama Institusi" required>
+                    <label class="form-label-modal" style="font-size: 13px;">Nama Sekolah / Rombongan</label>
+                    <input type="text" name="detail_institusi[]" class="form-input-modal" style="padding: 8px; font-size: 14px;" placeholder="Nama Sekolah / Rombongan" required>
                 </div>
                 <div class="col-md-2">
                     <label class="form-label-modal" style="font-size: 13px;">Jumlah</label>

@@ -1,38 +1,21 @@
-{{-- Quick Add Categories Component --}}
+{{-- Quick Add Categories Component: satu baris tombol pill seragam emerald lembut --}}
 @props(['categories'])
 
-<div class="row g-3">
+<div class="d-flex flex-wrap gap-2 quick-add-row">
     @foreach ($categories as $category)
-        <div class="col-md-6 col-lg-4 col-xl-3">
-            <div class="card h-100 category-card border-{{ $category['color'] }} border-opacity-50">
-                <div class="card-body p-3">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <span
-                            class="category-badge bg-{{ $category['color'] }} bg-opacity-10 text-{{ $category['color'] }}">
-                            {{ $category['label'] }}
-                        </span>
-                    </div>
-                    <button class="btn btn-{{ $category['color'] }} w-100" type="button"
-                        onclick="openInstitusiModal('{{ $category['key'] }}', '{{ $category['label'] }}', '{{ $category['color'] }}')">
-                        Tambah {{ $category['label'] }}
-                    </button>
-                </div>
-            </div>
-        </div>
+        <button class="btn quick-add-pill rounded-pill" type="button"
+            onclick="openInstitusiModal('{{ $category['key'] }}', '{{ $category['label'] }}', '{{ $category['color'] }}')">
+            <i class="fas fa-plus"></i>
+            @if (!empty($category['icon']))
+                <i class="fas fa-{{ $category['icon'] }}"></i>
+            @endif
+            {{ $category['label'] }}
+        </button>
     @endforeach
 
-    <div class="col-md-6 col-lg-4 col-xl-3">
-        <div class="card h-100 category-card border-success border-opacity-50">
-            <div class="card-body p-3 d-flex flex-column justify-content-between">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <span class="category-badge bg-success bg-opacity-10 text-success">
-                        Gratis
-                    </span>
-                </div>
-                <button class="btn btn-success w-100" type="button" onclick="openGratisModal()">
-                    Tambah Gratis
-                </button>
-            </div>
-        </div>
-    </div>
+    <button class="btn quick-add-pill rounded-pill" type="button" onclick="openGratisModal()">
+        <i class="fas fa-plus"></i>
+        <i class="fas fa-gift"></i>
+        Gratis
+    </button>
 </div>

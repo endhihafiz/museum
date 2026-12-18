@@ -45,7 +45,7 @@ class KunjunganImport implements ToCollection
         
         foreach ($header as $index => $columnName) {
             // Handle variations of 'paud'
-            if (in_array($columnName, ['paud', 'pa, ra, kb /paud', 'pa, ra, kb/paud', 'pa,ra,kb /paud', 'pa,ra,kb/paud'])) {
+            if (in_array($columnName, ['paud', 'paud/ra/kb', 'paud / ra / kb', 'pa, ra, kb /paud', 'pa, ra, kb/paud', 'pa,ra,kb /paud', 'pa,ra,kb/paud'])) {
                 $columnMap['paud'] = $index;
             } 
             // Handle other known columns

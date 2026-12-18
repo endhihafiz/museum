@@ -53,7 +53,7 @@ class DashboardController extends Controller
             ->get();
 
         $categories = [
-            'PAUD'       => 'paud',
+            'PAUD/RA/KB' => 'paud',
             'SD'         => 'sd',
             'SMP'        => 'smp',
             'SMA'        => 'sma',

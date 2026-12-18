@@ -118,7 +118,7 @@
                 <a href="{{ route('kunjungan.statistik') }}"
                     class="nav-link {{ request()->routeIs('kunjungan.statistik') ? 'active' : '' }}">
                     <i class="fas fa-chart-bar"></i>
-                    <span>Statistik Institusi</span>
+                    <span>Statistik Rombongan</span>
                 </a>
             </div>
 

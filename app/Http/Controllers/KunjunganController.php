@@ -167,7 +167,7 @@ class KunjunganController extends Controller
             ->get();
 
         $kategoriKolom = [
-            'PAUD'       => 'paud',
+            'PAUD/RA/KB' => 'paud',
             'SD'         => 'sd',
             'SMP'        => 'smp',
             'SMA'        => 'sma',
@@ -707,7 +707,7 @@ class KunjunganController extends Controller
             ->setCreator('Museum System')
             ->setTitle('Template Import Kunjungan');
 
-        $columns = ['Tanggal', 'PA, RA, KB /Paud', 'SD', 'SMP', 'SMA', 'WNA', 'Umum', 'Penelitian', 'Gratis'];
+        $columns = ['Tanggal', 'PAUD/RA/KB', 'SD', 'SMP', 'SMA', 'WNA', 'Umum', 'Penelitian', 'Gratis'];
 
         // Write columns (header: gaya tema museum — teks putih tebal di
         // atas cokelat --museum-brown, sama seperti export lainnya)
@@ -766,7 +766,7 @@ class KunjunganController extends Controller
     }
 
     /**
-     * Export data kunjungan ke Excel (2 sheet: Kunjungan Umum + Detail Institusi)
+     * Export data kunjungan ke Excel (2 sheet: Kunjungan Umum + Detail Rombongan)
      */
     public function export(Request $request)
     {
@@ -847,9 +847,9 @@ class KunjunganController extends Controller
         // Set document properties
         $spreadsheet->getProperties()
             ->setCreator('Museum System')
-            ->setTitle('Statistik Institusi Kunjungan Museum')
-            ->setSubject('Statistik Institusi')
-            ->setDescription('Data statistik institusi kunjungan museum per kategori');
+            ->setTitle('Statistik Rombongan Kunjungan Museum')
+            ->setSubject('Statistik Rombongan')
+            ->setDescription('Data statistik rombongan kunjungan museum per kategori');
 
         // Title styling
         $titleStyle = [
@@ -911,7 +911,7 @@ class KunjunganController extends Controller
         $row = 1;
 
         // Add title
-        $sheet->setCellValue('A' . $row, 'STATISTIK INSTITUSI KUNJUNGAN MUSEUM');
+        $sheet->setCellValue('A' . $row, 'STATISTIK ROMBONGAN KUNJUNGAN MUSEUM');
         $sheet->mergeCells('A' . $row . ':E' . $row);
         $sheet->getStyle('A' . $row)->applyFromArray($titleStyle);
         $sheet->getRowDimension($row)->setRowHeight(30);
@@ -941,7 +941,7 @@ class KunjunganController extends Controller
         // Loop through each kategori
         foreach ($statistikPerKategori as $kategoriName => $items) {
             // Kategori header
-            $formattedKategori = $kategoriName === 'paud' ? 'PA, RA, KB /Paud' : strtoupper($kategoriName);
+            $formattedKategori = $kategoriName === 'paud' ? 'PAUD/RA/KB' : strtoupper($kategoriName);
             $sheet->setCellValue('A' . $row, $formattedKategori);
             $sheet->mergeCells('A' . $row . ':E' . $row);
             $sheet->getStyle('A' . $row . ':E' . $row)->applyFromArray($kategoriHeaderStyle);
@@ -950,7 +950,7 @@ class KunjunganController extends Controller
 
             // Column headers
             $sheet->setCellValue('A' . $row, '#');
-            $sheet->setCellValue('B' . $row, 'Nama Institusi');
+            $sheet->setCellValue('B' . $row, 'Nama Sekolah / Rombongan');
             $sheet->setCellValue('C' . $row, 'Total Kunjungan');
             $sheet->setCellValue('D' . $row, 'Frekuensi');
             $sheet->setCellValue('E' . $row, 'Rata-rata');

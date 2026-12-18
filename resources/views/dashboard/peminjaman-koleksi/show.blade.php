@@ -75,7 +75,7 @@
                     </div>
                 </div>
                 <div class="detail-row">
-                    <div class="detail-label">Nomor Regis</div>
+                    <div class="detail-label">No. Registrasi</div>
                     <div class="detail-value">{{ $peminjamanKoleksi->nomor_regis ?? '-' }}</div>
                 </div>
                 <div class="detail-row">

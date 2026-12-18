@@ -1,4 +1,4 @@
-<!-- Detail Modal untuk Lihat/Edit Institusi Per Kategori -->
+<!-- Detail Modal untuk Lihat/Edit Rombongan Per Kategori -->
 <div class="modal fade" id="detailCategoryModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -30,7 +30,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th class="fw-bold">
-                                    <span id="detail-header-label">Institusi</span>
+                                    <span id="detail-header-label">Rombongan</span>
                                 </th>
                                 <th class="text-center fw-bold">
                                     Jumlah
@@ -70,7 +70,7 @@
         <div class="modal-content">
             <div class="modal-header border-0 bg-warning bg-opacity-10">
                 <h5 class="modal-title fw-bold">
-                    <i class="fas fa-edit text-warning me-2"></i>Edit Detail Institusi
+                    <i class="fas fa-edit text-warning me-2"></i>Edit Detail Rombongan
                 </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
@@ -81,7 +81,7 @@
 
                     <div class="mb-3">
                         <label class="form-label fw-bold">
-                            <i class="fas fa-building text-info me-1"></i><span id="form-label-text">Institusi</span> *
+                            <i class="fas fa-building text-info me-1"></i><span id="form-label-text">Nama Sekolah / Rombongan</span> *
                         </label>
                         <input type="text" class="form-control" id="edit-detail-institusi" placeholder="" required>
                     </div>
@@ -141,7 +141,7 @@
         // Open detail category modal
         async function openDetailCategory(tanggal, kategori) {
             const categoryNames = {
-                'paud': 'PAUD',
+                'paud': 'PAUD/RA/KB',
                 'sd': 'SD',
                 'smp': 'SMP',
                 'sma': 'SMA',
@@ -159,8 +159,8 @@
             // Set title and header label based on category
             document.getElementById('category-name-title').textContent = categoryNames[kategori] || kategori
                 .toUpperCase();
-            document.getElementById('detail-header-label').textContent = kategori === 'wna' ? 'Negara' : 'Institusi';
-            document.getElementById('form-label-text').textContent = kategori === 'wna' ? 'Negara' : 'Institusi';
+            document.getElementById('detail-header-label').textContent = kategori === 'wna' ? 'Negara' : 'Rombongan';
+            document.getElementById('form-label-text').textContent = kategori === 'wna' ? 'Negara' : 'Nama Sekolah / Rombongan';
             document.getElementById('edit-detail-institusi').placeholder = kategori === 'wna' ?
                 'Contoh: Indonesia, Malaysia, China' : 'Contoh: SD Negeri 1, SMP Maju Jaya'
 
@@ -223,7 +223,7 @@
                 <tr>
                     <td colspan="4" class="text-center py-4 text-muted">
                         <i class="fas fa-inbox fa-2x mb-2"></i>
-                        <p>Belum ada detail institusi</p>
+                        <p>Belum ada detail rombongan</p>
                     </td>
                 </tr>
             `;
@@ -299,7 +299,7 @@
             const kategori = document.getElementById('edit-detail-kategori').value;
 
             if (!institusi) {
-                showToast('Institusi harus diisi', 'warning');
+                showToast('Nama sekolah / rombongan harus diisi', 'warning');
                 return;
             }
 

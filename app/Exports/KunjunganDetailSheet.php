@@ -12,7 +12,7 @@ use PhpOffice\PhpSpreadsheet\Style\Alignment;
 use PhpOffice\PhpSpreadsheet\Style\Border;
 
 /**
- * Sheet 2: Data Detail Kunjungan (Institusi/Negara, Jumlah, Waktu)
+ * Sheet 2: Data Detail Kunjungan (Rombongan/Negara, Jumlah, Waktu)
  */
 class KunjunganDetailSheet implements FromArray, WithTitle, WithStyles
 {
@@ -60,14 +60,14 @@ class KunjunganDetailSheet implements FromArray, WithTitle, WithStyles
 
         // Build array
         $array = [
-            ['Tanggal', 'Kategori', 'Institusi / Negara', 'Jumlah', 'Waktu'],
+            ['Tanggal', 'Kategori', 'Rombongan / Negara', 'Jumlah', 'Waktu'],
         ];
 
         // Add data rows
         foreach ($allDetails as $detail) {
             $array[] = [
                 \PhpOffice\PhpSpreadsheet\Shared\Date::PHPToExcel(strtotime($detail->tanggal)),
-                $detail->kategori === 'paud' ? 'PA, RA, KB /Paud' : strtoupper($detail->kategori),
+                $detail->kategori === 'paud' ? 'PAUD/RA/KB' : strtoupper($detail->kategori),
                 $detail->institusi ?? '-',
                 $detail->jumlah,
                 date('H:i:s', strtotime($detail->created_at)),

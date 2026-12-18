@@ -54,7 +54,7 @@ class PeminjamanKoleksiImport implements ToModel, WithHeadingRow, SkipsEmptyRows
         $peminjamIdRaw = $row['peminjam_id'] ?? null;
 
         $namaKoleksi = $row['nama_koleksi'] ?? $row['koleksi'] ?? null;
-        $nomorRegis = $row['nomor_regis'] ?? $row['no_regis'] ?? $row['nomor_registrasi'] ?? $row['nomor'] ?? null;
+        $nomorRegis = $row['nomor_regis'] ?? $row['no_regis'] ?? $row['no_registrasi'] ?? $row['nomor_registrasi'] ?? $row['nomor'] ?? null;
         $koleksiIdRaw = $row['koleksi_museum_id'] ?? $row['koleksi_id'] ?? null;
 
         $tanggalPinjamRaw = $row['tanggal_peminjaman'] ?? $row['tanggal_pinjam'] ?? $row['tgl_peminjaman'] ?? $row['tgl_pinjam'] ?? $row['tanggal'] ?? null;

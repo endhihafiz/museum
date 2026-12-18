@@ -44,7 +44,7 @@ class KunjunganGeneralSheet implements FromArray, WithTitle, WithStyles
 
         // Build array with headers
         $array = [
-            ['Tanggal', 'PA, RA, KB /Paud', 'SD', 'SMP', 'SMA', 'WNA', 'Umum', 'Penelitian', 'Gratis', 'Total'],
+            ['Tanggal', 'PAUD/RA/KB', 'SD', 'SMP', 'SMA', 'WNA', 'Umum', 'Penelitian', 'Gratis', 'Total'],
         ];
 
         // Add data rows

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Statistik Institusi - Museum')
-@section('breadcrumb', 'Statistik Institusi')
+@section('title', 'Statistik Rombongan - Museum')
+@section('breadcrumb', 'Statistik Rombongan')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
@@ -54,8 +54,8 @@
 
 @section('content')
     <!-- Header -->
-    <x-page-header icon="fa-chart-bar" title="Statistik Institusi" title-col="col-md-8">
-        Analisa kunjungan institusi ke museum
+    <x-page-header icon="fa-chart-bar" title="Statistik Rombongan" title-col="col-md-8">
+        Analisa kunjungan rombongan ke museum
     </x-page-header>
 
     <!-- Toolbar & Filter Periode (satu panel) -->
@@ -83,7 +83,7 @@
                         <label for="filterKategori" class="form-label small fw-bold mb-1">Kategori</label>
                         <select id="filterKategori" class="form-select" name="kategori">
                             <option value="" {{ empty($kategori) ? 'selected' : '' }}>Semua Kategori</option>
-                            <option value="paud" {{ $kategori == 'paud' ? 'selected' : '' }}>PA, RA, KB /Paud</option>
+                            <option value="paud" {{ $kategori == 'paud' ? 'selected' : '' }}>PAUD/RA/KB</option>
                             <option value="sd" {{ $kategori == 'sd' ? 'selected' : '' }}>SD</option>
                             <option value="smp" {{ $kategori == 'smp' ? 'selected' : '' }}>SMP</option>
                             <option value="sma" {{ $kategori == 'sma' ? 'selected' : '' }}>SMA</option>
@@ -104,9 +104,7 @@
                 </form>
 
                 <div class="d-flex flex-wrap align-items-center gap-2 ms-lg-auto">
-                    <button class="btn btn-success" onclick="exportInstitusi()">
-                        <i class="fas fa-file-export me-1"></i>Export Excel
-                    </button>
+                    <x-excel-menu export-onclick="exportInstitusi()" />
                 </div>
             </div>
         </div>
@@ -119,9 +117,9 @@
                 <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #0c2b21, #0e7a55);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
-                            <div class="text-white-50">Total Institusi</div>
+                            <div class="text-white-50">Total Rombongan</div>
                             <div class="summary-value">{{ $totalInstitusi ?? 0 }}</div>
-                            <div class="small opacity-75">Institusi unik</div>
+                            <div class="small opacity-75">Rombongan unik</div>
                         </div>
                         <i class="fas fa-building fa-3x opacity-25"></i>
                     </div>
@@ -157,7 +155,7 @@
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Kategori</div>
                             <div class="summary-value">{{ $statistikPerKategori->count() }}</div>
-                            <div class="small opacity-75">Tipe institusi</div>
+                            <div class="small opacity-75">Tipe rombongan</div>
                         </div>
                         <i class="fas fa-layer-group fa-3x opacity-25"></i>
                     </div>
@@ -171,7 +169,7 @@
                 <div class="kategori-header">
                     <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                         <div>
-                            <i class="fas fa-layer-group me-2"></i>{{ $kategori === 'paud' ? 'PA, RA, KB /Paud' : strtoupper($kategori) }}
+                            <i class="fas fa-layer-group me-2"></i>{{ $kategori === 'paud' ? 'PAUD/RA/KB' : strtoupper($kategori) }}
                         </div>
                         <div class="d-flex gap-2 align-items-center">
                             <span class="badge badge-tema-putih">
@@ -186,7 +184,7 @@
                                 @endif
                             </span>
                             <span class="badge badge-tema-putih">{{ $items->count() }}
-                                {{ $kategori === 'wna' ? 'negara' : 'institusi' }}</span>
+                                {{ $kategori === 'wna' ? 'negara' : 'rombongan' }}</span>
                         </div>
                     </div>
                 </div>
@@ -195,7 +193,7 @@
                         <thead class="table-light">
                             <tr>
                                 <th width="5%">#</th>
-                                <th>{{ $kategori === 'wna' ? 'Nama Negara' : 'Nama Institusi' }}</th>
+                                <th>{{ $kategori === 'wna' ? 'Nama Negara' : 'Nama Sekolah / Rombongan' }}</th>
                                 <th class="text-center" width="15%">Kunjungan</th>
                                 <th class="text-center" width="12%">Frekuensi</th>
                                 <th class="text-center" width="15%">Rata-rata</th>
@@ -235,13 +233,13 @@
         </div>
     @endif
 
-    <!-- Detail Institusi Modal -->
+    <!-- Detail Rombongan Modal -->
     <div class="modal fade" id="detailModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title mb-0">
-                        <i class="fas fa-building me-2 text-primary"></i> <span id="detailInstitusiName">Nama Institusi</span>
+                        <i class="fas fa-building me-2 text-primary"></i> <span id="detailInstitusiName">Nama Sekolah / Rombongan</span>
                     </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
@@ -291,7 +289,7 @@
             const startDate = '{{ $startDate }}';
             const endDate = '{{ $endDate }}';
             
-            const formattedKategori = kategori === 'paud' ? 'PA, RA, KB /Paud' : kategori.toUpperCase();
+            const formattedKategori = kategori === 'paud' ? 'PAUD/RA/KB' : kategori.toUpperCase();
             document.getElementById('detailInstitusiName').textContent = institusi + ' (' + formattedKategori + ')';
             
             document.getElementById('detailLoading').style.display = 'block';

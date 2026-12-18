@@ -35,7 +35,7 @@ class PeminjamanKoleksiExport implements FromArray, WithTitle, WithStyles
     {
         // Build array with headers
         $array = [
-            ['Peminjam', 'Nama Koleksi', 'Nomor Regis', 'Tanggal Peminjaman', 'Tanggal Kembali'],
+            ['Peminjam', 'Nama Koleksi', 'No. Registrasi', 'Tanggal Peminjaman', 'Tanggal Kembali'],
         ];
 
         if ($this->isTemplate) {

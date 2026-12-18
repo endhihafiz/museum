@@ -87,16 +87,15 @@
 
 @section('content')
     <!-- Header -->
-    <x-page-header icon="fa-history" title="Riwayat Kunjungan" title-col="col-md-7" actions-col="col-md-5">
+    <x-page-header icon="fa-history" title="Riwayat Kunjungan" title-col="col-md-5" actions-col="col-md-7">
         Data histori kunjungan museum
         <x-slot:actions>
             @auth
                 <div class="d-flex flex-wrap gap-2 justify-content-end">
+                    <x-excel-menu import-target="#importModal" export-onclick="exportExcel()"
+                        :template-url="url('/kunjungan/template')" />
                     <button class="btn btn-success" onclick="openModal()">
                         <i class="fas fa-plus me-1"></i>Tambah Kunjungan
-                    </button>
-                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#importModal">
-                        <i class="fas fa-file-import me-1"></i>Import Excel
                     </button>
                     <a href="{{ route('kunjungan.rekap-bulanan') }}" class="btn btn-outline-primary" target="_blank">
                         <i class="fas fa-print me-1"></i>Cetak Rekap Bulanan
@@ -211,9 +210,6 @@
                         <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50 per halaman</option>
                         <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100 per halaman</option>
                     </select>
-                    <button class="btn btn-success" onclick="exportExcel()">
-                        <i class="fas fa-file-export me-1"></i>Export Excel
-                    </button>
                 </div>
             </div>
         </div>
@@ -234,7 +230,7 @@
                     <thead class="table-light">
                         <tr>
                             <th class="text-center fw-bold" style="width: 14%">Tanggal</th>
-                            <th class="text-center fw-bold" style="width: 15%">PA, RA, KB /Paud</th>
+                            <th class="text-center fw-bold" style="width: 15%">PAUD/RA/KB</th>
                             <th class="text-center fw-bold" style="width: 8%">SD</th>
                             <th class="text-center fw-bold" style="width: 8%">SMP</th>
                             <th class="text-center fw-bold" style="width: 8%">SMA</th>
@@ -243,7 +239,7 @@
                             <th class="text-center fw-bold" style="width: 9%">Penelitian</th>
                             <th class="text-center fw-bold" style="width: 8%">Gratis</th>
                             <th class="text-center fw-bold" style="width: 6%">Total</th>
-                                <th class="text-center fw-bold" style="width: 8%">Aksi</th>
+                                <th class="text-center fw-bold" style="width: 8%;min-width:140px">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -278,11 +274,11 @@
                                         type="gratis" />
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge badge-tema-cokelat rounded-pill fs-6 px-3 py-2"
+                                    <span class="badge badge-tema-cokelat kunjungan-total rounded-pill fs-6 px-3 py-2 fw-bold"
                                         id="data-total">{{ $item->total }}</span>
                                 </td>
                                     <td class="text-center">
-                                        <button class="btn btn-sm btn-outline-warning" type="button"
+                                        <button class="btn btn-aksi btn-aksi-lihat" type="button"
                                             data-bs-toggle="tooltip" data-bs-placement="left"
                                             title="Untuk mengedit, klik angka pada tabel">
                                             <i class="fas fa-info-circle me-1"></i>Cara Edit
@@ -358,7 +354,7 @@
                                         <strong>Format File:</strong>
                                         <ul class="mb-0 mt-2">
                                             <li>File harus berformat .xlsx, .xls, atau .csv</li>
-                                            <li>Kolom yang diperlukan: <code class="small">Tanggal, PA, RA, KB /Paud, SD, SMP, SMA, WNA, Umum, Penelitian, Gratis</code></li>
+                                            <li>Kolom yang diperlukan: <code class="small">Tanggal, PAUD/RA/KB, SD, SMP, SMA, WNA, Umum, Penelitian, Gratis</code></li>
                                             <li>Tanggal harus dalam format YYYY-MM-DD</li>
                                         </ul>
                                     </div>
@@ -372,7 +368,7 @@
 
                                 <div class="text-center">
                                     <a href="{{ url('/kunjungan/template') }}" class="btn btn-sm btn-outline-primary">
-                                        <i class="fas fa-download me-1"></i>Download Template
+                                        <i class="fas fa-download me-1"></i>Unduh Template
                                     </a>
                                 </div>
                             </div>

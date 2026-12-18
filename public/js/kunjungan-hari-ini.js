@@ -49,14 +49,14 @@ function openInstitusiModal(kategori, label, color) {
 
         // Determine label based on category
         const isWNA = kategori === "wna";
-        const inputLabel = isWNA ? "Input Negara" : "Input Institusi";
-        const formLabel = isWNA ? "Nama Negara" : "Nama Institusi";
+        const inputLabel = isWNA ? "Input Negara" : "Input Rombongan";
+        const formLabel = isWNA ? "Nama Negara" : "Nama Sekolah / Rombongan";
         const formText = isWNA
             ? "Masukkan nama negara"
-            : "Nama lengkap sekolah/institusi/organisasi";
+            : "Nama lengkap sekolah / rombongan / organisasi";
         const placeholder = isWNA
             ? "Nama Negara"
-            : "Nama Institusi";
+            : "Nama Sekolah / Rombongan";
 
         // Update modal styling
         const modalHeader = document.getElementById("institusiModalHeader");
@@ -121,7 +121,7 @@ async function submitInstitusi() {
     const jumlah = parseInt(document.getElementById("institusi-jumlah").value);
 
     if (!institusi) {
-        showToast("Nama institusi harus diisi", "warning");
+        showToast("Nama sekolah / rombongan harus diisi", "warning");
         return;
     }
 
@@ -173,7 +173,7 @@ async function submitGratis() {
     );
 
     if (!institusi) {
-        showToast("Institusi harus diisi", "warning");
+        showToast("Nama sekolah / rombongan harus diisi", "warning");
         return;
     }
 
@@ -259,11 +259,11 @@ function updateTable(data) {
         let cells = "";
         categories.forEach((cat) => {
             const val = data[cat];
-            cells += `<td class="text-center" id="data-${cat}">${val > 0 ? `<button class="btn btn-sm btn-link text-decoration-none p-0" onclick="openDetailCategory('${data.tanggal}', '${cat}')">${val}</button>` : val}</td>`;
+            cells += `<td class="text-center" id="data-${cat}">${val > 0 ? `<button class="btn btn-sm btn-link text-decoration-none p-0" onclick="openDetailCategory('${data.tanggal}', '${cat}')">${val}</button>` : `<span class="kunjungan-nol text-muted">${val}</span>`}</td>`;
         });
 
         const gratisValue = data.gratis || 0;
-        cells += `<td class="text-center" id="data-gratis">${gratisValue > 0 ? `<button class="btn btn-sm btn-link text-decoration-none p-0" onclick="openDetailCategory('${data.tanggal}', 'gratis')" data-bs-toggle="tooltip" title="Lihat detail Gratis">${gratisValue}</button>` : gratisValue}</td>`;
+        cells += `<td class="text-center" id="data-gratis">${gratisValue > 0 ? `<button class="btn btn-sm btn-link text-decoration-none p-0" onclick="openDetailCategory('${data.tanggal}', 'gratis')" data-bs-toggle="tooltip" title="Lihat detail Gratis">${gratisValue}</button>` : `<span class="kunjungan-nol text-muted">${gratisValue}</span>`}</td>`;
 
         const total =
             data.paud +
@@ -274,11 +274,11 @@ function updateTable(data) {
             data.umum +
             data.penelitian +
             gratisValue;
-        cells += `<td class="text-center"><span class="badge bg-primary rounded-pill fs-6 px-3 py-2" id="data-total">${total}</span></td>`;
+        cells += `<td class="text-center"><span class="badge kunjungan-total rounded-pill fs-6 px-3 py-2" id="data-total">${total}</span></td>`;
 
         if (authCheck) {
             cells += `<td class="text-center">
-                <button class="btn btn-sm btn-warning" onclick="openModalWithData(${data.id}, '${data.tanggal}', ${data.paud}, ${data.sd}, ${data.smp}, ${data.sma}, ${data.wna}, ${data.umum}, ${data.penelitian})">
+                <button class="btn btn-aksi btn-aksi-edit" onclick="openModalWithData(${data.id}, '${data.tanggal}', ${data.paud}, ${data.sd}, ${data.smp}, ${data.sma}, ${data.wna}, ${data.umum}, ${data.penelitian})">
                     <i class="fas fa-edit me-1"></i>Edit
                 </button>
             </td>`;
@@ -304,7 +304,7 @@ function updateTable(data) {
                 if (val > 0) {
                     cell.innerHTML = `<button class="btn btn-sm btn-link text-decoration-none p-0" onclick="openDetailCategory('${data.tanggal}', '${cat}')" data-bs-toggle="tooltip" title="Lihat detail ${cat.toUpperCase()}">${val}</button>`;
                 } else {
-                    cell.textContent = val;
+                    cell.innerHTML = `<span class="kunjungan-nol text-muted">${val}</span>`;
                 }
             }
         });
@@ -315,7 +315,7 @@ function updateTable(data) {
             if (gratisValue > 0) {
                 gratisCell.innerHTML = `<button class="btn btn-sm btn-link text-decoration-none p-0" onclick="openDetailCategory('${data.tanggal}', 'gratis')" data-bs-toggle="tooltip" title="Lihat detail Gratis">${gratisValue}</button>`;
             } else {
-                gratisCell.textContent = gratisValue;
+                gratisCell.innerHTML = `<span class="kunjungan-nol text-muted">${gratisValue}</span>`;
             }
         }
 

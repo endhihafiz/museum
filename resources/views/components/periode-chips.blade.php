@@ -1,7 +1,7 @@
 {{--
     Baris chip preset periode (Semua, Hari Ini, Kemarin, 7/30 Hari Terakhir,
     Bulan Ini, Bulan Lalu, Tahun Ini) — dipakai bersama oleh panel filter
-    Riwayat Kunjungan, Statistik Institusi, dan ketiga halaman Peminjaman.
+    Riwayat Kunjungan, Statistik Rombongan, dan ketiga halaman Peminjaman.
 
     Prop:
       base-url  : URL dasar halaman (tanpa query string)
