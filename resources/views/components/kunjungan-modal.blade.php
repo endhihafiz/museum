@@ -245,7 +245,7 @@
 
     .form-input-modal:focus {
         outline: none;
-        border-color: #c9973a;
+        border-color: #12b981;
         box-shadow: 0 0 0 3px rgba(201, 151, 58, 0.15);
     }
 
@@ -283,7 +283,7 @@
     }
 
     .btn-submit {
-        background: linear-gradient(135deg, #3d1f0e 0%, #6b3a25 100%);
+        background: linear-gradient(135deg, #0c2b21 0%, #0e7a55 100%);
         color: white;
         box-shadow: 0 4px 15px rgba(61, 31, 14, 0.3);
     }
@@ -304,12 +304,12 @@
     }
 
     .import-info i {
-        color: #a07020;
+        color: #0e7a55;
         font-size: 24px;
     }
 
     .import-info strong {
-        color: #3d1f0e;
+        color: #0c2b21;
         display: block;
         margin-bottom: 8px;
     }
@@ -324,7 +324,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        color: #a07020;
+        color: #0e7a55;
         text-decoration: none;
         font-weight: 600;
         margin-top: 10px;
@@ -332,7 +332,7 @@
     }
 
     .link-download:hover {
-        color: #3d1f0e;
+        color: #0c2b21;
     }
 
     @media (max-width: 768px) {

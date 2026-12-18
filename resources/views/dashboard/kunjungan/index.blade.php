@@ -52,20 +52,20 @@
             border-radius: 6px;
             padding: 0.5rem 0.75rem;
             font-size: 0.9rem;
-            color: #6b3a25;
+            color: #0e7a55;
             transition: all 0.2s ease;
         }
 
         .pagination .page-link:hover {
             color: #fff;
-            background-color: #3d1f0e;
-            border-color: #3d1f0e;
+            background-color: #0c2b21;
+            border-color: #0c2b21;
             transform: translateY(-2px);
         }
 
         .pagination .page-item.active .page-link {
-            background-color: #3d1f0e;
-            border-color: #3d1f0e;
+            background-color: #0c2b21;
+            border-color: #0c2b21;
             color: #fff;
             box-shadow: 0 2px 8px rgba(61, 31, 14, 0.3);
         }
@@ -110,7 +110,7 @@
     @if (($semuaPeriode ?? false) || (isset($startDate) && isset($endDate)))
         <div class="row g-4 mb-4">
             <div class="col-md-4 col-sm-6">
-                <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #3d1f0e, #6b3a25);">
+                <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #0c2b21, #0e7a55);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Total Hari</div>
@@ -122,7 +122,7 @@
                 </div>
             </div>
             <div class="col-md-4 col-sm-6">
-                <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #a07020, #c9973a);">
+                <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #0e7a55, #12b981);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Total Kunjungan</div>

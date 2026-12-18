@@ -5,7 +5,7 @@
 
 @push('styles')
 <style>
-    .pk-header { background:linear-gradient(135deg,#3d1f0e,#6b3a25); color:white; padding:2rem; border-radius:12px; margin-bottom:2rem; }
+    .pk-header { background:linear-gradient(135deg,#0c2b21,#0e7a55); color:white; padding:2rem; border-radius:12px; margin-bottom:2rem; }
     .detail-section { background:white; border:1px solid #ddd0b8; border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; }
     .detail-section h5 { font-weight:700; color:#2c1810; margin-bottom:1rem; padding-bottom:.75rem; border-bottom:2px solid #ddd0b8; }
     .detail-row { display:grid; grid-template-columns:180px 1fr; gap:1rem; margin-bottom:1rem; }

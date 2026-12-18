@@ -31,7 +31,7 @@
     <!-- Stat Cards -->
     <div class="row mb-4 g-3">
         <div class="col-md-3 col-sm-6">
-            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#a07020,#c9973a)">
+            <div class="summary-card shadow-sm" style="background:linear-gradient(135deg,#0e7a55,#12b981)">
                 <div class="d-flex justify-content-between align-items-center">
                     <div style="z-index:1;position:relative">
                         <div class="text-white-50">Total Koleksi</div>

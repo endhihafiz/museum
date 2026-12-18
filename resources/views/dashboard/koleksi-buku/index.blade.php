@@ -63,20 +63,20 @@
             border-radius: 6px;
             padding: 0.5rem 0.75rem;
             font-size: 0.9rem;
-            color: #6b3a25;
+            color: #0e7a55;
             transition: all 0.2s ease;
         }
 
         .pagination .page-link:hover {
             color: #fff;
-            background-color: #3d1f0e;
-            border-color: #3d1f0e;
+            background-color: #0c2b21;
+            border-color: #0c2b21;
             transform: translateY(-2px);
         }
 
         .pagination .page-item.active .page-link {
-            background-color: #3d1f0e;
-            border-color: #3d1f0e;
+            background-color: #0c2b21;
+            border-color: #0c2b21;
             color: #fff;
             box-shadow: 0 2px 8px rgba(61, 31, 14, 0.3);
         }
@@ -117,7 +117,7 @@
     <!-- Statistics Cards -->
     <div class="row mb-4">
         <div class="col-md-3 col-sm-6 mb-3">
-            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #3d1f0e, #6b3a25);">
+            <div class="summary-card shadow-sm" style="background: linear-gradient(135deg, #0c2b21, #0e7a55);">
                 <div class="d-flex justify-content-between align-items-center">
                     <div class="position-relative" style="z-index: 1;">
                         <div class="text-white-50">Total Buku</div>

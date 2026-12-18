@@ -86,7 +86,7 @@
 
     {{-- Hero sapaan --}}
     <div class="dash-hero">
-        <span class="dash-hero-date"><i class="fas fa-calendar-day"></i>{{ now()->translatedFormat('l, d F Y') }}</span>
+        <span class="dash-hero-date"><i class="fas fa-calendar-day"></i>{{ now()->locale('id')->translatedFormat('l, d F Y') }}</span>
         <h2>Halo, {{ auth()->user()->name ?? 'Admin' }}</h2>
         <p>Ringkasan operasional Museum Kartini hari ini: kunjungan, koleksi, dan peminjaman dalam satu pandangan.</p>
     </div>

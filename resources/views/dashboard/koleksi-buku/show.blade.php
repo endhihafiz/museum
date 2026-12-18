@@ -5,7 +5,7 @@
 @push('styles')
     <style>
         .book-header {
-            background: linear-gradient(135deg, #3d1f0e, #6b3a25);
+            background: linear-gradient(135deg, #0c2b21, #0e7a55);
             color: white;
             padding: 2rem;
             border-radius: 12px;

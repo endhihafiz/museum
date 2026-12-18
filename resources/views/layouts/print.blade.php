@@ -18,7 +18,7 @@
         .print-toolbar { margin-bottom: 20px; }
         .print-toolbar button {
             font-family: Arial, Helvetica, sans-serif;
-            background: #3d1f0e; color: #fff; border: 0; border-radius: 6px;
+            background: #0c2b21; color: #fff; border: 0; border-radius: 6px;
             padding: 8px 18px; cursor: pointer; font-size: 14px;
         }
         .kop-surat { text-align: center; border-bottom: 3px double #111; padding-bottom: 10px; margin-bottom: 20px; }
@@ -41,7 +41,7 @@
         .filter-form { font-family: Arial, Helvetica, sans-serif; margin-bottom: 20px; }
         .filter-form select, .filter-form input { padding: 6px 8px; font-size: 14px; }
         .filter-form button {
-            background: #3d1f0e; color: #fff; border: 0; border-radius: 6px;
+            background: #0c2b21; color: #fff; border: 0; border-radius: 6px;
             padding: 7px 16px; cursor: pointer; font-size: 14px;
         }
         @media print {

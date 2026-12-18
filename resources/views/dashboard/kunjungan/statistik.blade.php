@@ -116,7 +116,7 @@
     @if ($statistikPerKategori && $statistikPerKategori->count() > 0)
         <div class="row g-4 mb-4">
             <div class="col-md-3 col-sm-6">
-                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #3d1f0e, #6b3a25);">
+                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #0c2b21, #0e7a55);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Total Institusi</div>
@@ -128,7 +128,7 @@
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
-                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #a07020, #c9973a);">
+                <div class="summary-card shadow-lg" style="background: linear-gradient(135deg, #0e7a55, #12b981);">
                     <div class="d-flex align-items-center justify-content-between">
                         <div class="position-relative" style="z-index: 1;">
                             <div class="text-white-50">Total Kunjungan</div>

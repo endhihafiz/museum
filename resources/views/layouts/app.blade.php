@@ -16,7 +16,7 @@
          salah warna selama bundle Vite masih dimuat — bundle itu tiba
          belakangan (di mode dev bahkan disuntikkan bertahap lewat
          JavaScript), dan aturan pil aktif di bundle memakai variabel
-         var(--museum-gold) yang didefinisikan di bundle itu sendiri.
+         warna emerald yang didefinisikan di bundle itu sendiri.
          Blok ini sengaja: (1) memakai nilai literal, TANPA var();
          (2) mencakup semua aturan pewarnaan sidebar (latar, logo, judul
          seksi, tautan, hover, pil aktif); (3) spesifikasinya sedikit
@@ -25,25 +25,25 @@
          jadi tampilan akhir tidak bergeser saat bundle tiba — kalau
          warna sidebar diubah di app.css, blok ini WAJIB ikut diubah. -->
     <style>
-        aside.sidebar { background: #3d1f0e; }
+        aside.sidebar { background: #ffffff; }
         aside.sidebar .sidebar-logo-icon {
-            background-color: #c9973a;
-            background: linear-gradient(135deg, #c9973a, #e8b84b);
+            background-color: #0e9f6e;
+            background: linear-gradient(135deg, #0e9f6e, #34d399);
         }
-        aside.sidebar .sidebar-logo-icon i { color: #3d1f0e; }
-        aside.sidebar .sidebar-logo-title { color: #e8b84b; }
-        aside.sidebar .sidebar-logo-sub { color: rgba(255,255,255,.5); }
-        aside.sidebar .sidebar-toggle { color: rgba(255,255,255,.6); }
-        aside.sidebar .sidebar-section-title { color: rgba(201,151,58,.6); }
-        aside.sidebar .nav-link { color: rgba(255,255,255,.7); }
+        aside.sidebar .sidebar-logo-icon i { color: #ffffff; }
+        aside.sidebar .sidebar-logo-title { color: #17201c; }
+        aside.sidebar .sidebar-logo-sub { color: #68766f; }
+        aside.sidebar .sidebar-toggle { color: #68766f; }
+        aside.sidebar .sidebar-section-title { color: #9db3a8; }
+        aside.sidebar .nav-link { color: #46554d; }
         aside.sidebar .nav-link:hover {
-            background: rgba(201,151,58,.12);
-            color: #e8b84b;
+            background: #e6f6ef;
+            color: #0e7a55;
         }
         aside.sidebar .nav-link.active {
-            background-color: #c9973a;
-            background: linear-gradient(135deg, #c9973a 0%, #e8b84b 100%);
-            color: #3d1f0e !important;
+            background-color: #0e9f6e;
+            background: linear-gradient(135deg, #0e9f6e 0%, #12b981 100%);
+            color: #ffffff !important;
             font-weight: 600;
         }
     </style>
@@ -234,7 +234,7 @@
             <!-- Mobile hamburger -->
             <button class="navbar-icon-btn d-md-none me-3 border-0" id="menuToggleMobile" aria-label="Buka menu navigasi"
                 style="background:transparent; border:none; width:auto; padding:.4rem">
-                <i class="fas fa-bars fa-lg" style="color:var(--museum-brown)"></i>
+                <i class="fas fa-bars fa-lg" style="color:#0e7a55"></i>
             </button>
 
             <!-- Breadcrumb (desktop) -->
