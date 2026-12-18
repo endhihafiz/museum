@@ -1656,3 +1656,38 @@ a.stat-card-link:focus-visible .stat-card::after { background: rgba(14,159,110,.
 .btn-aksi-hapus:hover { background: #fecaca; color: #7f1d1d; }
 .btn-aksi-kembalikan { background: #0e7a55; color: #fff; }
 .btn-aksi-kembalikan:hover { background: #0b6e4c; color: #fff; }
+
+/* Kartu statistik modul (.summary-card): selaras kartu KPI dashboard.
+   Latarnya sudah dipaksa putih oleh redesign di atas (menimpa gradasi
+   inline tiap halaman), jadi teksnya wajib gelap: label muted kapital,
+   angka besar gelap, keterangan muted, ikon emerald lembut.
+   Tanpa aturan ini teks putih lama tidak terlihat di atas putih. */
+.summary-card {
+    color: var(--museum-text) !important;
+    position: relative;
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease,
+        border-color .25s ease, background .3s ease;
+}
+.summary-card::before { background: rgba(14,159,110,.06); }
+.summary-card .text-white-50 {
+    color: var(--museum-text-muted) !important;
+    font-size: .72rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+}
+.summary-card .summary-value {
+    color: var(--museum-text);
+    font-size: 2rem; font-weight: 800;
+    letter-spacing: -.03em; line-height: 1.15;
+}
+.summary-card .small { color: var(--museum-text-muted); opacity: 1 !important; }
+.summary-card > .d-flex > i.fas,
+.summary-card > .d-flex > i.fa {
+    color: #0e7a55; opacity: .35 !important;
+}
+.summary-card:hover {
+    background: linear-gradient(135deg, #f2fbf6, #e2f5ea) !important;
+    border-color: #b9e2cc;
+    box-shadow: 0 14px 34px rgba(14,122,85,.13) !important;
+}
+.summary-card:hover .text-white-50 { color: #0b6e4c !important; }
