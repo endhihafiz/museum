@@ -6,6 +6,29 @@
 @push('styles')
 <style>
 
+
+    /* Hero sapaan dashboard style baru */
+    .dash-hero {
+        background: linear-gradient(120deg, #0c2b21 0%, #0e7a55 62%, #12b981 100%);
+        border-radius: 26px; color: #fff;
+        padding: 1.9rem 2rem; margin-bottom: 1.25rem;
+        position: relative; overflow: hidden;
+        box-shadow: 0 16px 40px rgba(12,122,85,.28);
+    }
+    .dash-hero::after {
+        content: ''; position: absolute; right: -70px; top: -90px;
+        width: 280px; height: 280px; border-radius: 50%;
+        background: rgba(255,255,255,.09);
+    }
+    .dash-hero h2 { font-size: 1.65rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 .35rem; position: relative; z-index: 1; }
+    .dash-hero p { margin: 0; color: rgba(255,255,255,.82); font-size: .92rem; position: relative; z-index: 1; }
+    .dash-hero .dash-hero-date {
+        display: inline-flex; align-items: center; gap: .45rem;
+        background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25);
+        padding: .32rem .85rem; border-radius: 999px;
+        font-size: .78rem; font-weight: 600; margin-bottom: .9rem; position: relative; z-index: 1;
+    }
+
     /* Quick action buttons */
     .quick-action {
         display: flex; align-items: center; gap: 1rem;
@@ -42,7 +65,7 @@
 
     /* Section title decoration */
     .section-title {
-        font-family: 'Playfair Display', serif;
+        font-family: 'Inter', sans-serif;
         font-size: 1.05rem;
         font-weight: 700;
         color: var(--museum-brown);
@@ -60,7 +83,16 @@
 
 @section('content')
 
+
+    {{-- Hero sapaan --}}
+    <div class="dash-hero">
+        <span class="dash-hero-date"><i class="fas fa-calendar-day"></i>{{ now()->translatedFormat('l, d F Y') }}</span>
+        <h2>Halo, {{ auth()->user()->name ?? 'Admin' }}</h2>
+        <p>Ringkasan operasional Museum Kartini hari ini: kunjungan, koleksi, dan peminjaman dalam satu pandangan.</p>
+    </div>
+
     {{-- Stat Cards --}}
+
     <div class="row g-3 mb-4">
         <x-stat-card col="col-6 col-md-6" color="brown" icon="fa-calendar-day" label="Kunjungan Hari Ini" :value="$kunjunganHariIni ?? 0">
             <i class="fas fa-arrow-up me-1"></i>orang
@@ -139,7 +171,7 @@
                         <div class="col-12">
                             <a href="{{ route('kunjungan.hari-ini') }}" class="quick-action">
                                 <div class="quick-action-icon" style="background:var(--museum-gold-pale)">
-                                    <i class="fas fa-calendar-plus" style="color:#a07020"></i>
+                                    <i class="fas fa-calendar-plus" style="color:#0e7a55"></i>
                                 </div>
                                 <div>
                                     <div class="quick-action-label">Tambah</div>
@@ -172,7 +204,7 @@
                         <div class="col-12">
                             <a href="{{ route('peminjaman-buku.create') }}" class="quick-action">
                                 <div class="quick-action-icon" style="background:var(--museum-cream-dark)">
-                                    <i class="fas fa-book-open" style="color:#a07020"></i>
+                                    <i class="fas fa-book-open" style="color:#0e7a55"></i>
                                 </div>
                                 <div>
                                     <div class="quick-action-label">Catat</div>
@@ -203,8 +235,8 @@
 <script>
 let currentChart = null;
 let currentView  = 'total';
-const museumGold  = 'rgba(201,151,58,1)';
-const museumBrown = 'rgba(61,31,14,1)';
+const museumGold  = 'rgba(14,159,110,1)';
+const museumBrown = 'rgba(12,43,33,1)';
 
 const rawChartData    = JSON.parse(document.getElementById('chartDataJson')?.textContent || '[]');
 const rawCategoryData = JSON.parse(document.getElementById('categoryChartDataJson')?.textContent || '[]');
@@ -218,7 +250,7 @@ const chartDefaults = {
             backgroundColor: '#fff',
             titleColor: 'var(--museum-brown)',
             bodyColor: '#666',
-            borderColor: 'rgba(201,151,58,.3)',
+            borderColor: 'rgba(14,159,110,.3)',
             borderWidth: 1,
             padding: 12,
             displayColors: false,
@@ -263,7 +295,7 @@ function renderChart() {
                 datasets: [{
                     data: values,
                     borderColor: museumGold,
-                    backgroundColor: 'rgba(201,151,58,.08)',
+                    backgroundColor: 'rgba(14,159,110,.10)',
                     borderWidth: 2.5,
                     fill: true,
                     tension: .4,
@@ -277,7 +309,7 @@ function renderChart() {
     } else {
         const categories = [...new Set(rawCategoryData.map(d => d.kategori))];
         const dates      = [...new Set(rawCategoryData.map(d => d.tanggal))].sort();
-        const colors     = ['#c9973a','#3d1f0e','#2e7d4f','#b45309','#a93e32','#8a755a'];
+        const colors     = ['#0e9f6e','#0c2b21','#34d399','#f59e0b','#ef4444','#3b82f6'];
 
         const datasets = categories.map((cat, i) => ({
             label: cat,

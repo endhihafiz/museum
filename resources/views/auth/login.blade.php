@@ -11,7 +11,7 @@
         body {
             min-height: 100vh;
             display: flex;
-            background: var(--museum-brown);
+            background: linear-gradient(140deg, #0c2b21, #0e7a55 70%, #12b981);
             overflow: hidden;
             position: relative;
         }
@@ -22,8 +22,8 @@
             position: fixed;
             inset: 0;
             background:
-                radial-gradient(ellipse at 15% 50%, rgba(201,151,58,.15) 0%, transparent 60%),
-                radial-gradient(ellipse at 85% 20%, rgba(201,151,58,.1) 0%, transparent 50%);
+                radial-gradient(ellipse at 15% 50%, rgba(52,211,153,.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 85% 20%, rgba(52,211,153,.1) 0%, transparent 50%);
             z-index: 0;
         }
 
@@ -49,7 +49,7 @@
         .login-left-deco {
             position: absolute;
             width: 320px; height: 320px;
-            border: 2px solid rgba(201,151,58,.15);
+            border: 2px solid rgba(52,211,153,.15);
             border-radius: 50%;
             bottom: -80px; left: -80px;
         }
@@ -57,7 +57,7 @@
         .login-left-deco2 {
             position: absolute;
             width: 200px; height: 200px;
-            border: 1px solid rgba(201,151,58,.1);
+            border: 1px solid rgba(52,211,153,.1);
             border-radius: 50%;
             top: 60px; right: 80px;
         }
@@ -76,11 +76,11 @@
             display: flex; align-items: center; justify-content: center;
             font-size: 1.75rem;
             color: var(--museum-brown);
-            box-shadow: 0 8px 24px rgba(201,151,58,.4);
+            box-shadow: 0 8px 24px rgba(52,211,153,.4);
         }
 
         .login-brand-name {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Inter', sans-serif; letter-spacing: -.02em;
             font-size: 1.75rem;
             font-weight: 700;
             color: var(--museum-gold-light);
@@ -95,7 +95,7 @@
         }
 
         .login-tagline {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Inter', sans-serif; letter-spacing: -.02em;
             font-size: 2.6rem;
             font-weight: 700;
             color: #fff;
@@ -134,8 +134,8 @@
 
         .login-feature-icon {
             width: 36px; height: 36px;
-            background: rgba(201,151,58,.15);
-            border: 1px solid rgba(201,151,58,.25);
+            background: rgba(52,211,153,.15);
+            border: 1px solid rgba(52,211,153,.25);
             border-radius: 8px;
             display: flex; align-items: center; justify-content: center;
             color: var(--museum-gold);
@@ -145,7 +145,7 @@
 
         /* Right panel – form */
         .login-right {
-            background: var(--museum-cream);
+            background: #fbfdfc;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -160,7 +160,7 @@
         }
 
         .login-form-title {
-            font-family: 'Playfair Display', serif;
+            font-family: 'Inter', sans-serif; letter-spacing: -.02em;
             font-size: 1.75rem;
             font-weight: 700;
             color: var(--museum-brown);
@@ -204,7 +204,7 @@
             width: 100%;
             padding: .7rem 1rem .7rem 2.75rem;
             border: 1.5px solid var(--museum-border);
-            border-radius: var(--radius-sm);
+            border-radius: 14px;
             font-size: .9rem;
             color: var(--museum-text);
             background: #fff;
@@ -214,7 +214,7 @@
 
         .login-input:focus {
             border-color: var(--museum-gold);
-            box-shadow: 0 0 0 3px rgba(201,151,58,.15);
+            box-shadow: 0 0 0 3px rgba(52,211,153,.15);
         }
 
         .login-input.is-invalid { border-color: #a93e32; }
@@ -222,10 +222,10 @@
         .login-btn {
             width: 100%;
             padding: .85rem;
-            background: linear-gradient(135deg, var(--museum-brown), var(--museum-brown-light));
-            color: white;
+            background: linear-gradient(135deg, #0e9f6e, #12b981);
+            color: white; border-radius: 999px;
             border: none;
-            border-radius: var(--radius-sm);
+            border-radius: 14px;
             font-size: .95rem;
             font-weight: 600;
             cursor: pointer;
@@ -238,7 +238,7 @@
 
         .login-btn:hover {
             background: linear-gradient(135deg, var(--museum-brown-light), #a0603d);
-            box-shadow: 0 6px 20px rgba(61,31,14,.35);
+            box-shadow: 0 10px 24px rgba(14,159,110,.4);
             transform: translateY(-1px);
         }
 
@@ -256,7 +256,7 @@
             background: #faf0ee;
             border: 1px solid #eccfc9;
             border-left: 4px solid #a93e32;
-            border-radius: var(--radius-sm);
+            border-radius: 14px;
             padding: .75rem 1rem;
             font-size: .85rem;
             color: #8c3226;
