@@ -1405,3 +1405,35 @@ a:focus-visible, button:focus-visible, .btn:focus-visible,
     .top-navbar { margin: 12px 12px 0; }
     .page-content { padding: 1rem 12px 1.5rem; }
 }
+
+/* Navigasi sidebar berkelompok dropdown (seperti museum-web) */
+.nav-group { margin: .35rem 0; }
+.nav-group-toggle {
+    display: flex; align-items: center; gap: .7rem;
+    width: calc(100% - 1.5rem); margin: 0 .75rem;
+    padding: .62rem 1rem; border: 0; border-radius: 999px;
+    background: transparent; color: #46554d;
+    font: inherit; font-weight: 600; text-align: left; cursor: pointer;
+    transition: background .2s, color .2s;
+}
+.nav-group-toggle > i:first-child { width: 1.15rem; text-align: center; color: #0e9f6e; }
+.nav-group-toggle span { flex: 1; white-space: nowrap; }
+.nav-group-toggle:hover { background: var(--museum-gold-pale); color: #0e7a55; }
+.nav-group.has-active .nav-group-toggle { background: var(--museum-gold-pale); color: #0e7a55; }
+.nav-group-chevron { font-size: .7rem; color: #9db3a8; transition: transform .25s; }
+.nav-group.open .nav-group-chevron { transform: rotate(180deg); }
+.nav-group-items {
+    max-height: 0; overflow: hidden;
+    margin: .15rem .75rem 0 1.65rem; padding-left: .65rem;
+    border-left: 1px solid var(--museum-border);
+    transition: max-height .3s ease;
+}
+.nav-group.open .nav-group-items { max-height: 480px; }
+.nav-group-items .nav-item { margin: .18rem 0; }
+.nav-group-items .nav-link { padding: .52rem .85rem; font-size: .92rem; }
+.sidebar.collapsed .nav-group-toggle span,
+.sidebar.collapsed .nav-group-chevron { display: none; }
+.sidebar.collapsed .nav-group-toggle { justify-content: center; padding: .62rem 0; }
+.sidebar.collapsed .nav-group-items {
+    max-height: none; margin: .15rem .75rem 0; padding-left: 0; border-left: 0;
+}

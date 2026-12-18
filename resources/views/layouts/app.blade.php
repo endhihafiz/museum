@@ -36,6 +36,8 @@
         aside.sidebar .sidebar-toggle { color: #68766f; }
         aside.sidebar .sidebar-section-title { color: #9db3a8; }
         aside.sidebar .nav-link { color: #46554d; }
+        aside.sidebar .nav-group-toggle { color: #46554d; background: transparent; }
+        aside.sidebar .nav-group.has-active .nav-group-toggle { color: #0e7a55; background: #e6f6ef; }
         aside.sidebar .nav-link:hover {
             background: #e6f6ef;
             color: #0e7a55;
@@ -90,7 +92,13 @@
             </div>
 
             <!-- KUNJUNGAN -->
-            <div class="sidebar-section-title mt-2">Kunjungan</div>
+            <div class="nav-group {{ request()->routeIs('kunjungan.*') ? 'open has-active' : '' }}">
+                <button type="button" class="nav-group-toggle" aria-expanded="{{ request()->routeIs('kunjungan.*') ? 'true' : 'false' }}">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Kunjungan</span>
+                    <i class="fas fa-chevron-down nav-group-chevron"></i>
+                </button>
+                <div class="nav-group-items">
 
             <div class="nav-item">
                 <a href="{{ route('kunjungan.hari-ini') }}"
@@ -114,8 +122,17 @@
                 </a>
             </div>
 
+                </div>
+            </div>
+
             <!-- PEMINJAMAN -->
-            <div class="sidebar-section-title mt-2">Peminjaman</div>
+            <div class="nav-group {{ request()->routeIs('peminjaman-ruang.*','peminjaman-koleksi.*','peminjaman-buku.*') ? 'open has-active' : '' }}">
+                <button type="button" class="nav-group-toggle" aria-expanded="{{ request()->routeIs('peminjaman-ruang.*','peminjaman-koleksi.*','peminjaman-buku.*') ? 'true' : 'false' }}">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Peminjaman</span>
+                    <i class="fas fa-chevron-down nav-group-chevron"></i>
+                </button>
+                <div class="nav-group-items">
 
             <div class="nav-item">
                 <a href="{{ route('peminjaman-ruang.index') }}"
@@ -139,8 +156,17 @@
                 </a>
             </div>
 
+                </div>
+            </div>
+
             <!-- KOLEKSI & DATA MASTER -->
-            <div class="sidebar-section-title mt-2">Koleksi & Data Master</div>
+            <div class="nav-group {{ request()->routeIs('koleksi-museum.*','perawatan-koleksi.*','kategori-koleksi.*','koleksi-buku.*','kategori-buku.*','ruang.*','peminjam.*') ? 'open has-active' : '' }}">
+                <button type="button" class="nav-group-toggle" aria-expanded="{{ request()->routeIs('koleksi-museum.*','perawatan-koleksi.*','kategori-koleksi.*','koleksi-buku.*','kategori-buku.*','ruang.*','peminjam.*') ? 'true' : 'false' }}">
+                    <i class="fas fa-archive"></i>
+                    <span>Koleksi & Data Master</span>
+                    <i class="fas fa-chevron-down nav-group-chevron"></i>
+                </button>
+                <div class="nav-group-items">
 
             @if(auth()->user()->isAdmin())
             <div class="nav-item">
@@ -196,9 +222,18 @@
                 </a>
             </div>
 
+                </div>
+            </div>
+
             @if(auth()->user()->isAdmin())
             <!-- ADMINISTRASI -->
-            <div class="sidebar-section-title mt-2">Administrasi</div>
+            <div class="nav-group {{ request()->routeIs('users.*','activity-logs.*') ? 'open has-active' : '' }}">
+                <button type="button" class="nav-group-toggle" aria-expanded="{{ request()->routeIs('users.*','activity-logs.*') ? 'true' : 'false' }}">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Administrasi</span>
+                    <i class="fas fa-chevron-down nav-group-chevron"></i>
+                </button>
+                <div class="nav-group-items">
 
             <div class="nav-item">
                 <a href="{{ route('users.index') }}"
@@ -213,6 +248,8 @@
                     <i class="fas fa-history"></i>
                     <span>Log Aktivitas</span>
                 </a>
+            </div>
+                </div>
             </div>
             @endif
 
@@ -437,6 +474,15 @@
     </script>
 
     <script src="{{ asset('js/date-picker.js') }}"></script>
+    <script>
+        document.querySelectorAll('.nav-group-toggle').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var group = btn.closest('.nav-group');
+                var open = group.classList.toggle('open');
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+        });
+    </script>
     <script src="{{ asset('js/sidebar-scroll.js') }}"></script>
     <script src="{{ asset('js/delete-confirm.js') }}"></script>
 
